@@ -120,6 +120,11 @@
       filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.85));
     }
 
+    .crisp-sprite {
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+    }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #141824; }
     ::-webkit-scrollbar-thumb { background: #85641d; border-radius: 9999px; }
@@ -275,7 +280,7 @@
       <!-- SUBVIEW A: INTERACTIVE DEMON SLAYER 2D OVERWORLD -->
       <div id="subview-overworld" class="flex-1 flex flex-col gap-3">
         <div id="overworld-frame" class="relative w-full h-[480px] sm:h-[560px] rounded-2xl overflow-hidden gold-border bg-slate-950 shadow-2xl">
-          <canvas id="overworld-canvas" class="w-full h-full block cursor-pointer"></canvas>
+          <canvas id="overworld-canvas" class="w-full h-full block cursor-pointer crisp-sprite"></canvas>
 
           <!-- Top-Left Controls & World Status Hint -->
           <div id="overworld-status-box" class="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-sm border border-purple-500/40 rounded-xl px-3 py-2 text-xs text-slate-200 pointer-events-none max-w-xs">
@@ -2496,7 +2501,7 @@
       const initials = name.slice(0, 2).toUpperCase();
       const src = getImageSrc(file);
       return `
-        <img src="${src}" alt="${name}" class="${sizeClass}"
+        <img src="${src}" alt="${name}" class="${sizeClass} crisp-sprite opacity-100"
           onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
         <div style="display:none; border-color:${color};"
           class="w-24 h-28 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 flex-col items-center justify-center p-2 text-center shadow-xl">
@@ -2618,13 +2623,22 @@
 
       function loop() {
         const rect = canvas.parentElement.getBoundingClientRect();
-        if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
-          canvas.width = Math.floor(rect.width);
-          canvas.height = Math.floor(rect.height);
+        const dpr = Math.max(window.devicePixelRatio || 1, 2);
+        const targetW = Math.floor(rect.width * dpr);
+        const targetH = Math.floor(rect.height * dpr);
+
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
         }
 
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.imageSmoothingEnabled = false;
+
         updateOverworldMovement();
-        drawOverworldScene(ctx, canvas.width, canvas.height);
+        drawOverworldScene(ctx, rect.width, rect.height);
+        ctx.restore();
 
         overworld.animId = requestAnimationFrame(loop);
       }
@@ -2952,6 +2966,7 @@
       });
 
       // 7. Render All 7 Masters + Mästare Marcus (Mentor or Storm Temple Traitor Boss)
+      // Note: No connecting path lines are drawn between bosses so worldmap.png trails remain unobstructed.
       CHAPTERS.forEach((ch, idx) => {
         const pos = getEntityMapCoords(ch);
         const bx = pos.x * w;
@@ -2961,24 +2976,152 @@
         const isUnlocked = isMentorMode || (ch.isFinalBoss ? stormMode : (idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id)));
         const isNearby = overworld.nearbyEntity && overworld.nearbyEntity.id === ch.id;
 
-        // Glowing Demon Slayer Sigil Ring under character
+        // Crisp dark grounding shadow & solid Demon Slayer Sigil Ring under character
         ctx.save();
+        ctx.globalAlpha = 1;
         ctx.beginPath();
-        ctx.ellipse(bx, by + 16, isNearby ? 32 : 24, isNearby ? 14 : 10, 0, 0, Math.PI * 2);
-        ctx.fillStyle = isMentorMode
-          ? 'rgba(250, 204, 21, 0.35)'
-          : isDone
-            ? 'rgba(16, 185, 129, 0.35)'
-            : ch.isFinalBoss
-              ? 'rgba(244, 63, 94, 0.5)'
-              : isUnlocked
-                ? 'rgba(168, 85, 247, 0.38)'
-                : 'rgba(100, 116, 139, 0.25)';
+        ctx.ellipse(bx, by + 17, isNearby ? 33 : 25, isNearby ? 15 : 11, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(6, 8, 14, 0.85)';
         ctx.fill();
-        ctx.strokeStyle = isMentorMode ? '#fde047' : isDone ? '#34d399' : ch.isFinalBoss ? '#fb7185' : isUnlocked ? '#c084fc' : '#64748b';
-        ctx.lineWidth = isNearby ? 3 : 2;
+        ctx.strokeStyle = isMentorMode ? '#fde047' : isDone ? '#34d399' : ch.isFinalBoss ? '#fb7185' : isUnlocked ? '#c084fc' : '#94a3b8';
+        ctx.lineWidth = isNearby ? 3.5 : 2.5;
         ctx.stroke();
         ctx.restore();
+
+        // Draw Sprite at 100% solid opacity with crisp dark ink outline/shadow
+        const bossImg = loadedImages[ch.bossFile];
+        const bob = Math.sin(now * 0.004 + ch.id) * 2.5;
+        if (bossImg) {
+          const spriteH = ch.isFinalBoss ? 78 : 66;
+          const aspect = bossImg.width / bossImg.height || 0.75;
+          const spriteW = spriteH * aspect;
+          ctx.save();
+          ctx.globalAlpha = 1;
+          ctx.imageSmoothingEnabled = false;
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+          ctx.shadowBlur = 6;
+          ctx.shadowOffsetY = 3;
+          ctx.drawImage(
+            bossImg,
+            Math.round(bx - spriteW / 2),
+            Math.round(by - spriteH + 16 + bob),
+            Math.round(spriteW),
+            Math.round(spriteH)
+          );
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.globalAlpha = 1;
+          ctx.beginPath();
+          ctx.arc(bx, by - 14 + bob, 19, 0, Math.PI * 2);
+          ctx.fillStyle = isMentorMode ? '#92400e' : ch.isFinalBoss ? '#881337' : '#1e1b4b';
+          ctx.fill();
+          ctx.strokeStyle = isMentorMode ? '#fde047' : '#c084fc';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = 'bold 11px Cinzel, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(ch.bossName.slice(0, 2).toUpperCase(), bx, by - 10 + bob);
+          ctx.restore();
+        }
+
+        // Solid Nameplate pill above character
+        const label = isMentorMode
+          ? '💬 Mästare Marcus (Mentor)'
+          : `${isDone ? '✓ ' : !isUnlocked ? '🔒 ' : ch.isFinalBoss ? '⚡ ' : ''}${ch.bossName}`;
+        ctx.save();
+        ctx.globalAlpha = 1;
+        ctx.font = 'bold 11px Inter, sans-serif';
+        const textW = ctx.measureText(label).width + 14;
+        const pillY = Math.round(by - (ch.isFinalBoss ? 72 : 60));
+        ctx.fillStyle = '#090b12';
+        ctx.beginPath();
+        ctx.roundRect(Math.round(bx - textW / 2), pillY, Math.round(textW), 18, 6);
+        ctx.fill();
+        ctx.strokeStyle = isMentorMode ? '#facc15' : isDone ? '#10b981' : ch.isFinalBoss ? '#f43f5e' : '#a855f7';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = isMentorMode ? '#fef08a' : isDone ? '#6ee7b7' : ch.isFinalBoss ? '#fda4af' : '#f3e8ff';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, Math.round(bx), pillY + 13);
+        ctx.restore();
+      });
+
+      // 8. Draw Player Hero Sprite at 100% solid opacity & crisp resolution
+      const hero = getSelectedHero();
+      const px = overworld.playerX * w;
+      const py = overworld.playerY * h;
+      const walkBob = Math.abs(Math.sin(overworld.walkCycle)) * 4;
+
+      ctx.save();
+      ctx.globalAlpha = 1;
+      ctx.beginPath();
+      ctx.ellipse(px, py + 17, 22, 9, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(6, 8, 14, 0.85)';
+      ctx.fill();
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      const heroImg = loadedImages[hero.file];
+      if (heroImg) {
+        const spriteH = 74;
+        const aspect = heroImg.width / heroImg.height || 0.75;
+        const spriteW = spriteH * aspect;
+        ctx.save();
+        ctx.globalAlpha = 1;
+        ctx.imageSmoothingEnabled = false;
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 3;
+        ctx.translate(Math.round(px), Math.round(py + 16 - walkBob));
+        if (overworld.facingLeft) ctx.scale(-1, 1);
+        ctx.drawImage(
+          heroImg,
+          Math.round(-spriteW / 2),
+          Math.round(-spriteH),
+          Math.round(spriteW),
+          Math.round(spriteH)
+        );
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(px, py - 14 - walkBob, 20, 0, Math.PI * 2);
+        ctx.fillStyle = hero.color;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 12px Cinzel, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(hero.name.slice(0, 2).toUpperCase(), px, py - 10 - walkBob);
+        ctx.restore();
+      }
+
+      // Solid Player floating tag
+      ctx.save();
+      ctx.globalAlpha = 1;
+      ctx.font = 'bold 11px Inter, sans-serif';
+      const pTag = `★ ${hero.name}`;
+      const pW = ctx.measureText(pTag).width + 12;
+      const pTagY = Math.round(py - 70 - walkBob);
+      ctx.fillStyle = '#064e3b';
+      ctx.beginPath();
+      ctx.roundRect(Math.round(px - pW / 2), pTagY, Math.round(pW), 17, 6);
+      ctx.fill();
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = '#a7f3d0';
+      ctx.textAlign = 'center';
+      ctx.fillText(pTag, Math.round(px), pTagY + 12);
+      ctx.restore();
 
         // Draw Sprite (or stylized Sumi-e Badge Fallback)
         const bossImg = loadedImages[ch.bossFile];
