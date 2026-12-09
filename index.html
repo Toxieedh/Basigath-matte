@@ -150,7 +150,7 @@
   <canvas id="outer-theme-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
   <!-- TOP HUD HEADER -->
-  <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-amber-600/40 px-3 sm:px-6 py-2.5 shadow-lg">
+  <header class="sticky top-0 z-40 bg-slate-950/95 border-b border-amber-600/40 px-3 sm:px-6 py-2.5 shadow-lg">
     <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
       <!-- Crest (Double-click or Ctrl+Shift+L opens Teacher PIN 6767) -->
       <div class="flex items-center gap-3">
@@ -211,7 +211,7 @@
     <!-- LEFT SIDEBAR: 4 OUTER BACKGROUND THEMES + 7 DRAKSIGILL RACK + SECRET ACHIEVEMENT -->
     <aside class="w-full lg:w-64 shrink-0 flex flex-col gap-3">
       <!-- Theme Switcher Card -->
-      <div class="bg-slate-950/85 backdrop-blur-md border border-amber-500/35 rounded-2xl p-3.5 shadow-xl">
+      <div class="bg-slate-950/95 border border-amber-500/35 rounded-2xl p-3.5 shadow-xl">
         <div class="flex items-center justify-between mb-2">
           <h2 class="font-fantasy text-xs font-bold uppercase tracking-wider text-amber-400">
             🎨 Bakgrundstema
@@ -259,7 +259,7 @@
       </div>
 
       <!-- 7 Draksigill Rack -->
-      <div class="bg-slate-950/85 backdrop-blur-md border border-amber-500/35 rounded-2xl p-3.5 shadow-xl">
+      <div class="bg-slate-950/95 border border-amber-500/35 rounded-2xl p-3.5 shadow-xl">
         <div class="flex items-center justify-between mb-2">
           <h2 class="font-fantasy text-xs font-bold uppercase tracking-wider text-amber-400">
             🐉 De Sju Draksigillen
@@ -274,7 +274,7 @@
       </div>
 
       <!-- Secret Achievement Card (Vague hint at 0/8, revealed upon first pure-A win!) -->
-      <div id="achievement-sidebar-card" class="bg-slate-950/85 backdrop-blur-md border border-amber-500/35 rounded-2xl p-3.5 shadow-xl">
+      <div id="achievement-sidebar-card" class="bg-slate-950/95 border border-amber-500/35 rounded-2xl p-3.5 shadow-xl">
         <div class="flex items-center justify-between mb-1.5">
           <h2 id="achievement-sidebar-header" class="font-fantasy text-xs font-bold uppercase tracking-wider text-slate-400">
             ✦ Dold Runa
@@ -319,7 +319,7 @@
 
       <!-- ==================== VIEW 1: HERO SELECTION ==================== -->
       <section id="view-hero-select" class="flex-1 flex flex-col justify-center">
-        <div class="text-center max-w-3xl mx-auto mb-5 bg-slate-950/75 backdrop-blur-sm border border-amber-500/25 rounded-2xl p-4 sm:p-5">
+        <div class="text-center max-w-3xl mx-auto mb-5 bg-slate-950/92 border border-amber-500/25 rounded-2xl p-4 sm:p-5">
           <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-2">
             Drakryttarnas Akademi • Matematik 3c
           </span>
@@ -458,7 +458,7 @@
       <!-- ==================== VIEW 2: 2D OVERWORLD + EXTERNAL MEETING PANEL ==================== -->
       <section id="view-map" class="hidden flex-1 flex flex-col gap-3.5">
         <!-- Top Hero Bar & Mode Toggle -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-950/85 backdrop-blur-md border border-amber-500/35 rounded-2xl p-3.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-950/95 border border-amber-500/35 rounded-2xl p-3.5">
           <div class="flex items-center gap-3">
             <div id="map-hero-avatar" class="w-12 h-12 rounded-xl bg-slate-800 border border-amber-400 overflow-hidden flex items-center justify-center shrink-0"></div>
             <div>
@@ -493,7 +493,7 @@
             <canvas id="overworld-canvas" class="w-full h-full block cursor-pointer crisp-sprite"></canvas>
 
             <!-- Compact Top-Left World Status Pill -->
-            <div class="absolute top-3 left-3 bg-slate-950/90 backdrop-blur-sm border border-amber-500/40 rounded-xl px-3.5 py-2 text-xs text-slate-200 pointer-events-none max-w-xs shadow-lg">
+            <div class="absolute top-3 left-3 bg-slate-950/95 border border-amber-500/40 rounded-xl px-3.5 py-2 text-xs text-slate-200 pointer-events-none max-w-xs shadow-lg">
               <div id="overworld-world-title" class="font-fantasy font-bold text-amber-300">🐉 Grillsgiaths Övärld (0/7 Draksigill)</div>
               <p id="overworld-world-desc" class="text-[11px] text-slate-300 mt-0.5">
                 Styr med <strong>WASD / Piltangenter</strong> eller <strong>klicka</strong> på kartan.
@@ -520,7 +520,7 @@
           </div>
 
           <!-- DEDICATED EXTERNAL MEETING & CHALLENGE PANEL (OUTSIDE GAME CANVAS!) -->
-          <div id="external-meeting-panel" class="bg-slate-950/92 backdrop-blur-md border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all">
+          <div id="external-meeting-panel" class="bg-slate-950/96 border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all">
             <!-- Idle State when not near a master -->
             <div id="meeting-idle-state" class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
               <div class="flex flex-col sm:flex-row items-center gap-4">
@@ -645,7 +645,7 @@
           <!-- HP & Mana Bars -->
           <div class="relative z-20 flex justify-between items-start gap-3 p-3 sm:p-5">
             <!-- Hero HUD -->
-            <div class="w-5/12 sm:w-64 bg-slate-950/90 backdrop-blur-sm border border-emerald-500/50 rounded-xl p-2.5 shadow-lg">
+            <div class="w-5/12 sm:w-64 bg-slate-950/95 border border-emerald-500/50 rounded-xl p-2.5 shadow-lg">
               <div class="flex justify-between items-center text-xs font-bold mb-1">
                 <span id="battle-hero-name" class="text-emerald-300 truncate">Stella</span>
                 <span id="battle-hero-hp-text" class="text-white">135 / 135 HP</span>
@@ -663,7 +663,7 @@
             </div>
 
             <!-- Boss HUD -->
-            <div class="w-5/12 sm:w-64 bg-slate-950/90 backdrop-blur-sm border border-rose-500/50 rounded-xl p-2.5 shadow-lg text-right">
+            <div class="w-5/12 sm:w-64 bg-slate-950/95 border border-rose-500/50 rounded-xl p-2.5 shadow-lg text-right">
               <div class="flex justify-between items-center text-xs font-bold mb-1">
                 <span id="battle-boss-hp-text" class="text-white">115 / 115 HP</span>
                 <span id="battle-boss-name" class="text-rose-400 truncate">Carina</span>
@@ -795,7 +795,7 @@
   </div>
 
   <!-- ==================== MODAL: MENTOR MARCUS WISDOM (BEFORE 7/7) ==================== -->
-  <div id="mentor-dialogue-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="mentor-dialogue-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
     <div class="max-w-lg w-full bg-slate-900 frame-krigsbord rounded-2xl p-6 shadow-2xl">
       <div class="flex items-center gap-4 mb-4">
         <div id="mentor-modal-avatar" class="w-16 h-16 rounded-2xl bg-slate-800 border-2 border-amber-400 overflow-hidden flex items-center justify-center shrink-0"></div>
@@ -830,7 +830,7 @@
   </div>
 
   <!-- ==================== MODAL: BETRAYAL CUTSCENE (WHEN 7/7 DRAKSIGILL COLLECTED) ==================== -->
-  <div id="world-betrayal-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="world-betrayal-modal" class="hidden fixed inset-0 z-50 bg-black/92 flex items-center justify-center p-4">
     <div class="max-w-2xl w-full bg-gradient-to-b from-slate-950 via-rose-950/50 to-slate-950 border-2 border-rose-500 rounded-2xl p-6 sm:p-8 text-center shadow-[0_0_60px_rgba(244,63,94,0.45)]">
       <div class="inline-block px-3.5 py-1 rounded-full bg-rose-600/30 border border-rose-400 text-rose-200 text-xs font-black uppercase tracking-widest mb-3 animate-pulse">
         ⚡ HIMLEN MÖRKNAR ÖVER GRILLSGIATH ⚡
@@ -853,7 +853,7 @@
   </div>
 
   <!-- ==================== MODAL: GEAR / SEAL UNLOCK POPUP ==================== -->
-  <div id="gear-unlock-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="gear-unlock-modal" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-slate-900 frame-krigsbord rounded-2xl p-6 text-center shadow-2xl">
       <div id="unlock-seal-banner" class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-1">🐉 Nytt Draksigill Erövrat! 🐉</div>
       <div id="unlock-gear-icon" class="w-20 h-20 mx-auto my-3 rounded-2xl bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-lg">
@@ -872,7 +872,7 @@
   </div>
 
   <!-- ==================== MODAL: A-MÄSTAREN ACHIEVEMENT POPUP ==================== -->
-  <div id="pure-a-achievement-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+  <div id="pure-a-achievement-modal" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-4">
     <div class="max-w-lg w-full bg-gradient-to-b from-slate-900 via-amber-950/45 to-slate-950 border-2 border-amber-400 rounded-2xl p-6 sm:p-8 text-center shadow-[0_0_55px_rgba(251,191,36,0.45)]">
       <div id="pure-a-modal-badge" class="inline-block px-3 py-1 rounded-full bg-amber-500/20 border border-amber-300 text-amber-200 text-xs font-black uppercase tracking-widest mb-2">
         🏆 HEMLIG UTMÄRKELSE AVSLÖJAD 🏆
@@ -897,7 +897,7 @@
   </div>
 
   <!-- ==================== MODAL: FULL GEAR & DRAKSIGILL INVENTORY ==================== -->
-  <div id="gear-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="gear-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
     <div class="max-w-3xl w-full bg-slate-900 frame-krigsbord rounded-2xl p-5 sm:p-6 max-h-[90vh] flex flex-col">
       <div class="flex justify-between items-center pb-3 border-b border-amber-500/30">
         <div>
@@ -912,7 +912,7 @@
   </div>
 
   <!-- ==================== MODAL: RESULT RECEIPT (SIGILLBEVIS) ==================== -->
-  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-3 sm:p-4">
     <div class="max-w-2xl w-full max-h-[92vh] overflow-y-auto">
       <div id="receipt-printable" class="parchment-card rounded-2xl p-5 sm:p-8 shadow-2xl relative">
         <div class="text-center border-b-2 border-amber-900/30 pb-4 mb-4">
@@ -1000,7 +1000,7 @@
   </div>
 
   <!-- ==================== MODAL: HIDDEN TEACHER PIN PROMPT (6767) ==================== -->
-  <div id="teacher-pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="teacher-pin-modal" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-4">
     <div class="max-w-xs w-full bg-slate-900 frame-krigsbord rounded-2xl p-5 text-center shadow-2xl">
       <div class="text-2xl mb-1">🔐</div>
       <h3 class="font-fantasy text-lg font-bold text-amber-300">Akademins Arkivlås</h3>
@@ -1016,7 +1016,7 @@
   </div>
 
   <!-- ==================== MODAL: TEACHER DASHBOARD ==================== -->
-  <div id="teacher-dashboard-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="teacher-dashboard-modal" class="hidden fixed inset-0 z-50 bg-black/88 flex items-center justify-center p-4">
     <div class="max-w-4xl w-full bg-slate-900 frame-krigsbord rounded-2xl p-5 sm:p-6 max-h-[90vh] flex flex-col">
       <div class="flex justify-between items-center pb-3 border-b border-amber-500/30">
         <div>
@@ -2947,12 +2947,144 @@
         if (!ctx) return;
 
         function render() {
-          const w = window.innerWidth;
-          const h = window.innerHeight;
-          if (canvas.width !== w || canvas.height !== h) {
-            canvas.width = w;
-            canvas.height = h;
+          const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          const cssW = window.innerWidth;
+          const cssH = window.innerHeight;
+          const targetW = Math.floor(cssW * dpr);
+          const targetH = Math.floor(cssH * dpr);
+          if (canvas.width !== targetW || canvas.height !== targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
           }
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const w = cssW;
+          const h = cssH;
+          const now = Date.now();
+          const theme = state.outerTheme;
+          ctx.clearRect(0, 0, w, h);
+// ... existing code ... -->
+      function preloadAssetsSilently() {
+        const heroFiles = [];
+        HEROES.forEach(h => {
+          heroFiles.push(h.file);
+          if (Array.isArray(h.altFiles)) heroFiles.push(...h.altFiles);
+        });
+        const allFiles = [
+          ...heroFiles,
+          ...CHAPTERS.map(c => c.bossFile),
+          ...CHAPTERS.map(c => c.arenaFile),
+          SOFIA_BONUS_NPC.file,
+          'worldmap.png',
+          'bg_stjarnkarta.jpg',
+          'bg_krigsbord.png',
+          'bg_bibliotek.png',
+          'bg_storm.png'
+        ];
+        allFiles.forEach(file => {
+          const img = new Image();
+          img.onload = () => {
+            loadedImages[file] = img;
+            if (file === 'worldmap.png') {
+              overworld.staticCacheKey = '';
+            }
+            const heroAlias = HEROES.find(h => Array.isArray(h.altFiles) && h.altFiles.includes(file));
+            if (heroAlias && !loadedImages[heroAlias.file]) {
+              loadedImages[heroAlias.file] = img;
+            }
+          };
+          img.src = getImageSrc(file);
+        });
+      }
+
+      // =========================================================================
+      // 7. 2D OVERWORLD ENGINE (OFFSCREEN STATIC MAP CACHE + SMART FRAME GATING)
+      // =========================================================================
+      const overworld = {
+        animId: null,
+        staticCacheCanvas: document.createElement('canvas'),
+        staticCacheKey: '',
+        playerX: 0.51,
+        playerY: 0.85,
+        targetX: null,
+        targetY: null,
+        facingLeft: false,
+        walkCycle: 0,
+        keys: {},
+        dpad: { up: false, down: false, left: false, right: false },
+        nearbyEntity: null,
+        wisteriaPetals: Array.from({ length: 28 }, () => ({
+          x: 0.08 + Math.random() * 0.25,
+          y: 0.56 + Math.random() * 0.26,
+          r: 1.8 + Math.random() * 2.2,
+          speed: 0.0005 + Math.random() * 0.0007,
+          phase: Math.random() * Math.PI * 2
+        })),
+        sakuraPetals: Array.from({ length: 30 }, () => ({
+          x: 0.45 + Math.random() * 0.26,
+          y: 0.65 + Math.random() * 0.28,
+          r: 2 + Math.random() * 2.4,
+          speed: 0.0006 + Math.random() * 0.0009,
+          phase: Math.random() * Math.PI * 2
+        })),
+        stormBolts: [],
+        lastRenderedMeetingId: null
+      };
+
+      const OVERWORLD_BLOCKING_MODALS = [
+        'mentor-dialogue-modal',
+        'world-betrayal-modal',
+        'gear-unlock-modal',
+        'pure-a-achievement-modal',
+        'gear-modal',
+        'receipt-modal',
+        'teacher-pin-modal',
+        'teacher-dashboard-modal'
+      ];
+
+      function isAnyBlockingModalOpen() {
+        for (let i = 0; i < OVERWORLD_BLOCKING_MODALS.length; i++) {
+          const el = document.getElementById(OVERWORLD_BLOCKING_MODALS[i]);
+          if (el && !el.classList.contains('hidden')) return true;
+        }
+        return false;
+      }
+
+      function shouldOverworldRun() {
+        const viewMap = document.getElementById('view-map');
+        const subOverworld = document.getElementById('subview-overworld');
+        if (!viewMap || viewMap.classList.contains('hidden')) return false;
+        if (!subOverworld || subOverworld.classList.contains('hidden')) return false;
+        if (isAnyBlockingModalOpen()) return false;
+        return true;
+      }
+
+      function ensureStaticOverworldCache(w, h, dpr) {
+        const mapImg = loadedImages['worldmap.png'];
+        const hasImg = Boolean(mapImg && mapImg.complete && mapImg.naturalWidth > 0);
+        const targetW = Math.floor(w * dpr);
+        const targetH = Math.floor(h * dpr);
+        const key = `${targetW}x${targetH}_${dpr}_${hasImg ? 'img' : 'proc'}`;
+
+        if (overworld.staticCacheKey === key) return;
+
+        const cache = overworld.staticCacheCanvas;
+        cache.width = targetW;
+        cache.height = targetH;
+        const cctx = cache.getContext('2d');
+        if (!cctx) return;
+
+        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cctx.clearRect(0, 0, w, h);
+
+        if (hasImg) {
+          cctx.drawImage(mapImg, 0, 0, w, h);
+        } else {
+          drawProceduralIslandMap(cctx, w, h);
+        }
+
+        overworld.staticCacheKey = key;
+      }
 
           const now = Date.now();
           const theme = state.outerTheme;
@@ -3542,15 +3674,23 @@
 
       function startOverworldLoop() {
         if (overworld.animId) cancelAnimationFrame(overworld.animId);
+        overworld.animId = null;
+        if (!shouldOverworldRun()) return;
+
         const canvas = document.getElementById('overworld-canvas');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
         function loop() {
+          if (!shouldOverworldRun()) {
+            overworld.animId = null;
+            return;
+          }
+
           const rect = canvas.getBoundingClientRect();
           if (rect.width > 0 && rect.height > 0) {
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             const targetW = Math.floor(rect.width * dpr);
             const targetH = Math.floor(rect.height * dpr);
             if (canvas.width !== targetW || canvas.height !== targetH) {
@@ -3559,7 +3699,7 @@
             }
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             updateOverworldPhysics();
-            drawOverworldScene(ctx, rect.width, rect.height);
+            drawOverworldScene(ctx, rect.width, rect.height, dpr);
           }
           overworld.animId = requestAnimationFrame(loop);
         }
@@ -3895,13 +4035,12 @@
 
       function drawOverworldScene(ctx, w, h) {
         const now = Date.now();
+      function drawOverworldScene(ctx, w, h, dpr = 1) {
+        const now = Date.now();
         const storm = isWorldInStormMode();
 
-        if (loadedImages['worldmap.png']) {
-          ctx.drawImage(loadedImages['worldmap.png'], 0, 0, w, h);
-        } else {
-          drawProceduralIslandMap(ctx, w, h);
-        }
+        ensureStaticOverworldCache(w, h, dpr);
+        ctx.drawImage(overworld.staticCacheCanvas, 0, 0, w, h);
 
         drawAnimatedUkiyoeWaves(ctx, w, h, now, storm);
 
@@ -3927,10 +4066,11 @@
             ctx.beginPath();
             ctx.moveTo(b.segs[0].x, b.segs[0].y);
             for (let j = 1; j < b.segs.length; j++) ctx.lineTo(b.segs[j].x, b.segs[j].y);
-            ctx.strokeStyle = `rgba(125, 211, 252, ${b.alpha})`;
-            ctx.lineWidth = 2.5;
-            ctx.shadowColor = '#38bdf8';
-            ctx.shadowBlur = 14;
+            ctx.strokeStyle = `rgba(14, 165, 233, ${b.alpha * 0.35})`;
+            ctx.lineWidth = 7;
+            ctx.stroke();
+            ctx.strokeStyle = `rgba(186, 230, 253, ${b.alpha})`;
+            ctx.lineWidth = 2.4;
             ctx.stroke();
             ctx.restore();
             b.alpha -= 0.07;
@@ -4357,17 +4497,23 @@
         function render() {
           const rect = canvas.getBoundingClientRect();
           if (rect.width > 0 && rect.height > 0) {
-            if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
-              canvas.width = Math.floor(rect.width);
-              canvas.height = Math.floor(rect.height);
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            const targetW = Math.floor(rect.width * dpr);
+            const targetH = Math.floor(rect.height * dpr);
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+              canvas.width = targetW;
+              canvas.height = targetH;
             }
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            const w = rect.width;
+            const h = rect.height;
+            ctx.clearRect(0, 0, w, h);
 
             if (Math.random() < 0.045) {
-              let lx = canvas.width * (0.2 + Math.random() * 0.6);
+              let lx = w * (0.2 + Math.random() * 0.6);
               let ly = 0;
               const segs = [{ x: lx, y: ly }];
-              while (ly < canvas.height * 0.72) {
+              while (ly < h * 0.72) {
                 lx += (Math.random() - 0.5) * 44;
                 ly += 18 + Math.random() * 24;
                 segs.push({ x: lx, y: ly });
@@ -4381,10 +4527,11 @@
               ctx.beginPath();
               ctx.moveTo(b.segs[0].x, b.segs[0].y);
               for (let j = 1; j < b.segs.length; j++) ctx.lineTo(b.segs[j].x, b.segs[j].y);
-              ctx.strokeStyle = `rgba(125, 211, 252, ${b.alpha})`;
-              ctx.lineWidth = 2.8;
-              ctx.shadowColor = '#38bdf8';
-              ctx.shadowBlur = 16;
+              ctx.strokeStyle = `rgba(56, 189, 248, ${b.alpha * 0.35})`;
+              ctx.lineWidth = 7;
+              ctx.stroke();
+              ctx.strokeStyle = `rgba(186, 230, 253, ${b.alpha})`;
+              ctx.lineWidth = 2.6;
               ctx.stroke();
               ctx.restore();
               b.alpha -= 0.07;
@@ -4849,6 +4996,7 @@
       // 10. MENTOR MARCUS & BETRAYAL CUTSCENE
       // =========================================================================
       function openMentorDialogue() {
+        stopOverworldLoop();
         const count = getDefeatedMastersCount();
         document.getElementById('mentor-modal-avatar').innerHTML = renderCharacterVisual('marcus.png', 'Mästare Marcus', '#fbbf24', 'h-full w-auto object-contain', true);
         document.getElementById('mentor-wisdom-text').textContent = MARCUS_WISDOM_QUOTES[state.mentorQuoteIdx % MARCUS_WISDOM_QUOTES.length];
@@ -4857,6 +5005,7 @@
       }
 
       function triggerBetrayalCutscene() {
+        stopOverworldLoop();
         playSfx('thunder');
         document.getElementById('betrayal-modal-avatar').innerHTML = renderCharacterVisual('marcus.png', 'Mästare Marcus', '#f43f5e', 'h-full w-auto object-contain', true);
         document.getElementById('world-betrayal-modal').classList.remove('hidden');
@@ -4868,6 +5017,7 @@
       // 11. GEAR INVENTORY, RECEIPT & TEACHER DASHBOARD
       // =========================================================================
       function openGearModal() {
+        stopOverworldLoop();
         playSfx('click');
         const hero = getSelectedHero();
         const stats = getComputedHeroStats();
@@ -4900,6 +5050,7 @@
       }
 
       function openReceiptModal() {
+        stopOverworldLoop();
         playSfx('click');
         const hero = getSelectedHero();
         const studentName = (document.getElementById('student-name-input').value || state.studentName || '').trim() || 'Ej angivet';
@@ -4979,6 +5130,7 @@
       }
 
       function openTeacherPinModal() {
+        stopOverworldLoop();
         document.getElementById('teacher-pin-input').value = '';
         document.getElementById('teacher-pin-error').classList.add('hidden');
         document.getElementById('teacher-pin-modal').classList.remove('hidden');
@@ -4996,6 +5148,7 @@
       }
 
       function openTeacherDashboard() {
+        stopOverworldLoop();
         const pureAText = document.getElementById('teacher-pure-a-text');
         if (pureAText) {
           pureAText.textContent = `${getPureABossCount()} / ${CHAPTERS.length}${isPureAMasterUnlocked() ? ' (A-Mästaren upplåst!)' : ''}`;
@@ -5091,6 +5244,9 @@
       function closeModalById(id) {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
+        if (shouldOverworldRun()) {
+          startOverworldLoop();
+        }
       }
 
       window.GrillsgiathApp = {
@@ -5147,6 +5303,10 @@
       };
 
       function bindEvents() {
+        window.addEventListener('resize', () => {
+          overworld.staticCacheKey = '';
+        }, { passive: true });
+
         const nameInp = document.getElementById('student-name-input');
         if (nameInp) {
           nameInp.addEventListener('input', e => {
@@ -5204,6 +5364,7 @@
         const btnTeacherReset = document.getElementById('btn-teacher-reset');
         if (btnTeacherReset) {
           btnTeacherReset.addEventListener('click', () => {
+            overworld.staticCacheKey = '';
             resetAllProgressData();
             closeModalById('teacher-dashboard-modal');
           });
