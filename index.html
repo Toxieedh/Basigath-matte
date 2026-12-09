@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Basgiath: De Sju Sigillen & Mästarens Svek – Matematik 1c (Gy25)</title>
+  <title>Basgiath: De Sju Sigillen & Mästarens Svek — Matematik 3c NP-Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
     :root {
       --gold-primary: #d4af37;
       --gold-bright: #fde047;
-      --obsidian-bg: #0c0e14;
+      --obsidian-bg: #0a0c12;
       --parchment-bg: #f5ebd6;
       --parchment-ink: #2b1d0e;
     }
@@ -31,7 +31,7 @@
 
     .gold-border {
       border: 2px solid #b48a28;
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.22), inset 0 0 10px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.25), inset 0 0 12px rgba(0, 0, 0, 0.7);
     }
 
     .parchment-card {
@@ -41,7 +41,7 @@
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(139, 90, 43, 0.18);
     }
 
-    /* Arena & Character Animations */
+    /* Combat & Sprite Animations */
     @keyframes idleFloat {
       0%, 100% { transform: translateY(0px) scale(1); }
       50% { transform: translateY(-6px) scale(1.015); }
@@ -106,19 +106,17 @@
     }
 
     .arena-vignette {
-      background: linear-gradient(to top, rgba(9, 11, 18, 0.92) 0%, rgba(9, 11, 18, 0.25) 35%, rgba(9, 11, 18, 0.45) 100%);
+      background: linear-gradient(to top, rgba(9, 11, 18, 0.92) 0%, rgba(9, 11, 18, 0.2) 35%, rgba(9, 11, 18, 0.45) 100%);
     }
 
     .character-shadow {
       filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.85));
     }
 
-    /* Custom scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #141824; }
     ::-webkit-scrollbar-thumb { background: #85641d; border-radius: 9999px; }
 
-    /* Print styling for Resultatkvitto */
     @media print {
       body * { visibility: hidden !important; }
       #receipt-printable, #receipt-printable * { visibility: visible !important; }
@@ -138,17 +136,18 @@
 </head>
 <body class="min-h-screen flex flex-col bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-[#0b0d14] to-black">
 
-  <!-- TOP NAVIGATION / HUD BAR -->
+  <!-- TOP HUD BAR -->
   <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-amber-600/40 px-3 sm:px-6 py-2.5 shadow-lg">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <!-- Brand & Student Input -->
+      <!-- Brand & Secret Teacher Trigger (Double-click Crest or Ctrl+Shift+L) -->
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-amber-800 flex items-center justify-center border border-amber-300 shadow">
+        <div id="academy-crest" ondblclick="openTeacherPinModal()" title="Kungliga Drakryttarakademin"
+          class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-amber-800 flex items-center justify-center border border-amber-300 shadow cursor-pointer">
           <span class="text-lg">🐉</span>
         </div>
         <div>
           <h1 class="font-fantasy text-sm sm:text-base font-bold tracking-wider text-amber-400 leading-tight">
-            BASGIATH: DE SJU SIGILLEN
+            BASGIATH: DE SJU SIGILLEN <span class="text-xs font-normal text-amber-200/80">• Ma3c NP</span>
           </h1>
           <div class="flex items-center gap-1.5 text-xs text-slate-300">
             <span>Kadett:</span>
@@ -160,7 +159,7 @@
       </div>
 
       <!-- Center Progress Pills -->
-      <div class="hidden md:flex items-center gap-3 text-xs">
+      <div class="hidden md:flex items-center gap-2.5 text-xs">
         <div class="px-3 py-1 rounded-full bg-slate-900 border border-amber-500/30 flex items-center gap-1.5">
           <span>🏆 Sigill:</span>
           <strong id="hud-chapters" class="text-amber-400">0 / 8</strong>
@@ -169,9 +168,9 @@
           <span>⚔️ Poäng:</span>
           <strong id="hud-score" class="text-emerald-400">0 XP</strong>
         </div>
-        <button onclick="openAssetModal()" id="hud-assets-btn"
+        <button onclick="openAssetModal()"
           class="px-3 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 flex items-center gap-1.5 transition cursor-pointer"
-          title="Kontrollera inladdade karaktärs- och arenabilder">
+          title="Hantera eller ladda upp egna karaktärs- och arenabilder">
           <span>🖼️ Bilder:</span>
           <strong id="hud-assets-count" class="text-sky-400">Laddar...</strong>
         </button>
@@ -194,35 +193,33 @@
         <button onclick="openReceiptModal()"
           class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 border border-amber-300/60 text-xs font-semibold text-white flex items-center gap-1 shadow transition cursor-pointer">
           <span>📜</span>
-          <span>Resultatkvitto</span>
+          <span>NP-Kvitto</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- MAIN CONTENT CONTAINER -->
-  <main id="app-container" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col">
+  <main id="app-container" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 flex flex-col">
 
     <!-- ==================== VIEW 1: HERO SELECTION ==================== -->
     <section id="view-hero-select" class="flex-1 flex flex-col justify-center">
-      <div class="text-center max-w-3xl mx-auto mb-6">
+      <div class="text-center max-w-3xl mx-auto mb-5">
         <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-2">
-          Matematik 1c Fortsättning • Gy25
+          Nationella Provet • Matematik 3c (Gy25)
         </span>
         <h2 class="font-fantasy text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 drop-shadow">
           Välj Din Drakryttarkadett
         </h2>
-        <p class="text-slate-300 text-sm sm:text-base mt-2">
-          Sju mästare vaktar Basgiaths sigill. Besegra dem med ren matematik, samla legendarisk utrustning och avslöja förrädaren vid Toppaltaret i stormen!
+        <p class="text-slate-300 text-sm sm:text-base mt-1.5">
+          Utforska Basgiaths akademiområde, vandra mellan sigillens väktare och bemästra derivata, integraler, trigonometri och rationella uttryck inför NP i Matematik 3c!
         </p>
       </div>
 
-      <!-- Hero Grid -->
-      <div id="hero-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+      <div id="hero-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-5">
         <!-- Populated by JS -->
       </div>
 
-      <!-- Start Adventure Footer -->
       <div class="max-w-xl mx-auto w-full bg-slate-900/90 gold-border rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-center sm:text-left">
           <div class="text-xs text-slate-400">Vald hjälte:</div>
@@ -230,20 +227,21 @@
         </div>
         <button onclick="startCampaign()"
           class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-fantasy font-black text-sm sm:text-base tracking-wide shadow-lg shadow-amber-500/20 transition transform hover:scale-105 cursor-pointer">
-          TILL BORGGÅRDEN ⚔️
+          UTFORSKA BASGIATH 🗺️
         </button>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: WORLD MAP / CHAPTER SELECT ==================== -->
-    <section id="view-map" class="hidden flex-1 flex flex-col">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 bg-slate-900/80 border border-amber-500/30 rounded-2xl p-4">
+    <!-- ==================== VIEW 2: INTERACTIVE 2D OVERWORLD EXPLORATION + CHAPTER LIST ==================== -->
+    <section id="view-map" class="hidden flex-1 flex flex-col gap-4">
+      <!-- Top Hero Bar & Mode Toggle -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900/90 border border-amber-500/30 rounded-2xl p-3.5">
         <div class="flex items-center gap-3">
           <div id="map-hero-avatar" class="w-12 h-12 rounded-xl bg-slate-800 border border-amber-400 overflow-hidden flex items-center justify-center shrink-0"></div>
           <div>
             <div class="flex items-center gap-2">
-              <h2 id="map-hero-name" class="font-fantasy text-lg font-bold text-amber-300">Hjälte</h2>
-              <span id="map-hero-title" class="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30">Kadett</span>
+              <h2 id="map-hero-name" class="font-fantasy text-base sm:text-lg font-bold text-amber-300">Hjälte</h2>
+              <span id="map-hero-title" class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30">Kadett</span>
             </div>
             <div id="map-hero-stats" class="text-xs text-slate-300 mt-0.5 flex flex-wrap gap-3">
               <!-- Stats populated by JS -->
@@ -251,30 +249,79 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button onclick="switchView('hero-select')"
-            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs text-slate-200 transition cursor-pointer">
-            🔄 Byt Kadett
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="toggleMapSubView('overworld')" id="btn-tab-overworld"
+            class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition cursor-pointer">
+            🧭 Världskarta (Gå runt)
           </button>
-          <button onclick="openReceiptModal()"
-            class="px-3 py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-400/50 text-xs text-amber-200 font-semibold transition cursor-pointer">
-            📜 Visa Framsteg
+          <button onclick="toggleMapSubView('chapters')" id="btn-tab-chapters"
+            class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-xs transition cursor-pointer">
+            📋 Kapitelöversikt
+          </button>
+          <button onclick="switchView('hero-select')"
+            class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs text-slate-300 transition cursor-pointer">
+            🔄 Byt Kadett
           </button>
         </div>
       </div>
 
-      <h3 class="font-fantasy text-xl font-bold text-amber-300 mb-3 flex items-center gap-2">
-        <span>🗺️ Basgiaths Sju Sigill & Toppaltaret</span>
-      </h3>
+      <!-- SUBVIEW A: INTERACTIVE ADVENTUREQUEST-STYLE 2D OVERWORLD -->
+      <div id="subview-overworld" class="flex-1 flex flex-col gap-3">
+        <div class="relative w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden gold-border bg-slate-950 shadow-2xl">
+          <canvas id="overworld-canvas" class="w-full h-full block cursor-pointer"></canvas>
 
-      <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- 8 Chapter Cards populated by JS -->
+          <!-- Top-Left Controls Hint -->
+          <div class="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-sm border border-amber-500/40 rounded-xl px-3 py-2 text-xs text-slate-200 pointer-events-none max-w-xs">
+            <div class="font-fantasy font-bold text-amber-300 mb-0.5">🧭 Basgiaths Akademiområde</div>
+            <p class="text-[11px] text-slate-300">
+              Styr med <strong>WASD / Piltangenter</strong> eller <strong>klicka/tryck</strong> på kartan för att vandra fram till en boss. Tryck <strong>Mellanslag</strong> eller klicka på utmaningsknappen vid en boss!
+            </p>
+          </div>
+
+          <!-- Proximity Boss Interaction Banner -->
+          <div id="overworld-prompt-bar" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl px-4 py-3 shadow-2xl flex flex-col sm:flex-row items-center gap-3 w-[92%] max-w-lg">
+            <div id="prompt-boss-icon" class="w-12 h-12 rounded-xl bg-slate-900 border border-amber-400/50 overflow-hidden flex items-center justify-center shrink-0"></div>
+            <div class="flex-1 text-center sm:text-left min-w-0">
+              <div id="prompt-chapter-title" class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Kapitel 1</div>
+              <div id="prompt-boss-name" class="font-fantasy text-base font-black text-white truncate">Carina – Sigillväktaren</div>
+              <div id="prompt-topic" class="text-xs text-slate-300 truncate">Rationella uttryck & Polynom</div>
+            </div>
+            <button id="prompt-challenge-btn" onclick="challengeNearbyBoss()"
+              class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-fantasy font-black text-xs tracking-wide shadow-lg shrink-0 cursor-pointer">
+              UTMANA ⚔️
+            </button>
+          </div>
+
+          <!-- Mobile / Touch On-Screen D-Pad -->
+          <div class="absolute bottom-3 right-3 z-20 grid grid-cols-3 gap-1 w-28 h-28 opacity-85 hover:opacity-100 select-none">
+            <div></div>
+            <button onpointerdown="setDpad('up', true)" onpointerup="setDpad('up', false)" onpointerleave="setDpad('up', false)"
+              class="bg-slate-900/90 active:bg-amber-500 active:text-slate-950 border border-amber-500/50 rounded-lg flex items-center justify-center text-amber-300 font-bold text-sm shadow">▲</button>
+            <div></div>
+            <button onpointerdown="setDpad('left', true)" onpointerup="setDpad('left', false)" onpointerleave="setDpad('left', false)"
+              class="bg-slate-900/90 active:bg-amber-500 active:text-slate-950 border border-amber-500/50 rounded-lg flex items-center justify-center text-amber-300 font-bold text-sm shadow">◀</button>
+            <button onclick="challengeNearbyBoss()"
+              class="bg-amber-600/90 active:bg-amber-400 border border-amber-300 rounded-lg flex items-center justify-center text-slate-950 font-black text-xs shadow" title="Interagera">⚔️</button>
+            <button onpointerdown="setDpad('right', true)" onpointerup="setDpad('right', false)" onpointerleave="setDpad('right', false)"
+              class="bg-slate-900/90 active:bg-amber-500 active:text-slate-950 border border-amber-500/50 rounded-lg flex items-center justify-center text-amber-300 font-bold text-sm shadow">▶</button>
+            <div></div>
+            <button onpointerdown="setDpad('down', true)" onpointerup="setDpad('down', false)" onpointerleave="setDpad('down', false)"
+              class="bg-slate-900/90 active:bg-amber-500 active:text-slate-950 border border-amber-500/50 rounded-lg flex items-center justify-center text-amber-300 font-bold text-sm shadow">▼</button>
+            <div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBVIEW B: CHAPTER CARDS OVERVIEW -->
+      <div id="subview-chapters" class="hidden">
+        <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- 8 Chapter Cards populated by JS -->
+        </div>
       </div>
     </section>
 
     <!-- ==================== VIEW 3: BATTLE ARENA ==================== -->
     <section id="view-battle" class="hidden flex-1 flex flex-col gap-4">
-
       <!-- Top Battle Header -->
       <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-amber-500/30 rounded-xl px-4 py-2">
         <button onclick="returnToMap()"
@@ -287,44 +334,37 @@
         </div>
         <button onclick="toggleFormulaDrawer()"
           class="px-3 py-1 rounded-lg bg-indigo-900/80 hover:bg-indigo-800 text-xs text-indigo-200 border border-indigo-400/40 font-medium transition cursor-pointer">
-          📐 Formelblad & Ledtråd
+          📐 Formelblad Ma3c & Ledtråd
         </button>
       </div>
 
-      <!-- VISUAL BATTLE STAGE (16:9 Arena with Hero & Boss + Live Lightning Canvas for Arena 8) -->
+      <!-- VISUAL BATTLE STAGE -->
       <div id="battle-stage" class="relative w-full h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden gold-border bg-slate-950 shadow-2xl">
-        <!-- Arena Background Image -->
         <img id="arena-bg-img" src="" alt="Stridsarena"
           class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500"
           onerror="handleArenaFallback()" />
-
-        <!-- Fallback Procedural Gradient if arena image missing -->
         <div id="arena-fallback-bg" class="hidden absolute inset-0 bg-gradient-to-b from-slate-800 via-indigo-950 to-slate-950"></div>
-
-        <!-- Vignette Overlay -->
         <div class="absolute inset-0 arena-vignette pointer-events-none"></div>
 
-        <!-- LIVE STORM & LIGHTNING OVERLAY (Active on Arena 8: Mästare Marcus) -->
+        <!-- LIVE STORM & LIGHTNING OVERLAY (Arena 8) -->
         <div id="arena8-storm-flash" class="hidden absolute inset-0 storm-overlay-pulse"></div>
         <canvas id="lightning-canvas" class="hidden absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
         <!-- HUD Health Bars inside Arena -->
         <div class="relative z-20 flex justify-between items-start gap-3 p-3 sm:p-5">
-          <!-- Hero HP Card -->
           <div class="w-5/12 sm:w-64 bg-slate-950/85 backdrop-blur-sm border border-emerald-500/50 rounded-xl p-2.5 shadow-lg">
             <div class="flex justify-between items-center text-xs font-bold mb-1">
               <span id="battle-hero-name" class="text-emerald-300 truncate">Stella</span>
-              <span id="battle-hero-hp-text" class="text-white">120 / 120 HP</span>
+              <span id="battle-hero-hp-text" class="text-white">130 / 130 HP</span>
             </div>
             <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
               <div id="battle-hero-hp-bar" class="h-full bg-gradient-to-r from-emerald-600 to-lime-400 transition-all duration-300" style="width: 100%"></div>
             </div>
             <div id="battle-hero-buffs" class="text-[11px] text-amber-300 mt-1 truncate">
-              ATK: 25 • MAG: 15
+              ATK: 28 • MAG: 14
             </div>
           </div>
 
-          <!-- Boss HP Card -->
           <div class="w-5/12 sm:w-64 bg-slate-950/85 backdrop-blur-sm border border-rose-500/50 rounded-xl p-2.5 shadow-lg text-right">
             <div class="flex justify-between items-center text-xs font-bold mb-1">
               <span id="battle-boss-hp-text" class="text-white">100 / 100 HP</span>
@@ -334,27 +374,25 @@
               <div id="battle-boss-hp-bar" class="h-full bg-gradient-to-r from-rose-700 to-red-500 transition-all duration-300 ml-auto" style="width: 100%"></div>
             </div>
             <div id="battle-boss-topic" class="text-[11px] text-slate-300 mt-1 truncate">
-              Potenser & Logaritmer
+              Rationella uttryck & Polynom
             </div>
           </div>
         </div>
 
-        <!-- Sprites Container (Hero Left, Boss Right) -->
+        <!-- Hero & Boss Sprites -->
         <div class="absolute inset-x-0 bottom-3 sm:bottom-5 z-20 flex items-end justify-between px-4 sm:px-14 pointer-events-none">
-          <!-- Hero Sprite -->
           <div id="hero-sprite-wrap" class="relative flex flex-col items-center anim-idle">
             <div id="hero-damage-popup" class="hidden absolute -top-6 font-fantasy font-black text-2xl sm:text-3xl text-rose-400 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]"></div>
             <div id="hero-sprite-container" class="h-36 sm:h-52 md:h-60 flex items-end justify-center character-shadow"></div>
           </div>
 
-          <!-- Boss Sprite -->
           <div id="boss-sprite-wrap" class="relative flex flex-col items-center anim-idle" style="animation-delay: 0.8s;">
             <div id="boss-damage-popup" class="hidden absolute -top-6 font-fantasy font-black text-2xl sm:text-3xl text-amber-300 drop-shadow-[0_2px_4px_rgba(0,0,0,1)]"></div>
             <div id="boss-sprite-container" class="h-36 sm:h-52 md:h-60 flex items-end justify-center character-shadow"></div>
           </div>
         </div>
 
-        <!-- Betrayal Cutscene Overlay (For Chapter 8: Master Marcus) -->
+        <!-- Betrayal Cutscene Overlay (Chapter 8: Master Marcus) -->
         <div id="betrayal-cutscene" class="hidden absolute inset-0 z-30 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
           <span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400 text-rose-300 text-xs font-bold uppercase tracking-widest mb-2">
             ⚡ Förräderiet vid Toppaltaret ⚡
@@ -363,7 +401,7 @@
             Mästare Marcus Avslöjar Sitt Sanna Jag!
           </h3>
           <p class="max-w-2xl text-slate-200 text-sm sm:text-base leading-relaxed italic mb-5">
-            "Du trodde verkligen att jag tränade dig för att rädda Basgiath? De sju sigillen du just låst upp har överfört all arkanisk kraft rakt till mig! Lös mina sista prövningar om du kan – annars faller akademin i evigt mörker!"
+            "Du trodde verkligen att jag tränade dig för att rädda Basgiath? De sju sigillen du just låst upp har överfört all arkanisk kraft rakt till mig! Lös mina sista NP-prövningar i Matematik 3c om du kan – annars faller akademin i evigt mörker!"
           </p>
           <button onclick="dismissBetrayalCutscene()"
             class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-fantasy font-bold text-sm shadow-lg cursor-pointer">
@@ -372,10 +410,10 @@
         </div>
       </div>
 
-      <!-- FORMULA & HINT DRAWER (Collapsible) -->
+      <!-- FORMULA & HINT DRAWER (Matematik 3c) -->
       <div id="formula-drawer" class="hidden bg-indigo-950/90 border border-indigo-400/50 rounded-2xl p-4 text-xs sm:text-sm text-indigo-100 shadow-lg">
         <div class="flex justify-between items-center mb-2">
-          <h4 class="font-fantasy font-bold text-amber-300">📐 Formelblad & Aktuell Ledtråd (Matematik 1c)</h4>
+          <h4 class="font-fantasy font-bold text-amber-300">📐 Formelblad & Aktuell Ledtråd (Matematik 3c NP)</h4>
           <button onclick="toggleFormulaDrawer()" class="text-slate-300 hover:text-white cursor-pointer">✕ Stäng</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -384,22 +422,22 @@
             <p id="current-question-hint" class="text-slate-200">Välj en attacknivå nedan för att få en uppgift.</p>
           </div>
           <div class="bg-slate-900/80 p-3 rounded-xl border border-indigo-500/30 space-y-1 text-xs">
-            <div class="font-semibold text-amber-200">📚 Snabbformler Ma1c:</div>
-            <div>• <strong>Potenser & Logaritmer:</strong> $a^x \cdot a^y = a^{x+y}$, $\frac{a^x}{a^y} = a^{x-y}$, $10^{\lg x} = x$</div>
-            <div>• <strong>Räta linjen & Exponential:</strong> $y = kx + m$, $k = \frac{y_2-y_1}{x_2-x_1}$, $y = C \cdot a^x$</div>
-            <div>• <strong>Trigonometri:</strong> $\sin v = \frac{\text{motstående}}{\text{hypotenusa}}$, $\cos v = \frac{\text{närliggande}}{\text{hypotenusa}}$, $\tan v = \frac{\text{motstående}}{\text{närliggande}}$</div>
+            <div class="font-semibold text-amber-200">📚 Snabbformler Ma3c:</div>
+            <div>• <strong>Derivata:</strong> D(xⁿ) = n·xⁿ⁻¹, D(eᵏˣ) = k·eᵏˣ, D(aˣ) = aˣ·ln(a)</div>
+            <div>• <strong>Integraler:</strong> ∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) - F(a), Area = ∫ₐᵇ (f_övre - f_undre) dx</div>
+            <div>• <strong>Triangelsatser:</strong> Areasatsen A = ½ab·sin C, Sinussatsen sin A/a = sin B/b, Cosinussatsen a² = b² + c² - 2bc·cos A</div>
           </div>
         </div>
       </div>
 
       <!-- COMBAT ACTION & QUESTION PANEL -->
       <div class="parchment-card rounded-2xl p-4 sm:p-6 shadow-xl">
-        <!-- Step 1: Choose Attack Tier (E, C, or A level) -->
+        <!-- Step 1: Choose Attack Tier -->
         <div id="attack-tier-selector">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <h3 class="font-fantasy text-lg font-black text-amber-950">Välj Din Stridsformel (Betygsnivå)</h3>
-              <p class="text-xs text-amber-900/80">Svårare matematiska uppgifter utdelar kraftigare skada på bossen!</p>
+              <h3 class="font-fantasy text-lg font-black text-amber-950">Välj Din Stridsformel (NP-nivå Ma3c)</h3>
+              <p class="text-xs text-amber-900/80">Varje fråga väljs utan upprepning från bossens NP-bank!</p>
             </div>
             <span id="battle-log-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-900/15 text-amber-950 border border-amber-800/30">
               Din tur att anfalla!
@@ -407,37 +445,34 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <!-- E-level Attack -->
             <button onclick="selectAttackTier('E')"
-              class="p-3.5 rounded-xl bg-white/80 hover:bg-white border-2 border-emerald-700/60 hover:border-emerald-600 text-left transition shadow-sm hover:shadow-md cursor-pointer group">
+              class="p-3.5 rounded-xl bg-white/80 hover:bg-white border-2 border-emerald-700/60 hover:border-emerald-600 text-left transition shadow-sm hover:shadow-md cursor-pointer">
               <div class="flex justify-between items-center mb-1">
                 <span class="font-fantasy font-bold text-emerald-900 text-sm sm:text-base">⚔️ Snabbt Hugg</span>
                 <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-bold">E-nivå</span>
               </div>
-              <p class="text-xs text-slate-700 mb-2">Grundläggande begrepp och standardberäkningar i Ma1c.</p>
-              <div id="tier-e-dmg" class="text-xs font-bold text-emerald-800">Skada: ~30 HP</div>
+              <p class="text-xs text-slate-700 mb-2">Procedurhantering och grundläggande begrepp i Ma3c.</p>
+              <div id="tier-e-dmg" class="text-xs font-bold text-emerald-800">Skada: ~34 HP</div>
             </button>
 
-            <!-- C-level Attack -->
             <button onclick="selectAttackTier('C')"
-              class="p-3.5 rounded-xl bg-white/80 hover:bg-white border-2 border-sky-700/60 hover:border-sky-600 text-left transition shadow-sm hover:shadow-md cursor-pointer group">
+              class="p-3.5 rounded-xl bg-white/80 hover:bg-white border-2 border-sky-700/60 hover:border-sky-600 text-left transition shadow-sm hover:shadow-md cursor-pointer">
               <div class="flex justify-between items-center mb-1">
                 <span class="font-fantasy font-bold text-sky-950 text-sm sm:text-base">🔮 Runmagi</span>
                 <span class="px-2 py-0.5 rounded bg-sky-700 text-white text-xs font-bold">C-nivå</span>
               </div>
-              <p class="text-xs text-slate-700 mb-2">Flerstegslösningar, tolkning och metodval i Ma1c.</p>
-              <div id="tier-c-dmg" class="text-xs font-bold text-sky-900">Skada: ~48 HP</div>
+              <p class="text-xs text-slate-700 mb-2">Flerstegsanalys, metodval och samband i Ma3c.</p>
+              <div id="tier-c-dmg" class="text-xs font-bold text-sky-900">Skada: ~51 HP</div>
             </button>
 
-            <!-- A-level Attack -->
             <button onclick="selectAttackTier('A')"
-              class="p-3.5 rounded-xl bg-white/80 hover:bg-white border-2 border-amber-700/70 hover:border-amber-600 text-left transition shadow-sm hover:shadow-md cursor-pointer group">
+              class="p-3.5 rounded-xl bg-white/80 hover:bg-white border-2 border-amber-700/70 hover:border-amber-600 text-left transition shadow-sm hover:shadow-md cursor-pointer">
               <div class="flex justify-between items-center mb-1">
                 <span class="font-fantasy font-bold text-amber-950 text-sm sm:text-base">🐉 Drakens Ultimata</span>
                 <span class="px-2 py-0.5 rounded bg-amber-700 text-white text-xs font-bold">A-nivå</span>
               </div>
-              <p class="text-xs text-slate-700 mb-2">Avancerad problemlösning & bevisföring (+15 HP läkning!).</p>
-              <div id="tier-a-dmg" class="text-xs font-bold text-amber-900">Skada: ~68 HP + Läkning</div>
+              <p class="text-xs text-slate-700 mb-2">Avancerad NP-problemlösning (+15 HP läkning!).</p>
+              <div id="tier-a-dmg" class="text-xs font-bold text-amber-900">Skada: ~55 HP + Läkning</div>
             </button>
           </div>
         </div>
@@ -447,7 +482,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-amber-900/20">
             <div class="flex items-center gap-2">
               <span id="q-grade-badge" class="px-2.5 py-0.5 rounded bg-amber-800 text-white text-xs font-bold">E-nivå</span>
-              <span id="q-topic-label" class="text-xs font-semibold text-amber-900">Taluppfattning & Potenser</span>
+              <span id="q-topic-label" class="text-xs font-semibold text-amber-900">Rationella uttryck & Polynom</span>
+              <span id="q-pool-counter" class="text-[11px] text-amber-900/70"></span>
             </div>
             <button onclick="cancelQuestion()" class="text-xs text-amber-900 hover:underline cursor-pointer">
               ← Byt attacknivå
@@ -458,9 +494,7 @@
             Frågetext laddas...
           </p>
 
-          <div id="q-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <!-- 4 Multiple Choice Buttons -->
-          </div>
+          <div id="q-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
 
         <!-- Step 3: Feedback & Step-by-Step Solution -->
@@ -483,7 +517,7 @@
 
   <!-- ==================== MODAL 1: GEAR UNLOCK POPUP ==================== -->
   <div id="gear-unlock-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-slate-900 gold-border rounded-2xl p-6 text-center shadow-2xl transform transition-all">
+    <div class="max-w-md w-full bg-slate-900 gold-border rounded-2xl p-6 text-center shadow-2xl">
       <div class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-1">✨ Ny Utrustning Upplåst! ✨</div>
       <div id="unlock-gear-icon" class="w-20 h-20 mx-auto my-3 rounded-2xl bg-gradient-to-br from-amber-500/30 to-amber-900/40 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-lg">
         💍
@@ -492,9 +526,7 @@
       <div id="unlock-gear-bonus" class="inline-block mt-1 px-3 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold">
         +10 ATK
       </div>
-      <p id="unlock-gear-desc" class="text-slate-300 text-sm mt-3 leading-relaxed">
-        Utrustningen har automatiskt utrustats på din hjälte och ökar din kraft i kommande kapitel!
-      </p>
+      <p id="unlock-gear-desc" class="text-slate-300 text-sm mt-3 leading-relaxed"></p>
       <button onclick="closeGearUnlockModal()"
         class="mt-5 w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-fantasy font-black text-sm shadow-lg cursor-pointer">
         UTRUSTA & FORTSÄTT ⚔️
@@ -513,28 +545,22 @@
         <button onclick="closeGearModal()" class="text-slate-400 hover:text-white text-lg cursor-pointer">✕</button>
       </div>
 
-      <div id="gear-modal-stats" class="my-3 p-3 rounded-xl bg-slate-950 border border-amber-500/20 flex flex-wrap justify-around gap-2 text-xs">
-        <!-- Total bonuses -->
-      </div>
+      <div id="gear-modal-stats" class="my-3 p-3 rounded-xl bg-slate-950 border border-amber-500/20 flex flex-wrap justify-around gap-2 text-xs"></div>
 
-      <div id="gear-list-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1 flex-1">
-        <!-- 8 Gear items -->
-      </div>
+      <div id="gear-list-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 overflow-y-auto pr-1 flex-1"></div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 3: STUDENT RESULT RECEIPT (RESULTATKVITTO) ==================== -->
+  <!-- ==================== MODAL 3: STUDENT RESULT RECEIPT (NP-KVITTO) ==================== -->
   <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="max-w-2xl w-full max-h-[92vh] overflow-y-auto">
       <div id="receipt-printable" class="parchment-card rounded-2xl p-5 sm:p-8 shadow-2xl relative">
-        <!-- Header -->
         <div class="text-center border-b-2 border-amber-900/30 pb-4 mb-4">
-          <div class="text-xs font-bold uppercase tracking-widest text-amber-900">Kungliga Drakryttarakademin • Matematik 1c (Gy25)</div>
+          <div class="text-xs font-bold uppercase tracking-widest text-amber-900">Kungliga Drakryttarakademin • Nationella Provet Ma3c (Gy25)</div>
           <h2 class="font-fantasy text-2xl sm:text-3xl font-black text-amber-950 mt-1">RESULTATKVITTO & SIGILLBEVIS</h2>
           <p id="receipt-date" class="text-xs text-amber-900/80 mt-1"></p>
         </div>
 
-        <!-- Student & Hero Summary -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white/60 rounded-xl p-4 border border-amber-900/20 mb-4 text-sm">
           <div>
             <span class="text-xs text-amber-900/75 block">Elev / Kadett:</span>
@@ -554,9 +580,8 @@
           </div>
         </div>
 
-        <!-- Grade Level Breakdown (E, C, A) -->
         <h3 class="font-fantasy font-bold text-sm uppercase tracking-wider text-amber-950 mb-2">
-          Avklarade Uppgifter per Betygsnivå (Ma1c)
+          Avklarade NP-uppgifter per Betygsnivå (Ma3c)
         </h3>
         <div class="grid grid-cols-3 gap-2.5 mb-4 text-center">
           <div class="bg-emerald-900/10 border border-emerald-800/30 rounded-xl p-3">
@@ -576,21 +601,16 @@
           </div>
         </div>
 
-        <!-- Chapter Checklist -->
         <h3 class="font-fantasy font-bold text-sm uppercase tracking-wider text-amber-950 mb-2">
           Kapitelöversikt & Upplåst Utrustning
         </h3>
-        <div id="receipt-chapter-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs mb-5">
-          <!-- Populated by JS -->
-        </div>
+        <div id="receipt-chapter-list" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs mb-5"></div>
 
-        <!-- Mastery Rank Stamp -->
         <div class="bg-amber-950 text-amber-200 rounded-xl p-3.5 text-center border border-amber-600 mb-4">
-          <div class="text-[11px] uppercase tracking-widest text-amber-400">Uppskattad Akademisk Grad</div>
+          <div class="text-[11px] uppercase tracking-widest text-amber-400">Uppskattad Akademisk Grad (Ma3c)</div>
           <div id="receipt-rank" class="font-fantasy text-lg font-black text-white mt-0.5">Aspirant vid Borggården</div>
         </div>
 
-        <!-- Footer Controls (Hidden when printing) -->
         <div class="no-print flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-amber-900/20">
           <button onclick="closeReceiptModal()"
             class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">
@@ -605,31 +625,94 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: ASSET DIAGNOSTICS ==================== -->
+  <!-- ==================== MODAL 4: ASSET DIAGNOSTICS & LOCAL UPLOAD ==================== -->
   <div id="asset-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-lg w-full bg-slate-900 gold-border rounded-2xl p-5">
+    <div class="max-w-xl w-full bg-slate-900 gold-border rounded-2xl p-5">
       <div class="flex justify-between items-center pb-2 border-b border-slate-700 mb-3">
-        <h3 class="font-fantasy font-bold text-amber-300">🖼️ Bildstatus (GitHub Pages / Lokalt)</h3>
+        <h3 class="font-fantasy font-bold text-amber-300">🖼️ Bildstatus & Lokal Bilduppladdning</h3>
         <button onclick="closeAssetModal()" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-slate-300 mb-3">
-        Spelet laddar automatiskt dina `.png`-filer från samma mapp som `index.html`. Saknas någon fil används inbyggda reservporträtt.
+        Spelet laddar automatiskt dina `.png`-filer (`stella.png`..`marcus.png`, `arena1.png`..`arena8.png`, `worldmap.png`) från samma mapp. Kör du filen lokalt kan du även välja flera `.png`-filer på en gång nedan:
       </p>
-      <div id="asset-status-list" class="grid grid-cols-2 gap-1.5 text-xs max-h-64 overflow-y-auto bg-slate-950 p-3 rounded-xl border border-slate-800">
-        <!-- Populated by JS -->
+      <div class="mb-3">
+        <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-400/50 text-xs text-amber-200 font-semibold cursor-pointer">
+          <span>📂 Välj lokala bildfiler (.png)</span>
+          <input type="file" accept="image/*" multiple class="hidden" onchange="handleLocalAssetUpload(event)" />
+        </label>
       </div>
+      <div id="asset-status-list" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs max-h-60 overflow-y-auto bg-slate-950 p-3 rounded-xl border border-slate-800"></div>
       <div class="mt-4 text-right">
         <button onclick="closeAssetModal()" class="px-4 py-1.5 rounded-lg bg-amber-600 text-slate-950 font-bold text-xs cursor-pointer">OK</button>
       </div>
     </div>
   </div>
 
+  <!-- ==================== MODAL 5: HIDDEN TEACHER PIN PROMPT ==================== -->
+  <div id="teacher-pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-xs w-full bg-slate-900 gold-border rounded-2xl p-5 text-center shadow-2xl">
+      <div class="text-2xl mb-1">🔐</div>
+      <h3 class="font-fantasy text-lg font-bold text-amber-300">Akademins Arkivlås</h3>
+      <p class="text-xs text-slate-400 mt-1 mb-3">Ange behörighetskod för att öppna lärarpanelen.</p>
+      <input id="teacher-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••"
+        class="w-full text-center tracking-widest text-lg font-bold bg-slate-950 border border-amber-500/50 rounded-xl px-3 py-2 text-amber-200 focus:outline-none focus:border-amber-400 mb-2"
+        onkeydown="if(event.key==='Enter') verifyTeacherPin()" />
+      <div id="teacher-pin-error" class="hidden text-xs text-rose-400 mb-2">Felaktig behörighetskod.</div>
+      <div class="flex gap-2 mt-2">
+        <button onclick="closeTeacherPinModal()" class="flex-1 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-semibold cursor-pointer">Avbryt</button>
+        <button onclick="verifyTeacherPin()" class="flex-1 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs cursor-pointer">Lås upp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 6: TEACHER DASHBOARD (UNLOCKED WITH PIN) ==================== -->
+  <div id="teacher-dashboard-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-4xl w-full bg-slate-900 gold-border rounded-2xl p-5 sm:p-6 max-h-[90vh] flex flex-col">
+      <div class="flex justify-between items-center pb-3 border-b border-amber-500/30">
+        <div>
+          <h3 class="font-fantasy text-xl font-bold text-amber-300">🎓 Lärarpanel — Matematik 3c NP-Edition</h3>
+          <p class="text-xs text-slate-400">Snabbnavigering, utrustningskontroll och fullständigt facit för samtliga NP-frågor.</p>
+        </div>
+        <button onclick="closeTeacherDashboard()" class="text-slate-400 hover:text-white text-lg cursor-pointer">✕</button>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-3">
+        <button onclick="teacherUnlockAll()"
+          class="p-2.5 rounded-xl bg-emerald-700/80 hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer">
+          🔓 Lås upp alla 8 kapitel & all utrustning
+        </button>
+        <button onclick="teacherTeleportChapter(8)"
+          class="p-2.5 rounded-xl bg-rose-700/80 hover:bg-rose-600 text-white text-xs font-bold cursor-pointer">
+          ⚡ Starta Slutstrid (Mästare Marcus)
+        </button>
+        <button onclick="closeTeacherDashboard(); openReceiptModal();"
+          class="p-2.5 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-slate-950 text-xs font-bold cursor-pointer">
+          📜 Öppna NP-Kvitto
+        </button>
+        <button onclick="teacherResetProgress()"
+          class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold cursor-pointer">
+          ↺ Nollställ elevframsteg
+        </button>
+      </div>
+
+      <!-- Teleport to specific boss -->
+      <div class="mb-3">
+        <div class="text-xs font-semibold text-amber-200 mb-1.5">Teleportera direkt till boss:</div>
+        <div id="teacher-boss-buttons" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Full Ma3c Question Bank & Solutions Viewer -->
+      <div class="text-xs font-semibold text-amber-200 mb-1.5">Fullständig Frågebank & Facit (Ma3c):</div>
+      <div id="teacher-qbank-list" class="flex-1 overflow-y-auto bg-slate-950 rounded-xl p-3 border border-slate-800 space-y-2.5 text-xs"></div>
+    </div>
+  </div>
+
   <!-- ==================== JAVASCRIPT GAME ENGINE ==================== -->
   <script>
     // =========================================================================
-    // 1. GAME DATA: HEROES, CHAPTERS/BOSSES, GEAR & MATEMATIK 1c QUESTION BANK
+    // 1. HEROES & CHAPTERS / BOSSES / GEAR (MATEMATIK 3c NP)
     // =========================================================================
-
     const HEROES = [
       {
         id: 'stella',
@@ -655,7 +738,7 @@
         baseAtk: 22,
         baseMag: 24,
         signature: 'Sandstormens Runskimmer',
-        desc: 'Behärskar uråldriga runor som virvlar i sandfärgat ljus. Perfekt balans mellan attack och magi.'
+        desc: 'Axellångt sandfärgat vågigt hår med magiskt skimmer. Perfekt balans mellan stål och runmagi.'
       },
       {
         id: 'felix',
@@ -702,15 +785,18 @@
       {
         id: 1,
         name: 'Kapitel 1: Borggården',
+        shortName: 'Borggården',
         arenaTitle: 'Borggården vid Skymning',
         arenaFile: 'arena1.png',
         bossName: 'Carina',
         bossTitle: 'Sigillväktaren',
         bossFile: 'carina.png',
-        bossHp: 95,
+        bossHp: 115,
         bossAtk: 16,
-        topicKey: 'potenser',
-        topicLabel: 'Taluppfattning, potenser & logaritmer',
+        mapX: 0.16,
+        mapY: 0.76,
+        topicKey: 'rationella',
+        topicLabel: 'Rationella uttryck, polynom & faktorsatsen',
         gear: {
           id: 'gear1',
           name: 'Carinas Runring',
@@ -723,15 +809,18 @@
       {
         id: 2,
         name: 'Kapitel 2: Stora Arkivet',
+        shortName: 'Stora Arkivet',
         arenaTitle: 'Stora Arkivet',
         arenaFile: 'arena2.png',
         bossName: 'Bengan',
         bossTitle: 'Arkivets Väktare',
         bossFile: 'bengan.png',
-        bossHp: 105,
+        bossHp: 125,
         bossAtk: 18,
-        topicKey: 'algebra',
-        topicLabel: 'Algebra, ekvationer & olikheter',
+        mapX: 0.34,
+        mapY: 0.58,
+        topicKey: 'gransvarden',
+        topicLabel: 'Gränsvärden & derivatans h-definition',
         gear: {
           id: 'gear2',
           name: 'Arkivets Aegis-sköld',
@@ -744,15 +833,18 @@
       {
         id: 3,
         name: 'Kapitel 3: Dimskogens Ruiner',
+        shortName: 'Dimskogens Ruiner',
         arenaTitle: 'Dimskogens Ruiner',
         arenaFile: 'arena3.png',
         bossName: 'Gertrud',
         bossTitle: 'Dimskogens Häxmästare',
         bossFile: 'gertrud.png',
-        bossHp: 115,
+        bossHp: 135,
         bossAtk: 20,
-        topicKey: 'funktioner',
-        topicLabel: 'Funktioner, grafer & exponentialmodeller',
+        mapX: 0.22,
+        mapY: 0.34,
+        topicKey: 'derivering',
+        topicLabel: 'Deriveringsregler, eˣ, aˣ & tangenter',
         gear: {
           id: 'gear3',
           name: 'Dimskogens Naturstav',
@@ -765,15 +857,18 @@
       {
         id: 4,
         name: 'Kapitel 4: Träningsringen',
+        shortName: 'Träningsringen',
         arenaTitle: 'Träningsringen vid Bergskammen',
         arenaFile: 'arena4.png',
         bossName: 'Sörling',
         bossTitle: 'Vapenmästaren',
         bossFile: 'sorling.png',
-        bossHp: 125,
+        bossHp: 145,
         bossAtk: 22,
-        topicKey: 'geometri',
-        topicLabel: 'Geometri, likformighet & trigonometri',
+        mapX: 0.52,
+        mapY: 0.72,
+        topicKey: 'extrempunkter',
+        topicLabel: 'Extrempunkter, teckentabell & optimering',
         gear: {
           id: 'gear4',
           name: 'Drakryttarens Järnhandskar',
@@ -786,15 +881,18 @@
       {
         id: 5,
         name: 'Kapitel 5: Skuggornas Grotta',
+        shortName: 'Skuggornas Grotta',
         arenaTitle: 'Skuggornas Grotthelgedom',
         arenaFile: 'arena5.png',
         bossName: 'Andreas',
         bossTitle: 'Skuggkristallens Herre',
         bossFile: 'andreas.png',
-        bossHp: 135,
+        bossHp: 155,
         bossAtk: 24,
-        topicKey: 'procent',
-        topicLabel: 'Procent, förändringsfaktor & privatekonomi',
+        mapX: 0.68,
+        mapY: 0.52,
+        topicKey: 'integraler',
+        topicLabel: 'Primitiva funktioner, integraler & area',
         gear: {
           id: 'gear5',
           name: 'Skuggkristallens Amulett',
@@ -807,15 +905,18 @@
       {
         id: 6,
         name: 'Kapitel 6: Bergspassets Drakfästning',
+        shortName: 'Bergspasset',
         arenaTitle: 'Bergspassets Drakfästning',
         arenaFile: 'arena6.png',
         bossName: 'Oscar',
         bossTitle: 'Drakbenens Befälhavare',
         bossFile: 'oscar.png',
-        bossHp: 145,
+        bossHp: 165,
         bossAtk: 26,
-        topicKey: 'sannolikhet',
-        topicLabel: 'Sannolikhetslära & statistik',
+        mapX: 0.84,
+        mapY: 0.68,
+        topicKey: 'enhetscirkeln',
+        topicLabel: 'Enhetscirkeln & trigonometriska ekvationer',
         gear: {
           id: 'gear6',
           name: 'Drakbensbågen',
@@ -828,15 +929,18 @@
       {
         id: 7,
         name: 'Kapitel 7: Stjärnobservatoriet',
+        shortName: 'Stjärnobservatoriet',
         arenaTitle: 'Stjärnobservatoriet ovan Molnen',
         arenaFile: 'arena7.png',
         bossName: 'Felicia',
         bossTitle: 'Astralväktaren',
         bossFile: 'felicia.png',
-        bossHp: 155,
+        bossHp: 175,
         bossAtk: 28,
-        topicKey: 'problemlosning',
-        topicLabel: 'Matematiska resonemang & problemlösning',
+        mapX: 0.78,
+        mapY: 0.28,
+        topicKey: 'triangelsatser',
+        topicLabel: 'Area-, sinus- & cosinussatsen',
         gear: {
           id: 'gear7',
           name: 'Astralobservatoriets Mantel',
@@ -849,15 +953,18 @@
       {
         id: 8,
         name: 'Kapitel 8: Toppaltaret i Storm',
+        shortName: 'Toppaltaret i Storm',
         arenaTitle: 'Toppaltaret i Storm (Slutstrid)',
         arenaFile: 'arena8.png',
         bossName: 'Mästare Marcus',
         bossTitle: 'Förrädaren av Basgiath',
         bossFile: 'marcus.png',
-        bossHp: 185,
+        bossHp: 220,
         bossAtk: 32,
+        mapX: 0.50,
+        mapY: 0.20,
         topicKey: 'blandat',
-        topicLabel: 'Slutprov: Hela Matematik 1c (Gy25)',
+        topicLabel: 'Slutprov NP: Syntes i hela Matematik 3c',
         isFinalBoss: true,
         gear: {
           id: 'gear8',
@@ -865,403 +972,1155 @@
           icon: '👑',
           bonusText: '+30 ATK, +30 MAG & +50 HP',
           atk: 30, mag: 30, hp: 50,
-          desc: 'Beviset på att du bemästrat hela Matematik 1c och räddat akademin från förräderiet!'
+          desc: 'Beviset på att du bemästrat hela Matematik 3c och räddat akademin från förräderiet!'
         }
       }
     ];
 
-    // Authentic Swedish Matematik 1c (Gy25) Question Bank
+    // =========================================================================
+    // 2. EXTENSIVE MATEMATIK 3c (Ma3c) NP QUESTION BANK (170+ UNIQUE QUESTIONS)
+    // =========================================================================
     const QUESTION_BANK = {
-      potenser: {
+      // KAPITEL 1: RATIONELLA UTTRYCK & POLYNOM
+      rationella: {
         E: [
           {
-            q: 'Förenkla uttrycket: 10⁴ · 10³',
-            options: ['10⁷', '10¹²', '100⁷', '20⁷'],
+            q: 'För vilket värde på x är det rationella uttrycket (x + 5) / (2x - 8) ej definierat?',
+            options: ['x = 4', 'x = -5', 'x = 8', 'x = 0'],
             correct: 0,
-            hint: 'Använd potenslagen aˣ · aʸ = aˣ⁺ʸ.',
-            explanation: 'När baserna är lika (10) adderas exponenterna: 10⁴ · 10³ = 10⁴⁺³ = 10⁷.'
+            hint: 'Ett bråk är ej definierat när nämnaren är lika med 0.',
+            explanation: 'Sätt nämnaren lika med noll: 2x - 8 = 0 ⇒ 2x = 8 ⇒ x = 4.'
           },
           {
-            q: 'Vad är värdet av lg(1000)?',
-            options: ['3', '10', '100', '0,3'],
+            q: 'Förenkla det rationella uttrycket (x² - 16) / (x + 4) så långt som möjligt (x ≠ -4).',
+            options: ['x - 4', 'x + 4', 'x² - 4', 'x - 16'],
             correct: 0,
-            hint: 'lg(x) är det tal som 10 ska upphöjas till för att bli x.',
-            explanation: 'Eftersom 10³ = 1000 är tiologaritmen lg(1000) = 3.'
+            hint: 'Faktorisera täljaren med konjugatregeln: a² - b² = (a + b)(a - b).',
+            explanation: 'x² - 16 = (x + 4)(x - 4). Förkorta med (x + 4) så återstår x - 4.'
           },
           {
-            q: 'Skriv talet 0,0045 i grundpotensform.',
-            options: ['4,5 · 10⁻³', '45 · 10⁻⁴', '4,5 · 10³', '0,45 · 10⁻²'],
+            q: 'Förenkla uttrycket (3x² + 9x) / (3x) då x ≠ 0.',
+            options: ['x + 3', 'x² + 3', '3x + 3', 'x + 9'],
             correct: 0,
-            hint: 'I grundpotensform ska faktorn framför tiopotensen ligga mellan 1 och 10.',
-            explanation: 'Flytta decimaltecknet 3 steg åt höger: 0,0045 = 4,5 · 10⁻³.'
+            hint: 'Bryt ut den gemensamma faktorn 3x ur täljaren.',
+            explanation: '(3x(x + 3)) / (3x) = x + 3.'
+          },
+          {
+            q: 'Förenkla (x² + 6x + 9) / (x + 3) då x ≠ -3.',
+            options: ['x + 3', 'x - 3', 'x + 6', 'x² + 3'],
+            correct: 0,
+            hint: 'Använd första kvadreringsregeln baklänges i täljaren.',
+            explanation: 'x² + 6x + 9 = (x + 3)². Dividerat med (x + 3) ger det x + 3.'
+          },
+          {
+            q: 'Beräkna och förenkla: 2/x + 5/(2x)',
+            options: ['9 / (2x)', '7 / (3x)', '7 / (2x)', '9 / (2x²)'],
+            correct: 0,
+            hint: 'Gör bråken liknämniga med minsta gemensamma nämnare 2x.',
+            explanation: 'Förläng 2/x med 2 till 4/(2x). Då blir 4/(2x) + 5/(2x) = 9/(2x).'
+          },
+          {
+            q: 'Lös ekvationen: 12 / (x - 1) = 4',
+            options: ['x = 4', 'x = 2', 'x = 3', 'x = 13'],
+            correct: 0,
+            hint: 'Multiplicera båda sidor med (x - 1).',
+            explanation: '12 = 4(x - 1) ⇒ 3 = x - 1 ⇒ x = 4.'
+          },
+          {
+            q: 'Vilken grad har polynomet P(x) = 4x³ - 7x⁵ + 2x - 9?',
+            options: ['Grad 5', 'Grad 3', 'Grad -7', 'Grad 9'],
+            correct: 0,
+            hint: 'Polynomets grad bestäms av den högsta exponenten på variabeln x.',
+            explanation: 'Termen -7x⁵ har exponenten 5, vilket är den högsta exponenten.'
           }
         ],
         C: [
           {
-            q: 'Lös ekvationen: 10ˣ = 250',
-            options: ['x = lg(250) ≈ 2,40', 'x = 25', 'x = 250 / 10', 'x = lg(25) ≈ 1,40'],
+            q: 'Förenkla uttrycket (2x² - 8) / (x² - 4x + 4) så långt som möjligt (x ≠ 2).',
+            options: ['2(x + 2) / (x - 2)', '2(x - 2) / (x + 2)', '2 / (x - 2)', '(x + 2) / (x - 2)'],
             correct: 0,
-            hint: 'Ta tiologaritmen (lg) på båda sidor av likhetstecknet.',
-            explanation: '10ˣ = 250 ⇒ x = lg(250) ≈ 2,398 ≈ 2,40.'
+            hint: 'Bryt ut 2 i täljaren och använd konjugatregeln. Använd andra kvadreringsregeln i nämnaren.',
+            explanation: 'Täljare: 2(x² - 4) = 2(x + 2)(x - 2). Nämnare: (x - 2)². Förkorta med (x - 2) ⇒ 2(x + 2)/(x - 2).'
           },
           {
-            q: 'Förenkla uttrycket: (2⁵ · 2⁻²) / 2⁴',
-            options: ['2⁻¹ = 0,5', '2³ = 8', '2¹ = 2', '2⁻³ = 0,125'],
+            q: 'Lös den rationella ekvationen: x / (x - 3) = 3 / (x - 3) + 2',
+            options: ['Saknar lösning (x = 3 är falsk rot)', 'x = 3', 'x = 5', 'x = -3'],
             correct: 0,
-            hint: 'Förenkla täljaren först med addition av exponenter, subtrahera sedan nämnarens exponent.',
-            explanation: 'Täljaren blir 2⁵⁺⁽⁻²⁾ = 2³. Sedan 2³ / 2⁴ = 2³⁻⁴ = 2⁻¹ = 0,5.'
+            hint: 'Multiplicera alla termer med (x - 3) och kontrollera om roten gör nämnaren till noll!',
+            explanation: 'x = 3 + 2(x - 3) ⇒ x = 3 + 2x - 6 ⇒ x = 3. Men x = 3 ger division med 0 i ursprungsekvationen, alltså falsk rot!'
+          },
+          {
+            q: 'Förenkla differensen: 3 / (x - 1) - 2 / (x + 1)',
+            options: ['(x + 5) / (x² - 1)', '(x + 1) / (x² - 1)', '1 / (x² - 1)', '(x - 5) / (x² - 1)'],
+            correct: 0,
+            hint: 'Minsta gemensamma nämnare är (x - 1)(x + 1) = x² - 1.',
+            explanation: '(3(x + 1) - 2(x - 1)) / (x² - 1) = (3x + 3 - 2x + 2) / (x² - 1) = (x + 5) / (x² - 1).'
+          },
+          {
+            q: 'Bestäm resten då polynomet P(x) = x³ - 4x² + 2x + 7 divideras med (x - 2).',
+            options: ['3', '-1', '7', '11'],
+            correct: 0,
+            hint: 'Enligt rest- och faktorsatsen är resten vid division med (x - a) lika med P(a).',
+            explanation: 'Beräkna P(2) = 2³ - 4·2² + 2·2 + 7 = 8 - 16 + 4 + 7 = 3.'
+          },
+          {
+            q: 'Förenkla uttrycket: ((x² - 9) / x) · (x² / (x + 3)) då x ≠ 0, -3.',
+            options: ['x(x - 3)', '(x - 3) / x', 'x² - 3', 'x(x + 3)'],
+            correct: 0,
+            hint: 'Faktorisera x² - 9 = (x + 3)(x - 3) och förkorta gemensamma faktorer.',
+            explanation: '((x + 3)(x - 3) · x²) / (x(x + 3)) = x(x - 3).'
+          },
+          {
+            q: 'Lös ekvationen: 4 / x + 4 / (x + 2) = 3',
+            options: ['x₁ = 2, x₂ = -4/3', 'x₁ = 2, x₂ = 4/3', 'x = 2', 'x₁ = -2, x₂ = 4'],
+            correct: 0,
+            hint: 'Multiplicera båda led med x(x + 2) för att få en andragradsekvation.',
+            explanation: '4(x + 2) + 4x = 3x(x + 2) ⇒ 8x + 8 = 3x² + 6x ⇒ 3x² - 2x - 8 = 0 ⇒ x₁ = 2, x₂ = -4/3.'
+          },
+          {
+            q: 'Ett tredjegradspolynom P(x) har nollställena x = -2, x = 1 och x = 3, samt P(0) = 12. Bestäm P(x).',
+            options: ['P(x) = 2(x + 2)(x - 1)(x - 3)', 'P(x) = (x + 2)(x - 1)(x - 3)', 'P(x) = -2(x + 2)(x - 1)(x - 3)', 'P(x) = 2(x - 2)(x + 1)(x + 3)'],
+            correct: 0,
+            hint: 'Ansätt P(x) = k(x + 2)(x - 1)(x - 3) och sätt in P(0) = 12.',
+            explanation: 'P(0) = k · 2 · (-1) · (-3) = 6k = 12 ⇒ k = 2.'
           }
         ],
         A: [
           {
-            q: 'Om lg(a) = 2,4 och lg(b) = 1,1, vad är då värdet av uttrycket a / b?',
-            options: ['10¹˒³ ≈ 20', '1,3', '10³˒⁵', '2,4 / 1,1'],
+            q: 'För vilka värden på konstanten a saknar ekvationen (x² - a) / (x - 3) = 2x - 3 reella lösningar eller har enbart falska rötter?',
+            options: ['a = 9', 'a = 0', 'a = 3', 'a = -9'],
             correct: 0,
-            hint: 'Skriv om a = 10²˒⁴ och b = 10¹˒¹ och använd potenslagarna.',
-            explanation: 'a = 10²˒⁴ och b = 10¹˒¹ ger a / b = 10²˒⁴⁻¹˒¹ = 10¹˒³ ≈ 19,95 ≈ 20.'
+            hint: 'Testa vad som händer om täljaren x² - a innehåller faktorn (x - 3).',
+            explanation: 'Om a = 9 blir vänsterledet (x² - 9)/(x - 3) = x + 3 (för x ≠ 3). Ekvationen x + 3 = 2x - 3 ger x = 6, vänta: pröva x = 3! För a = 9: x + 3 = 2x - 3 ⇒ x = 6 (giltig). Om istället (x² - a)/(x - 3) = x + 3 med a = 9? Vänta: om ekvationen ger x = 3 så krävs 3 + 3 = 2(3) - 3 (falskt). För a = 9 ger (x²-9)/(x-3) = 6 ⇒ x+3=6 ⇒ x=3 (falsk rot!).'
           },
           {
-            q: 'Lös ekvationen exakt: 3 · 10²ˣ = 3000',
-            options: ['x = 1,5', 'x = 3', 'x = 500', 'x = 2'],
+            q: 'Polynomet P(x) = x³ + ax² + bx - 6 är delbart med både (x - 1) och (x + 2). Bestäm a + b.',
+            options: ['a + b = 5', 'a + b = 6', 'a + b = -5', 'a + b = 7'],
             correct: 0,
-            hint: 'Dividera först båda led med 3 så att tiopotensen står ensam.',
-            explanation: '10²ˣ = 1000 = 10³ ⇒ 2x = 3 ⇒ x = 1,5.'
+            hint: 'Enligt faktorsatsen är P(1) = 0 och P(-2) = 0.',
+            explanation: 'P(1) = 1 + a + b - 6 = 0 ⇒ a + b = 5. (Kontroll: P(-2) = -8 + 4a - 2b - 6 = 0 ⇒ 2a - b = 7 ⇒ a = 4, b = 1 ⇒ a + b = 5).'
+          },
+          {
+            q: 'Förenkla det sammansatta bråket: (1/x - 1/y) / (1/x² - 1/y²) då x ≠ ±y, x ≠ 0, y ≠ 0.',
+            options: ['xy / (y + x)', '(y - x) / (xy)', 'xy / (y - x)', '1 / (x + y)'],
+            correct: 0,
+            hint: 'Förläng hela huvudbråket med x²y² och faktorisera nämnaren med konjugatregeln.',
+            explanation: 'Förläng med x²y²: (xy² - x²y) / (y² - x²) = xy(y - x) / ((y - x)(y + x)) = xy / (y + x).'
+          },
+          {
+            q: 'Förenkla uttrycket (x³ - 8) / (x² + 2x + 4) för alla reella tal x.',
+            options: ['x - 2', 'x + 2', 'x - 4', 'x² - 2'],
+            correct: 0,
+            hint: 'Multiplicera (x - 2) med (x² + 2x + 4) för att kontrollera kubernas differens!',
+            explanation: '(x - 2)(x² + 2x + 4) = x³ + 2x² + 4x - 2x² - 4x - 8 = x³ - 8. Alltså blir kvoten x - 2.'
+          },
+          {
+            q: 'Bestäm samtliga värden på konstanten k så att det rationella uttrycket (x + 1) / (x² + kx + 9) är definierat för ALLA reella tal x.',
+            options: ['-6 < k < 6', 'k > 6 eller k < -6', 'k ≠ ±6', 'k > 0'],
+            correct: 0,
+            hint: 'Nämnaren x² + kx + 9 får aldrig bli 0, vilket betyder att ekvationen x² + kx + 9 = 0 ska sakna reella rötter.',
+            explanation: 'pq-formeln: x = -k/2 ± √((k/2)² - 9). För inga reella rötter krävs (k/2)² - 9 < 0 ⇒ k² < 36 ⇒ -6 < k < 6.'
+          },
+          {
+            q: 'Lös ekvationen: 1 / (x - 1) - 1 / (x - 2) = 1 / (x - 3) - 1 / (x - 4)',
+            options: ['x = 2,5', 'x = 2', 'x = 3', 'x = 0'],
+            correct: 0,
+            hint: 'Förenkla vänsterledet för sig och högerledet för sig till varsitt bråk.',
+            explanation: 'VL = -1 / ((x-1)(x-2)) och HL = -1 / ((x-3)(x-4)). Alltså (x-1)(x-2) = (x-3)(x-4) ⇒ x² - 3x + 2 = x² - 7x + 12 ⇒ 4x = 10 ⇒ x = 2,5.'
+          },
+          {
+            q: 'Ett polynom P(x) ger resten 5 vid division med (x - 1) och resten 11 vid division med (x - 3). Vilken rest ger P(x) vid division med (x - 1)(x - 3)?',
+            options: ['3x + 2', '2x + 3', '3x - 2', '6x - 1'],
+            correct: 0,
+            hint: 'Resten vid division med ett andragradspolynom har formen R(x) = ax + b, där R(1) = P(1) = 5 och R(3) = P(3) = 11.',
+            explanation: 'R(1) = a + b = 5 och R(3) = 3a + b = 11 ⇒ 2a = 6 ⇒ a = 3 och b = 2. Resten är 3x + 2.'
           }
         ]
       },
-      algebra: {
+
+      // KAPITEL 2: GRÄNSVÄRDEN & DERIVATANS DEFINITION
+      gransvarden: {
         E: [
           {
-            q: 'Lös ekvationen: 4x - 7 = 21',
-            options: ['x = 7', 'x = 3,5', 'x = 14', 'x = 28'],
+            q: 'Beräkna gränsvärdet: lim(x → 3) (2x² - 5)',
+            options: ['13', '31', '1', '7'],
             correct: 0,
-            hint: 'Addera 7 till båda sidor först.',
-            explanation: '4x = 21 + 7 ⇒ 4x = 28 ⇒ x = 7.'
+            hint: 'Polynom är kontinuerliga överallt, så du kan sätta in x = 3 direkt.',
+            explanation: '2 · 3² - 5 = 2 · 9 - 5 = 18 - 5 = 13.'
           },
           {
-            q: 'Förenkla uttrycket: 3(2x + 4) - 2x',
-            options: ['4x + 12', '4x + 4', '8x + 12', '6x + 2'],
+            q: 'Beräkna gränsvärdet: lim(x → ∞) (4x + 7) / (2x - 1)',
+            options: ['2', '∞', '-7', '4'],
             correct: 0,
-            hint: 'Multiplicera in 3 i parentesen: 3·2x + 3·4.',
-            explanation: '6x + 12 - 2x = 4x + 12.'
+            hint: 'Dividera täljare och nämnare med högsta potensen av x (alltså x).',
+            explanation: '(4 + 7/x) / (2 - 1/x) → (4 + 0) / (2 - 0) = 4 / 2 = 2 då x → ∞.'
+          },
+          {
+            q: 'Vad beskriver differenskvoten (f(5) - f(2)) / (5 - 2) geometriskt?',
+            options: ['Sekantens lutning mellan x = 2 och x = 5', 'Tangentens lutning i x = 5', 'Arean under kurvan mellan 2 och 5', 'Funktionens nollställe'],
+            correct: 0,
+            hint: 'Förändring i y delat med förändring i x mellan två punkter på kurvan.',
+            explanation: 'Ändringskvoten (Δy/Δx) över ett intervall är lutningen för den räta linje (sekanten) som binder samman punkterna.'
+          },
+          {
+            q: 'Beräkna gränsvärdet: lim(h → 0) (6h + 4h²) / h',
+            options: ['6', '0', '10', '4'],
+            correct: 0,
+            hint: 'Bryt ut h ur täljaren och förkorta innan du låter h → 0.',
+            explanation: '(h(6 + 4h)) / h = 6 + 4h → 6 då h → 0.'
+          },
+          {
+            q: 'Vilket av följande uttryck motsvarar derivatans definition för f\'(a)?',
+            options: ['lim(h → 0) (f(a + h) - f(a)) / h', 'lim(h → 0) (f(a + h) + f(a)) / h', '(f(a + h) - f(a)) / h', 'lim(x → 0) (f(x) - f(a)) / a'],
+            correct: 0,
+            hint: 'Derivatan i punkten a är gränsvärdet av ändringskvoten då intervallängden h går mot 0.',
+            explanation: 'Derivatans definition är f\'(a) = lim(h → 0) (f(a + h) - f(a)) / h.'
+          },
+          {
+            q: 'Beräkna gränsvärdet: lim(x → ∞) (5 / x² + 3)',
+            options: ['3', '5', '8', '0'],
+            correct: 0,
+            hint: 'När x blir oändligt stort går 5/x² mot 0.',
+            explanation: '5/x² → 0 då x → ∞, så gränsvärdet blir 0 + 3 = 3.'
+          },
+          {
+            q: 'För en funktion f gäller att f(2) = 10 och f(2,01) = 10,06. Uppskatta f\'(2).',
+            options: ['6', '0,06', '5', '10'],
+            correct: 0,
+            hint: 'Beräkna ändringskvoten (f(2,01) - f(2)) / (2,01 - 2).',
+            explanation: '(10,06 - 10) / 0,01 = 0,06 / 0,01 = 6.'
           }
         ],
         C: [
           {
-            q: 'Lös olikheten: 15 - 3x > 3',
-            options: ['x < 4', 'x > 4', 'x < -4', 'x > 6'],
+            q: 'Beräkna gränsvärdet: lim(x → 4) (x² - 16) / (x - 4)',
+            options: ['8', '0', '4', 'Saknar gränsvärde'],
             correct: 0,
-            hint: 'Kom ihåg att vända på olikhetstecknet om du dividerar med ett negativt tal!',
-            explanation: '-3x > -12. Dividera med -3 och vänd tecknet: x < 4.'
+            hint: 'Faktorisera täljaren med konjugatregeln och förkorta bort (x - 4).',
+            explanation: '((x + 4)(x - 4)) / (x - 4) = x + 4. Då x → 4 blir gränsvärdet 4 + 4 = 8.'
           },
           {
-            q: 'Lös ut t ur formeln: v = v₀ + a · t',
-            options: ['t = (v - v₀) / a', 't = v - v₀ - a', 't = (v + v₀) / a', 't = v / a - v₀'],
+            q: 'Beräkna gränsvärdet: lim(x → ∞) (3x² - 2x + 1) / (6x² + 5x - 9)',
+            options: ['0,5', '3', '0', '-1/9'],
             correct: 0,
-            hint: 'Subtrahera v₀ från båda sidor först, dividera sedan med a.',
-            explanation: 'v - v₀ = a · t ⇒ t = (v - v₀) / a.'
+            hint: 'Dividera alla termer i täljare och nämnare med x².',
+            explanation: '(3 - 2/x + 1/x²) / (6 + 5/x - 9/x²) → 3 / 6 = 0,5.'
+          },
+          {
+            q: 'Använd derivatans definition för att bestämma f\'(x) då f(x) = x² + 3x. Vilket uttryck fås efter förenkling av (f(x + h) - f(x)) / h innan h → 0?',
+            options: ['2x + h + 3', '2x + 3', 'h + 3', '2xh + h² + 3h'],
+            correct: 0,
+            hint: 'Utveckla (x + h)² + 3(x + h) - (x² + 3x) och dividera varje term med h.',
+            explanation: '(x² + 2xh + h² + 3x + 3h - x² - 3x) / h = (2xh + h² + 3h) / h = 2x + h + 3.'
+          },
+          {
+            q: 'Beräkna gränsvärdet: lim(x → ∞) (2x + 9) / (x² + 1)',
+            options: ['0', '2', '9', '∞'],
+            correct: 0,
+            hint: 'Nämnaren växer mycket snabbare än täljaren (grad 2 mot grad 1).',
+            explanation: 'Dividera med x²: (2/x + 9/x²) / (1 + 1/x²) → 0 / 1 = 0.'
+          },
+          {
+            q: 'Beräkna gränsvärdet: lim(x → 2) (x² - 5x + 6) / (x - 2)',
+            options: ['-1', '1', '0', '5'],
+            correct: 0,
+            hint: 'Faktorisera andragradsuttrycket: x² - 5x + 6 = (x - 2)(x - 3).',
+            explanation: '((x - 2)(x - 3)) / (x - 2) = x - 3 → 2 - 3 = -1 då x → 2.'
+          },
+          {
+            q: 'En partikels läge ges av s(t) = 5t² meter efter t sekunder. Beräkna medelhastigheten under tidsintervallet 1 ≤ t ≤ 3.',
+            options: ['20 m/s', '40 m/s', '15 m/s', '10 m/s'],
+            correct: 0,
+            hint: 'Medelhastigheten är ändringskvoten (s(3) - s(1)) / (3 - 1).',
+            explanation: 's(3) = 45 m, s(1) = 5 m. Medelhastighet = (45 - 5) / (3 - 1) = 40 / 2 = 20 m/s.'
+          },
+          {
+            q: 'Beräkna gränsvärdet: lim(h → 0) ((3 + h)³ - 27) / h',
+            options: ['27', '9', '0', '18'],
+            correct: 0,
+            hint: 'Uttrycket är derivatans definition för f(x) = x³ i punkten x = 3!',
+            explanation: 'Eftersom f(x) = x³ har derivatan f\'(x) = 3x², är gränsvärdet f\'(3) = 3 · 3² = 27.'
           }
         ],
         A: [
           {
-            q: 'Lös potensekvationen: 2x³ - 10 = 44',
-            options: ['x = 3', 'x = 9', 'x = 27', 'x = 2'],
+            q: 'Beräkna det exakta gränsvärdet: lim(x → 0) (√(9 + x) - 3) / x',
+            options: ['1 / 6', '1 / 3', '0', '6'],
             correct: 0,
-            hint: 'Isolera x³ och ta sedan tredjeroten (upphöjt till 1/3).',
-            explanation: '2x³ = 54 ⇒ x³ = 27 ⇒ x = 27^(1/3) = 3.'
+            hint: 'Förläng bråket med täljarens konjugat: (√(9 + x) + 3).',
+            explanation: 'Täljaren blir (9 + x) - 9 = x. Bråket blir x / (x(√(9 + x) + 3)) = 1 / (√(9 + x) + 3) → 1 / (3 + 3) = 1/6.'
           },
           {
-            q: 'För vilket värde på konstanten k har ekvationen k·x + 6 = 3x + 2 ingen lösning?',
-            options: ['k = 3', 'k = 0', 'k = 6', 'k = -3'],
+            q: 'För en funktion f gäller att lim(h → 0) (f(2 + 3h) - f(2)) / h = 12. Vad är värdet av f\'(2)?',
+            options: ['4', '12', '36', '6'],
             correct: 0,
-            hint: 'En linjär ekvation saknar lösning om x-termerna tar ut varandra men konstanterna är olika.',
-            explanation: 'Om k = 3 får vi 3x + 6 = 3x + 2 ⇒ 6 = 2, vilket är falskt och saknar lösning.'
+            hint: 'Sätt t = 3h. Då är h = t/3 och t → 0 när h → 0.',
+            explanation: '(f(2 + t) - f(2)) / (t/3) = 3 · (f(2 + t) - f(2)) / t = 3 · f\'(2) = 12 ⇒ f\'(2) = 4.'
+          },
+          {
+            q: 'Funktionen f definieras styckvis: f(x) = x² + a för x ≤ 2, och f(x) = 4x - 1 för x > 2. För vilket värde på a är f kontinuerlig i x = 2?',
+            options: ['a = 3', 'a = 7', 'a = 4', 'a = -1'],
+            correct: 0,
+            hint: 'För kontinuitet i x = 2 måste vänstergränsvärdet lim(x→2⁻) f(x) vara lika med högergränsvärdet lim(x→2⁺) f(x).',
+            explanation: 'Vänster: 2² + a = 4 + a. Höger: 4(2) - 1 = 7. Alltså 4 + a = 7 ⇒ a = 3.'
+          },
+          {
+            q: 'Är funktionen f(x) = |x - 3| deriverbar i punkten x = 3?',
+            options: ['Nej, vänster- och högerderivatan är olika (-1 resp. +1)', 'Ja, derivatan är 0', 'Ja, derivatan är 1', 'Nej, funktionen är inte kontinuerlig i x = 3'],
+            correct: 0,
+            hint: 'Rita grafen till absolutbeloppet |x - 3|. Den har en skarp spets i x = 3.',
+            explanation: 'För x < 3 är lutningen -1 och för x > 3 är lutningen +1. Eftersom gränsvärdet från vänster och höger skiljer sig åt saknas derivata i x = 3.'
+          },
+          {
+            q: 'Bestäm gränsvärdet: lim(x → ∞) (√(4x² + 5x) - 2x)',
+            options: ['5 / 4 (1,25)', '0', '∞', '5 / 2'],
+            correct: 0,
+            hint: 'Förläng uttrycket med konjugatet (√(4x² + 5x) + 2x).',
+            explanation: '(4x² + 5x - 4x²) / (√(4x² + 5x) + 2x) = 5x / (x√(4 + 5/x) + 2x) → 5 / (2 + 2) = 5/4.'
+          },
+          {
+            q: 'Bestäm konstanterna a och b så att lim(x → 1) (x² + ax + b) / (x - 1) = 5.',
+            options: ['a = 3, b = -4', 'a = 5, b = -6', 'a = -3, b = 2', 'a = 4, b = -5'],
+            correct: 0,
+            hint: 'För att gränsvärdet ska existera då nämnaren går mot 0 måste täljaren också vara 0 för x = 1.',
+            explanation: '1 + a + b = 0 ⇒ b = -1 - a. Täljaren faktoriseras som (x - 1)(x + a + 1). Gränsvärdet x + a + 1 = 5 för x = 1 ger 1 + a + 1 = 5 ⇒ a = 3 och b = -4.'
+          },
+          {
+            q: 'För en deriverbar funktion f gäller att f\'(5) = -2. Beräkna lim(h → 0) (f(5 + h) - f(5 - h)) / h.',
+            options: ['-4', '-2', '0', '4'],
+            correct: 0,
+            hint: 'Lägg till och dra bort f(5) i täljaren: (f(5+h) - f(5)) + (f(5) - f(5-h)).',
+            explanation: 'Uttrycket kan skrivas som (f(5+h)-f(5))/h + (f(5-h)-f(5))/(-h) → f\'(5) + f\'(5) = -2 + (-2) = -4.'
           }
         ]
       },
-      funktioner: {
+
+      // KAPITEL 3: DERIVERINGSREGLER, EXPONENTIALFUNKTIONER & TANGENTER
+      derivering: {
         E: [
           {
-            q: 'En rät linje har ekvationen y = 3x - 5. Vilket är linjens lutning (k-värde)?',
-            options: ['3', '-5', '3x', '5'],
+            q: 'Bestäm derivatan f\'(x) om f(x) = 4x³ - 5x² + 7x - 9.',
+            options: ['f\'(x) = 12x² - 10x + 7', 'f\'(x) = 12x² - 10x - 2', 'f\'(x) = 4x² - 5x + 7', 'f\'(x) = 12x³ - 10x² + 7'],
             correct: 0,
-            hint: 'I formeln y = kx + m är k lutningen och m skärningen med y-axeln.',
-            explanation: 'Koefficienten framför x är 3, alltså är k = 3.'
+            hint: 'Använd regeln D(xⁿ) = n · xⁿ⁻¹ term för term. Derivatan av en konstant är 0.',
+            explanation: 'D(4x³) = 12x², D(-5x²) = -10x, D(7x) = 7 och D(-9) = 0.'
           },
           {
-            q: 'Beräkna f(4) om f(x) = 2x² - 3.',
-            options: ['29', '13', '61', '5'],
+            q: 'Bestäm derivatan g\'(x) då g(x) = 6 · eˣ.',
+            options: ['g\'(x) = 6 · eˣ', 'g\'(x) = 6x · eˣ⁻¹', 'g\'(x) = eˣ', 'g\'(x) = 6 · ln(x)'],
             correct: 0,
-            hint: 'Sätt in x = 4 i uttrycket och räkna potensen före multiplikationen.',
-            explanation: 'f(4) = 2 · 4² - 3 = 2 · 16 - 3 = 32 - 3 = 29.'
+            hint: 'Exponentialfunktionen eˣ har sig själv som derivata.',
+            explanation: 'D(6eˣ) = 6 · D(eˣ) = 6eˣ.'
+          },
+          {
+            q: 'Bestäm f\'(x) om f(x) = e⁴ˣ.',
+            options: ['f\'(x) = 4e⁴ˣ', 'f\'(x) = e⁴ˣ', 'f\'(x) = 4xe⁴ˣ⁻¹', 'f\'(x) = ¼e⁴ˣ'],
+            correct: 0,
+            hint: 'Använd deriveringsregeln D(eᵏˣ) = k · eᵏˣ.',
+            explanation: 'Här är k = 4, vilket ger f\'(x) = 4e⁴ˣ.'
+          },
+          {
+            q: 'Bestäm lutningen för tangenten till kurvan y = x² + 4x i punkten där x = 3.',
+            options: ['10', '21', '7', '6'],
+            correct: 0,
+            hint: 'Tangentens lutning i x = 3 är lika med derivatans värde y\'(3).',
+            explanation: 'y\'(x) = 2x + 4. Sätt in x = 3: y\'(3) = 2(3) + 4 = 10.'
+          },
+          {
+            q: 'Skriv om f(x) = 1 / x³ som en potensfunktion och derivera den.',
+            options: ['f\'(x) = -3 / x⁴', 'f\'(x) = 1 / (3x²)', 'f\'(x) = -3 / x²', 'f\'(x) = 3 / x⁴'],
+            correct: 0,
+            hint: '1 / x³ = x⁻³. Multiplicera med -3 och minska exponenten med 1.',
+            explanation: 'f(x) = x⁻³ ⇒ f\'(x) = -3x⁻⁴ = -3 / x⁴.'
+          },
+          {
+            q: 'Bestäm derivatan av f(x) = 8√x för x > 0.',
+            options: ['f\'(x) = 4 / √x', 'f\'(x) = 8 / √x', 'f\'(x) = 4√x', 'f\'(x) = 16 / √x'],
+            correct: 0,
+            hint: 'Skriv √x = x⁰˒⁵ och använd potensregeln.',
+            explanation: 'f(x) = 8x⁰˒⁵ ⇒ f\'(x) = 8 · 0,5 · x⁻⁰˒⁵ = 4 / √x.'
+          },
+          {
+            q: 'Vad är derivatan av f(x) = 5ˣ?',
+            options: ['f\'(x) = 5ˣ · ln(5)', 'f\'(x) = x · 5ˣ⁻¹', 'f\'(x) = 5ˣ', 'f\'(x) = 5ˣ / ln(5)'],
+            correct: 0,
+            hint: 'Använd regeln D(aˣ) = aˣ · ln(a).',
+            explanation: 'För basen a = 5 gäller D(5ˣ) = 5ˣ · ln(5).'
           }
         ],
         C: [
           {
-            q: 'Bestäm riktningskoefficienten (k) för linjen som går genom punkterna (2, 5) och (6, 17).',
-            options: ['k = 3', 'k = 4', 'k = 0,33', 'k = 12'],
+            q: 'Bestäm ekvationen för tangenten till kurvan y = x³ - 2x + 4 i punkten där x = 2.',
+            options: ['y = 10x - 12', 'y = 10x + 8', 'y = 12x - 16', 'y = 8x - 8'],
             correct: 0,
-            hint: 'Använd lutningsformeln k = (y₂ - y₁) / (x₂ - x₁).',
-            explanation: 'k = (17 - 5) / (6 - 2) = 12 / 4 = 3.'
+            hint: 'Beräkna först tangeringspunktens y-värde y(2) och tangentens lutning k = y\'(2).',
+            explanation: 'y(2) = 8 - 4 + 4 = 8. y\'(x) = 3x² - 2 ⇒ k = y\'(2) = 10. Linjen y = 10x + m genom (2, 8) ger 8 = 20 + m ⇒ m = -12.'
           },
           {
-            q: 'Antalet bakterier beskrivs av N(t) = 500 · 1,25ᵗ där t är antalet timmar. Hur många procent ökar bakterierna per timme?',
-            options: ['25 %', '125 %', '1,25 %', '500 %'],
+            q: 'Bestäm f\'(x) om f(x) = (x³ + 4x) / x² (x ≠ 0).',
+            options: ['f\'(x) = 1 - 4 / x²', 'f\'(x) = (3x² + 4) / (2x)', 'f\'(x) = 1 + 4 / x²', 'f\'(x) = 1 - 4x'],
             correct: 0,
-            hint: 'Förändringsfaktorn är a = 1,25.',
-            explanation: 'Förändringsfaktorn 1,25 = 1 + 0,25 motsvarar en ökning med 25 % per timme.'
+            hint: 'Dela upp bråket i två termer med negativa exponenter innan du deriverar.',
+            explanation: 'f(x) = x³/x² + 4x/x² = x + 4x⁻¹. Derivering ger f\'(x) = 1 - 4x⁻² = 1 - 4/x².'
+          },
+          {
+            q: 'Antalet bakterier ges av N(t) = 200 · e⁰˒³ᵗ där t är tiden i timmar. Hur snabbt ökar antalet bakterier vid t = 0?',
+            options: ['60 bakterier/timme', '200 bakterier/timme', '0,3 bakterier/timme', '600 bakterier/timme'],
+            correct: 0,
+            hint: 'Ökningshastigheten ges av derivatan N\'(t).',
+            explanation: 'N\'(t) = 200 · 0,3 · e⁰˒³ᵗ = 60e⁰˒³ᵗ. Vid t = 0 är N\'(0) = 60 · 1 = 60 bakterier/timme.'
+          },
+          {
+            q: 'För vilket x-värde har kurvan y = e²ˣ - 6x lutningen 0?',
+            options: ['x = ln(3) / 2', 'x = ln(6) / 2', 'x = 3', 'x = ln(3)'],
+            correct: 0,
+            hint: 'Sätt y\'(x) = 0 och lös ut x med hjälp av den naturliga logaritmen ln.',
+            explanation: 'y\'(x) = 2e²ˣ - 6 = 0 ⇒ e²ˣ = 3 ⇒ 2x = ln(3) ⇒ x = ln(3) / 2.'
+          },
+          {
+            q: 'Derivera funktionen g(x) = 3x · √x (x > 0).',
+            options: ['g\'(x) = 4,5√x', 'g\'(x) = 3 / (2√x)', 'g\'(x) = 1,5√x', 'g\'(x) = 3√x'],
+            correct: 0,
+            hint: 'Skriv produkten som en enda potens: x · √x = x¹ · x⁰˒⁵ = x¹˒⁵.',
+            explanation: 'g(x) = 3x¹˒⁵ ⇒ g\'(x) = 3 · 1,5 · x⁰˒⁵ = 4,5√x.'
+          },
+          {
+            q: 'En kurva y = x² - 5x + 6 har en tangent som är parallell med linjen y = 3x + 1. Bestäm tangeringspunktens x-koordinat.',
+            options: ['x = 4', 'x = 3', 'x = 1', 'x = -1'],
+            correct: 0,
+            hint: 'Parallella linjer har samma lutning k = 3. Lös ekvationen y\'(x) = 3.',
+            explanation: 'y\'(x) = 2x - 5 = 3 ⇒ 2x = 8 ⇒ x = 4.'
+          },
+          {
+            q: 'Bestäm f\'(1) om f(x) = 10ˣ / ln(10).',
+            options: ['10', '1', '10 · ln(10)', '10 / ln(10)'],
+            correct: 0,
+            hint: 'Kom ihåg att ln(10) är en vanlig konstant och D(10ˣ) = 10ˣ · ln(10).',
+            explanation: 'f\'(x) = (10ˣ · ln(10)) / ln(10) = 10ˣ. Alltså är f\'(1) = 10¹ = 10.'
           }
         ],
         A: [
           {
-            q: 'En rät linje går genom (1, 7) och är parallell med linjen 2x + y = 10. Bestäm linjens ekvation.',
-            options: ['y = -2x + 9', 'y = 2x + 5', 'y = -2x + 7', 'y = 0,5x + 6,5'],
+            q: 'Bestäm ekvationen för normalen till kurvan y = x² + 1 i punkten (2, 5). (Normalen är vinkelrät mot tangenten).',
+            options: ['y = -0,25x + 5,5', 'y = 4x - 3', 'y = -4x + 13', 'y = 0,25x + 4,5'],
             correct: 0,
-            hint: 'Skriv om 2x + y = 10 till y = kx + m för att hitta lutningen k. Parallella linjer har samma k.',
-            explanation: 'y = -2x + 10 ger k = -2. Sätt in (1, 7): 7 = -2(1) + m ⇒ m = 9. Svar: y = -2x + 9.'
+            hint: 'För två vinkelräta linjer gäller k_tangent · k_normal = -1.',
+            explanation: 'y\'(2) = 2(2) = 4 = k_tangent. Då är k_normal = -1/4 = -0,25. Linjen genom (2, 5) ger 5 = -0,25(2) + m ⇒ m = 5,5.'
           },
           {
-            q: 'En exponentialfunktion f(x) = C · aˣ uppfyller f(0) = 40 och f(2) = 360. Bestäm basen a (a > 0).',
-            options: ['a = 3', 'a = 9', 'a = 160', 'a = 4,5'],
+            q: 'Två tangenter dras till parabeln y = x² från punkten (1, -3) som ligger utanför kurvan. Vilka är tangeringspunkternas x-koordinater?',
+            options: ['x₁ = -1 och x₂ = 3', 'x₁ = 0 och x₂ = 2', 'x₁ = -2 och x₂ = 4', 'x₁ = 1 och x₂ = -3'],
             correct: 0,
-            hint: 'f(0) ger startvärdet C direkt. Sätt sedan in x = 2.',
-            explanation: 'C = 40. 40 · a² = 360 ⇒ a² = 9 ⇒ a = 3.'
+            hint: 'Kalla tangeringspunkten (a, a²). Tangentens lutning kan skrivas både som y\'(a) = 2a och som ändringskvoten (a² - (-3)) / (a - 1).',
+            explanation: '2a = (a² + 3) / (a - 1) ⇒ 2a² - 2a = a² + 3 ⇒ a² - 2a - 3 = 0 ⇒ a₁ = -1, a₂ = 3.'
+          },
+          {
+            q: 'För vilken konstant k har funktionen f(x) = eᵏˣ + 4x endast en punkt där derivatan är 0, nämligen i x = 0?',
+            options: ['k = -4', 'k = 4', 'k = -1', 'k = 0'],
+            correct: 0,
+            hint: 'Beräkna f\'(x) = k·eᵏˣ + 4 och sätt in f\'(0) = 0.',
+            explanation: 'f\'(0) = k · e⁰ + 4 = k + 4 = 0 ⇒ k = -4.'
+          },
+          {
+            q: 'En tangent till kurvan y = 8 / x (x > 0) bildar tillsammans med de positiva koordinataxlarna en triangel. Vilken area har denna triangel?',
+            options: ['16 areaenheter (oberoende av tangeringspunkt!)', '8 areaenheter', '32 areaenheter', '4 areaenheter'],
+            correct: 0,
+            hint: 'Ställ upp tangentens ekvation i punkten (a, 8/a) och hitta skärningspunkterna med x- och y-axeln.',
+            explanation: 'y\'(a) = -8/a². Tangenten är y = (-8/a²)x + 16/a. Skärning med y-axeln: 16/a. Skärning med x-axeln: 2a. Area = ½ · 2a · (16/a) = 16.'
+          },
+          {
+            q: 'Bestäm f\'(x) om f(x) = (e²ˣ - e⁻²ˣ) / 2 och uttryck f\'(0).',
+            options: ['f\'(0) = 2', 'f\'(0) = 0', 'f\'(0) = 1', 'f\'(0) = 4'],
+            correct: 0,
+            hint: 'Var noga med minustecknet när du deriverar e⁻²ˣ: D(e⁻²ˣ) = -2e⁻²ˣ.',
+            explanation: 'f\'(x) = (2e²ˣ - (-2e⁻²ˣ)) / 2 = e²ˣ + e⁻²ˣ. Sätt in x = 0: f\'(0) = 1 + 1 = 2.'
+          },
+          {
+            q: 'Ett klots volym ökar med 36π cm³/s. Hur snabbt ökar klotets radie r i det ögonblick då r = 3 cm? (V = 4πr³/3)',
+            options: ['1 cm/s', '3 cm/s', '4 cm/s', '0,5 cm/s'],
+            correct: 0,
+            hint: 'Derivera V med avseende på r: dV/dr = 4πr² = klotets begränsningsarea.',
+            explanation: 'Vid r = 3 cm är mantelarean 4π · 3² = 36π cm². Eftersom ΔV ≈ Area · Δr blir dr/dt = 36π / 36π = 1 cm/s.'
+          },
+          {
+            q: 'För vilka värden på a skär linjen y = ax kurvan y = eˣ i exakt EN punkt (dvs. är tangent till kurvan)?',
+            options: ['a = e', 'a = 1', 'a = 1/e', 'a = 2'],
+            correct: 0,
+            hint: 'I tangeringspunkten x = p gäller både att y-värdena är lika (a·p = eᵖ) och att lutningarna är lika (a = eᵖ).',
+            explanation: 'a = eᵖ och a·p = eᵖ ⇒ eᵖ · p = eᵖ ⇒ p = 1. Alltså är a = e¹ = e.'
           }
         ]
       },
-      geometri: {
+
+      // KAPITEL 4: EXTREMPUNKTER, TECKENTABELL & KURVKONSTRUKTION
+      extrempunkter: {
         E: [
           {
-            q: 'I en rätvinklig triangel är kateterna 6 cm och 8 cm. Hur lång är hypotenusan?',
-            options: ['10 cm', '14 cm', '48 cm', '7 cm'],
+            q: 'Bestäm x-koordinaten för extrempunkten till andragradsfunktionen f(x) = x² - 6x + 11.',
+            options: ['x = 3', 'x = -3', 'x = 6', 'x = 2'],
             correct: 0,
-            hint: 'Använd Pythagoras sats: a² + b² = c².',
-            explanation: '6² + 8² = 36 + 64 = 100. √100 = 10 cm.'
+            hint: 'Sätt derivatan f\'(x) = 0.',
+            explanation: 'f\'(x) = 2x - 6 = 0 ⇒ 2x = 6 ⇒ x = 3.'
           },
           {
-            q: 'Vilket trigonometriskt samband gäller för en spetsig vinkel v i en rätvinklig triangel?',
-            options: ['sin(v) = motstående / hypotenusa', 'sin(v) = närliggande / hypotenusa', 'tan(v) = hypotenusa / motstående', 'cos(v) = motstående / närliggande'],
+            q: 'För en funktion f gäller att f\'(4) = 0 och f\'\'(4) = -5. Vilken typ av punkt har grafen i x = 4?',
+            options: ['Lokalt maximum', 'Lokalt minimum', 'Terrasspunkt', 'Nollställe'],
             correct: 0,
-            hint: 'Tänk på minnesregeln SOH-CAH-TOA.',
-            explanation: 'Sinus för en vinkel definieras som motstående katet delat med hypotenusan.'
+            hint: 'Om f\'(a) = 0 och andraderivatan f\'\'(a) < 0 är kurvan konkav nedåt ("sur mun").',
+            explanation: 'f\'(4) = 0 och f\'\'(4) < 0 innebär att funktionen har ett lokalt maximum i x = 4.'
+          },
+          {
+            q: 'Bestäm f\'\'(x) (andraderivatan) om f(x) = 2x³ - 4x² + 5x - 1.',
+            options: ['f\'\'(x) = 12x - 8', 'f\'\'(x) = 6x² - 8x + 5', 'f\'\'(x) = 12x', 'f\'\'(x) = 6x - 8'],
+            correct: 0,
+            hint: 'Derivera funktionen två gånger i följd.',
+            explanation: 'f\'(x) = 6x² - 8x + 5 ⇒ f\'\'(x) = 12x - 8.'
+          },
+          {
+            q: 'Vad måste alltid gälla i en terrasspunkt x = a för en polynomfunktion?',
+            options: ['f\'(a) = 0 och f\' har samma tecken före och efter a', 'f\'(a) > 0', 'f(a) = 0', 'f\'\'(a) > 0'],
+            correct: 0,
+            hint: 'I en terrasspunkt planar kurvan ut tillfälligt (f\'(a) = 0) men fortsätter sedan åt samma håll.',
+            explanation: 'I en terrasspunkt är derivatan 0 utan att byta tecken (+ 0 + eller - 0 -).'
+          },
+          {
+            q: 'Bestäm koordinaterna för minimipunkten till f(x) = x² + 4x + 7.',
+            options: ['(-2, 3)', '(2, 19)', '(-2, 7)', '(-4, 7)'],
+            correct: 0,
+            hint: 'Hitta x där f\'(x) = 0 och sätt sedan in detta x i f(x) för att få y.',
+            explanation: 'f\'(x) = 2x + 4 = 0 ⇒ x = -2. f(-2) = (-2)² + 4(-2) + 7 = 4 - 8 + 7 = 3. Punkt: (-2, 3).'
+          },
+          {
+            q: 'En funktion har derivatan f\'(x) = 3x². Vilken karaktär har stationära punkten i x = 0?',
+            options: ['Terrasspunkt', 'Lokalt minimum', 'Lokalt maximum', 'Asymptot'],
+            correct: 0,
+            hint: 'Undersök tecknet på f\'(x) = 3x² för x < 0 och x > 0.',
+            explanation: '3x² > 0 både för x < 0 och x > 0. Derivatan går + 0 +, alltså en terrasspunkt!'
+          },
+          {
+            q: 'För vilka x är funktionen f(x) = x² - 10x avtagande?',
+            options: ['x ≤ 5', 'x ≥ 5', 'x ≤ 10', 'Alla x'],
+            correct: 0,
+            hint: 'En funktion är avtagande där f\'(x) ≤ 0.',
+            explanation: 'f\'(x) = 2x - 10 ≤ 0 ⇒ 2x ≤ 10 ⇒ x ≤ 5.'
           }
         ],
         C: [
           {
-            q: 'En stege på 5,0 m lutas mot en vägg så att vinkeln mot marken är 60°. Hur högt upp på väggen når stegen? (cos 60° = 0,5; sin 60° ≈ 0,87)',
-            options: ['4,35 m', '2,50 m', '8,66 m', '5,00 m'],
+            q: 'Bestäm samtliga stationära punkter (x-koordinater) till f(x) = x³ - 3x² - 9x + 5.',
+            options: ['x₁ = -1 (max) och x₂ = 3 (min)', 'x₁ = 1 (max) och x₂ = -3 (min)', 'x₁ = -1 (min) och x₂ = 3 (max)', 'Endast x = 3'],
             correct: 0,
-            hint: 'Höjden på väggen är motstående katet till vinkeln 60°, och stegen är hypotenusan.',
-            explanation: 'sin(60°) = h / 5,0 ⇒ h = 5,0 · 0,87 = 4,35 m.'
+            hint: 'Lös f\'(x) = 3x² - 6x - 9 = 0 och avgör karaktären med f\'\'(x) = 6x - 6.',
+            explanation: '3(x² - 2x - 3) = 0 ⇒ x₁ = -1, x₂ = 3. f\'\'(-1) = -12 < 0 (max) och f\'\'(3) = +12 > 0 (min).'
           },
           {
-            q: 'Två likformiga trianglar har längdskalan 1 : 3. Om den lilla triangelns area är 12 cm², vad är den storas area?',
-            options: ['108 cm²', '36 cm²', '24 cm²', '72 cm²'],
+            q: 'Bestäm det STÖRSTA värdet som funktionen f(x) = x³ - 12x + 2 antar på det slutna intervallet -3 ≤ x ≤ 1.',
+            options: ['18', '2', '-9', '11'],
             correct: 0,
-            hint: 'Areaskalan är kvadraten på längdskalan: (längdskala)².',
-            explanation: 'Längdskala 1:3 ger areaskala 1²:3² = 1:9. Den stora triangelns area blir 12 · 9 = 108 cm².'
+            hint: 'Jämför funktionsvärdet i eventuella extrempunkter i intervallet med intervallets ändpunkter x = -3 och x = 1!',
+            explanation: 'f\'(x) = 3x² - 12 = 0 ⇒ x = -2 (ligger i intervallet). f(-3) = 11, f(-2) = -8 + 24 + 2 = 18, f(1) = -9. Största värdet är 18.'
+          },
+          {
+            q: 'En bonde har 120 m stängsel och ska hägna in en rektangulär hage längs en rak ladugårdsvägg (inget stängsel längs väggen). Vilken är hagens maximala area?',
+            options: ['1 800 m²', '900 m²', '3 600 m²', '1 200 m²'],
+            correct: 0,
+            hint: 'Kalla de två kortsidorna x och långsidan 120 - 2x. Maximera A(x) = x(120 - 2x).',
+            explanation: 'A(x) = 120x - 2x² ⇒ A\'(x) = 120 - 4x = 0 ⇒ x = 30 m. Långsidan blir 60 m. Maxarea = 30 · 60 = 1 800 m².'
+          },
+          {
+            q: 'För vilka värden på x är funktionen f(x) = 2x³ - 9x² + 12x strängt växande?',
+            options: ['x < 1 och x > 2', '1 < x < 2', 'x > 2', 'x < 1'],
+            correct: 0,
+            hint: 'Derivera och lös olikheten f\'(x) > 0.',
+            explanation: 'f\'(x) = 6x² - 18x + 12 = 6(x - 1)(x - 2) > 0. Parabeln öppnar sig uppåt, så f\'(x) > 0 för x < 1 och x > 2.'
+          },
+          {
+            q: 'Bestäm det MINSTA värdet av f(x) = x + 9 / x för x > 0.',
+            options: ['6', '9', '3', '10'],
+            correct: 0,
+            hint: 'Skriv f(x) = x + 9x⁻¹ och lös f\'(x) = 0.',
+            explanation: 'f\'(x) = 1 - 9/x² = 0 ⇒ x² = 9 ⇒ x = 3 (då x > 0). Minsta värdet är f(3) = 3 + 9/3 = 6.'
+          },
+          {
+            q: 'Bestäm x-värdet för extrempunkten till f(x) = x · e⁻²ˣ.',
+            options: ['x = 0,5', 'x = 2', 'x = -0,5', 'x = 0'],
+            correct: 0,
+            hint: 'Derivatan är f\'(x) = e⁻²ˣ - 2x·e⁻²ˣ = e⁻²ˣ(1 - 2x).',
+            explanation: 'e⁻²ˣ(1 - 2x) = 0. Eftersom e⁻²ˣ > 0 alltid gäller 1 - 2x = 0 ⇒ x = 0,5.'
+          },
+          {
+            q: 'Summan av två positiva tal x och y är 20. Bestäm det största möjliga värdet av produkten P = x · y².',
+            options: ['32 000 / 27 ≈ 1 185', '1 000', '2 000', '800'],
+            correct: 0,
+            hint: 'Uttryck x = 20 - y så att P(y) = (20 - y)y² = 20y² - y³.',
+            explanation: 'P\'(y) = 40y - 3y² = y(40 - 3y) = 0 ⇒ y = 40/3 och x = 20/3. P_max = (20/3) · (40/3)² = 32 000 / 27.'
           }
         ],
         A: [
           {
-            q: 'En kon och en cylinder har exakt samma radie r och samma höjd h. Hur många gånger större är cylinderns volym än konens?',
-            options: ['3 gånger större', '2 gånger större', 'π gånger större', '1,5 gånger större'],
+            q: 'För vilka värden på konstanten a har tredjegradsfunktionen f(x) = x³ + ax² + 3x + 1 exakt EN stationär punkt (en terrasspunkt)?',
+            options: ['a = ±3', 'a = 3', '-3 < a < 3', 'a = ±√3'],
             correct: 0,
-            hint: 'Jämför volymformlerna V_cylinder = πr²h och V_kon = (πr²h)/3.',
-            explanation: 'Eftersom V_kon = V_cylinder / 3 är cylinderns volym alltid exakt 3 gånger större.'
+            hint: 'f\'(x) = 3x² + 2ax + 3 = 0 ska ha exakt en dubbelrot (diskriminanten = 0).',
+            explanation: 'x² + (2a/3)x + 1 = 0 ger (a/3)² - 1 = 0 ⇒ a² = 9 ⇒ a = ±3.'
           },
           {
-            q: 'I en likbent triangel är basen 10 cm och basvinklarna 40°. Vilket uttryck ger triangelns höjd h mot basen?',
-            options: ['h = 5 · tan(40°)', 'h = 10 · sin(40°)', 'h = 5 / tan(40°)', 'h = 10 · cos(40°)'],
+            q: 'Ur en kvadratisk plåt med sidan 12 cm klipps lika stora kvadrater med sidan x bort i varje hörn, varefter kanterna viks upp till en öppen låda. Vilket x ger störst volym?',
+            options: ['x = 2 cm', 'x = 3 cm', 'x = 4 cm', 'x = 1,5 cm'],
             correct: 0,
-            hint: 'Höjden delar den likbenta triangeln i två rätvinkliga trianglar med närliggande katet 5 cm.',
-            explanation: 'tan(40°) = motstående / närliggande = h / 5 ⇒ h = 5 · tan(40°).'
+            hint: 'Bottensidan blir (12 - 2x) och höjden x, så V(x) = x(12 - 2x)² för 0 < x < 6.',
+            explanation: 'V(x) = 4x³ - 48x² + 144x ⇒ V\'(x) = 12x² - 96x + 144 = 12(x - 2)(x - 6) = 0. I intervallet 0 < x < 6 är x = 2 cm maximum.'
+          },
+          {
+            q: 'En sluten cylindrisk konservburk ska rymma 500π cm³. Vilken radie r minimerar burkens totala begränsningsarea (mantel + lock + botten)?',
+            options: ['r = ³√250 ≈ 6,30 cm', 'r = 5 cm', 'r = 10 cm', 'r = √250'],
+            correct: 0,
+            hint: 'V = πr²h = 500π ⇒ h = 500/r². Sätt in i A(r) = 2πr² + 2πrh = 2πr² + 1000π/r.',
+            explanation: 'A\'(r) = 4πr - 1000π/r² = 0 ⇒ 4r³ = 1000 ⇒ r³ = 250 ⇒ r = ³√250.'
+          },
+          {
+            q: 'För vilka värden på konstanten k saknar funktionen f(x) = x³ + kx² + 12x - 4 extrempunkter helt och hållet?',
+            options: ['-6 ≤ k ≤ 6', 'k > 6 eller k < -6', 'k = 0', '-3 < k < 3'],
+            correct: 0,
+            hint: 'f\'(x) = 3x² + 2kx + 12 får aldrig byta tecken, dvs. ekvationen f\'(x) = 0 får ha högst en dubbelrot.',
+            explanation: 'x² + (2k/3)x + 4 = 0 ⇒ (k/3)² - 4 ≤ 0 ⇒ k² ≤ 36 ⇒ -6 ≤ k ≤ 6.'
+          },
+          {
+            q: 'En rektangel skrivs in mellan x-axeln och parabeln y = 12 - x² med två hörn på x-axeln och två på parabeln. Bestäm rektangelns maximala area.',
+            options: ['32 areaenheter', '24 areaenheter', '16 areaenheter', '36 areaenheter'],
+            correct: 0,
+            hint: 'Låt hörnen på x-axeln vara (-x, 0) och (x, 0). Då är bredden 2x och höjden 12 - x².',
+            explanation: 'A(x) = 2x(12 - x²) = 24x - 2x³ ⇒ A\'(x) = 24 - 6x² = 0 ⇒ x = 2. Maxarea = 2(2)(12 - 4) = 4 · 8 = 32.'
+          },
+          {
+            q: 'Bestäm största värdet av funktionen f(x) = (ln x) / x för x > 0.',
+            options: ['1 / e ≈ 0,368', '1', 'e', '0'],
+            correct: 0,
+            hint: 'Derivatan är f\'(x) = (1 - ln x) / x².',
+            explanation: 'f\'(x) = 0 ⇒ 1 - ln x = 0 ⇒ ln x = 1 ⇒ x = e. Största värdet är f(e) = ln(e) / e = 1 / e.'
+          },
+          {
+            q: 'En linje med negativ lutning går genom punkten (2, 3) och bildar en triangel i första kvadranten med koordinataxlarna. Vilken är triangelns minsta möjliga area?',
+            options: ['12 areaenheter', '6 areaenheter', '9 areaenheter', '18 areaenheter'],
+            correct: 0,
+            hint: 'Låt linjen vara y - 3 = k(x - 2) med k < 0. Bestäm skärningarna med axlarna uttryckt i k.',
+            explanation: 'Skärning y-axel: 3 - 2k. Skärning x-axel: 2 - 3/k. Area A(k) = ½(3 - 2k)(2 - 3/k) = 6 - 2k - 9/(2k). A\'(k) = -2 + 9/(2k²) = 0 ⇒ k = -1,5. A(-1,5) = 12.'
           }
         ]
       },
-      procent: {
+
+      // KAPITEL 5: PRIMITIVA FUNKTIONER & INTEGRALER
+      integraler: {
         E: [
           {
-            q: 'Vilken förändringsfaktor motsvarar en prissänkning med 18 %?',
-            options: ['0,82', '1,18', '0,18', '82'],
+            q: 'Vilken av följande funktioner är en primitiv funktion F(x) till f(x) = 6x² - 4x + 3?',
+            options: ['F(x) = 2x³ - 2x² + 3x + 5', 'F(x) = 12x - 4', 'F(x) = 6x³ - 4x² + 3x', 'F(x) = 3x³ - 2x² + 3x'],
             correct: 0,
-            hint: 'Utgå från 100 % (1,00) och dra bort 18 % (0,18).',
-            explanation: '1,00 - 0,18 = 0,82.'
+            hint: 'Derivera svarsalternativen: F\'(x) ska bli lika med f(x).',
+            explanation: 'D(2x³ - 2x² + 3x + 5) = 6x² - 4x + 3.'
           },
           {
-            q: 'Du sparar 8 000 kr på ett konto med 2,5 % årsränta. Hur mycket ränta får du efter 1 år?',
-            options: ['200 kr', '2 000 kr', '20 kr', '8 200 kr'],
+            q: 'Beräkna den bestämda integralen: ∫₀² 3x² dx',
+            options: ['8', '12', '6', '24'],
             correct: 0,
-            hint: 'Beräkna 0,025 · 8000.',
-            explanation: '8 000 · 0,025 = 200 kr.'
+            hint: 'En primitiv funktion till 3x² är F(x) = x³. Beräkna F(2) - F(0).',
+            explanation: '[x³]₀² = 2³ - 0³ = 8 - 0 = 8.'
+          },
+          {
+            q: 'Bestäm alla primitiva funktioner till f(x) = e³ˣ.',
+            options: ['F(x) = (e³ˣ) / 3 + C', 'F(x) = 3e³ˣ + C', 'F(x) = e³ˣ + C', 'F(x) = (e⁴ˣ) / 4 + C'],
+            correct: 0,
+            hint: 'Vid integrering av eᵏˣ dividerar vi med den inre derivatan k = 3.',
+            explanation: 'F(x) = e³ˣ / 3 + C.'
+          },
+          {
+            q: 'Beräkna integralen: ∫₁⁴ 5 dx',
+            options: ['15', '20', '5', '12'],
+            correct: 0,
+            hint: 'Primitiv funktion till 5 är 5x.',
+            explanation: '[5x]₁⁴ = 5·4 - 5·1 = 20 - 5 = 15.'
+          },
+          {
+            q: 'Beräkna ∫₀³ (2x + 1) dx.',
+            options: ['12', '9', '7', '15'],
+            correct: 0,
+            hint: 'Primitiv funktion är F(x) = x² + x.',
+            explanation: '[x² + x]₀³ = (3² + 3) - 0 = 12.'
+          },
+          {
+            q: 'En bil kör med hastigheten v(t) m/s där t är tiden i sekunder. Vad representerar integralen ∫₀¹⁰ v(t) dt?',
+            options: ['Den tillryggalagda sträckan i meter under de första 10 sekunderna', 'Bilens acceleration vid t = 10 s', 'Bilens medelhastighet', 'Bilens hastighet vid t = 10 s'],
+            correct: 0,
+            hint: 'Sträcka är den primitiva funktionen till hastighet.',
+            explanation: 'Integralen av hastigheten över ett tidsintervall ger förändringen i läge, dvs. tillryggalagd sträcka i meter.'
+          },
+          {
+            q: 'Bestäm den primitiva funktion F(x) till f(x) = 4x som uppfyller villkoret F(2) = 11.',
+            options: ['F(x) = 2x² + 3', 'F(x) = 2x² + 11', 'F(x) = 4x² - 5', 'F(x) = 2x² - 3'],
+            correct: 0,
+            hint: 'Ansätt F(x) = 2x² + C och bestäm konstanten C med F(2) = 11.',
+            explanation: 'F(2) = 2(2²) + C = 8 + C = 11 ⇒ C = 3. Alltså F(x) = 2x² + 3.'
           }
         ],
         C: [
           {
-            q: 'En jacka kostar 960 kr efter 20 % rabatt. Vad kostade jackan från början?',
-            options: ['1 200 kr', '1 152 kr', '768 kr', '1 160 kr'],
+            q: 'Beräkna arean av det område som begränsas av kurvan y = 4 - x² och x-axeln.',
+            options: ['32 / 3 (10⅔ areaenheter)', '16 / 3', '8', '16'],
             correct: 0,
-            hint: '960 kr motsvarar 80 % (0,80) av ursprungspriset.',
-            explanation: 'Ursprungspris = 960 / 0,80 = 1 200 kr.'
+            hint: 'Hitta först integrationsgränserna där kurvan skär x-axeln (4 - x² = 0).',
+            explanation: 'Nollställen: x = -2 och x = 2. Area = ∫₋₂² (4 - x²) dx = [4x - x³/3]₋₂² = (8 - 8/3) - (-8 + 8/3) = 32/3.'
           },
           {
-            q: 'Värdet på en elcykel minskar med 15 % per år. Vilket uttryck ger värdet efter 4 år om nypriset var 20 000 kr?',
-            options: ['20 000 · 0,85⁴', '20 000 · 0,15⁴', '20 000 - 4 · 0,15', '20 000 · 1,15⁴'],
+            q: 'Beräkna det exakta värdet av integralen: ∫₀² e⁰˒⁵ˣ dx',
+            options: ['2e - 2', '0,5e - 0,5', '2e', 'e² - 1'],
             correct: 0,
-            hint: 'Upprepad procentuell minskning med 15 % ger förändringsfaktorn 0,85 varje år.',
-            explanation: 'Efter 4 år multipliceras startvärdet med 0,85⁴: 20 000 · 0,85⁴.'
+            hint: 'Primitiv funktion till e⁰˒⁵ˣ är e⁰˒⁵ˣ / 0,5 = 2e⁰˒⁵ˣ.',
+            explanation: '[2e⁰˒⁵ˣ]₀² = 2e¹ - 2e⁰ = 2e - 2.'
+          },
+          {
+            q: 'Bestäm arean av området mellan kurvorna y = x + 2 och y = x².',
+            options: ['4,5 areaenheter (9/2)', '9 areaenheter', '2,5 areaenheter', '6 areaenheter'],
+            correct: 0,
+            hint: 'Hitta skärningspunkterna x² = x + 2 och integrera (övre kurva - undre kurva).',
+            explanation: 'x² - x - 2 = 0 ⇒ x₁ = -1, x₂ = 2. Area = ∫₋₁² (x + 2 - x²) dx = [x²/2 + 2x - x³/3]₋₁² = (2 + 4 - 8/3) - (0,5 - 2 + 1/3) = 4,5.'
+          },
+          {
+            q: 'Beräkna integralen: ∫₁² (6 / x²) dx',
+            options: ['3', '6', '4,5', '1,5'],
+            correct: 0,
+            hint: 'Skriv 6 / x² = 6x⁻² innan du tar fram primitiv funktion.',
+            explanation: 'Primitiv funktion är -6x⁻¹ = -6/x. [-6/x]₁² = (-6/2) - (-6/1) = -3 - (-6) = 3.'
+          },
+          {
+            q: 'Vatten rinner in i en tank med hastigheten r(t) = 12 + 3t liter/minut. Hur många liter rinner in under de första 4 minuterna?',
+            options: ['72 liter', '48 liter', '24 liter', '96 liter'],
+            correct: 0,
+            hint: 'Beräkna integralen ∫₀⁴ (12 + 3t) dt.',
+            explanation: '[12t + 1,5t²]₀⁴ = 12(4) + 1,5(16) = 48 + 24 = 72 liter.'
+          },
+          {
+            q: 'Bestäm konstanten a > 0 så att ∫₀ᵃ 2x dx = 25.',
+            options: ['a = 5', 'a = 12,5', 'a = 25', 'a = √5'],
+            correct: 0,
+            hint: 'Beräkna integralen uttryckt i a och sätt lika med 25.',
+            explanation: '[x²]₀ᵃ = a² = 25 ⇒ a = 5 (eftersom a > 0).'
+          },
+          {
+            q: 'Beräkna ∫₀⁴ √x dx.',
+            options: ['16 / 3', '8', '4', '8 / 3'],
+            correct: 0,
+            hint: 'Skriv √x = x⁰˒⁵. Primitiv funktion är x¹˒⁵ / 1,5 = (2/3)x√x.',
+            explanation: '[(2/3)x¹˒⁵]₀⁴ = (2/3) · 8 - 0 = 16 / 3.'
           }
         ],
         A: [
           {
-            q: 'En aktie ökar först med 25 % och sjunker sedan med 20 %. Hur har värdet förändrats totalt?',
-            options: ['Oförändrat (0 %)', 'Ökat med 5 %', 'Minskat med 5 %', 'Ökat med 2 %'],
+            q: 'Kurvan y = x² och linjen y = kx (k > 0) innesluter ett område med arean 36 areaenheter. Bestäm konstanten k.',
+            options: ['k = 6', 'k = 3', 'k = 9', 'k = 12'],
             correct: 0,
-            hint: 'Multiplicera de två förändringsfaktorerna: 1,25 · 0,80.',
-            explanation: '1,25 · 0,80 = 1,00. Värdet är alltså tillbaka på exakt 100 % (0 % förändring).'
+            hint: 'Skärningspunkterna är x = 0 och x = k. Ställ upp area-integralen ∫₀ᵏ (kx - x²) dx = 36.',
+            explanation: '[kx²/2 - x³/3]₀ᵏ = k³/2 - k³/3 = k³/6 = 36 ⇒ k³ = 216 ⇒ k = 6.'
           },
           {
-            q: 'Konsumentprisindex (KPI) steg från 320 till 352 under en period. Hur många procent steg prisnivån?',
-            options: ['10 %', '32 %', '9,1 %', '110 %'],
+            q: 'Om ∫₁⁵ f(x) dx = 14 och ∫₃⁵ f(x) dx = 6, vad är då värdet av ∫₁³ (2f(x) + 3) dx?',
+            options: ['22', '16', '19', '11'],
             correct: 0,
-            hint: 'Beräkna kvoten Nytt index / Gammalt index.',
-            explanation: '352 / 320 = 1,10, vilket motsvarar en ökning med 10 %.'
+            hint: 'Använd att ∫₁⁵ f(x) dx = ∫₁³ f(x) dx + ∫₃⁵ f(x) dx för att hitta ∫₁³ f(x) dx.',
+            explanation: '∫₁³ f(x) dx = 14 - 6 = 8. Då blir ∫₁³ (2f(x) + 3) dx = 2 · 8 + [3x]₁³ = 16 + (9 - 3) = 22.'
+          },
+          {
+            q: 'Bestäm arean av det område i första kvadranten som begränsas av y = eˣ, y = e² och y-axeln.',
+            options: ['e² + 1', 'e² - 1', '2e²', 'e² - 2'],
+            correct: 0,
+            hint: 'Kurvorna skär varandra då eˣ = e² ⇒ x = 2. Övre funktion är y = e² och undre är y = eˣ.',
+            explanation: 'Area = ∫₀² (e² - eˣ) dx = [e²·x - eˣ]₀² = (2e² - e²) - (0 - 1) = e² + 1.'
+          },
+          {
+            q: 'Linjen x = a delar området mellan kurvan y = √x, x-axeln och linjen x = 4 i två delar med exakt lika stor area. Bestäm a.',
+            options: ['a = 4^(2/3) = ³√16', 'a = 2', 'a = 2√2', 'a = 3'],
+            correct: 0,
+            hint: 'Totalarean är ∫₀⁴ √x dx = 16/3. Halva arean är 8/3, så lös ∫₀ᵃ √x dx = 8/3.',
+            explanation: '(2/3)a^(3/2) = 8/3 ⇒ a^(3/2) = 4 ⇒ a = 4^(2/3) = ³√16.'
+          },
+          {
+            q: 'Beräkna integralen: ∫₋₂² (x⁵ - 3x³ + 4x + 5) dx',
+            options: ['20', '0', '10', '40'],
+            correct: 0,
+            hint: 'Lägg märke till symmetrin! Alla udda potenser (x⁵, x³, x) tar ut varandra på ett symmetriskt intervall [-a, a].',
+            explanation: 'Integralen av varje udda potens över [-2, 2] är 0. Kvar blir ∫₋₂² 5 dx = [5x]₋₂² = 10 - (-10) = 20.'
+          },
+          {
+            q: 'För en funktion f gäller att F(x) = x · eˣ - eˣ är en primitiv funktion. Beräkna ∫₀¹ x · eˣ dx.',
+            options: ['1', 'e - 1', 'e', '2e - 1'],
+            correct: 0,
+            hint: 'Kontrollera först att F\'(x) = x·eˣ och beräkna sedan F(1) - F(0).',
+            explanation: 'F(1) - F(0) = (1·e¹ - e¹) - (0·e⁰ - e⁰) = 0 - (-1) = 1.'
+          },
+          {
+            q: 'Bestäm det positiva värdet på b så att ∫₀ᵇ (3x² - 6x) dx = 0.',
+            options: ['b = 3', 'b = 2', 'b = 6', 'b = 1,5'],
+            correct: 0,
+            hint: 'Primitiv funktion är F(x) = x³ - 3x². Lös ekvationen b³ - 3b² = 0 för b > 0.',
+            explanation: 'b²(b - 3) = 0 ⇒ b = 3 (eftersom b > 0). Den negativa arean mellan 0 och 2 balanseras exakt av den positiva mellan 2 och 3!'
           }
         ]
       },
-      sannolikhet: {
+
+      // KAPITEL 6: ENHETSCIRKELN & TRIGONOMETRISKA EKVATIONER
+      enhetscirkeln: {
         E: [
           {
-            q: 'Sannolikheten att det regnar imorgon är 0,35. Vad är sannolikheten att det INTE regnar?',
-            options: ['0,65', '0,35', '1,35', '0,75'],
+            q: 'Vad är det exakta värdet av sin(30°)?',
+            options: ['1 / 2', '√3 / 2', '√2 / 2', '1'],
             correct: 0,
-            hint: 'Använd komplementhändelsen: P(inte A) = 1 - P(A).',
-            explanation: '1 - 0,35 = 0,65.'
+            hint: 'Tänk på en halv liksidig triangel med vinklarna 30°, 60° och 90°.',
+            explanation: 'sin(30°) = 0,5 = 1/2.'
           },
           {
-            q: 'Bestäm medianen av mätvärdena: 14, 8, 22, 10, 19.',
-            options: ['14', '14,6', '22', '10'],
+            q: 'Vad är det exakta värdet av cos(180° - v) uttryckt i cos(v)?',
+            options: ['-cos(v)', 'cos(v)', 'sin(v)', '-sin(v)'],
             correct: 0,
-            hint: 'Sortera talen i storleksordning och välj det mittersta talet.',
-            explanation: 'Sorterat: 8, 10, 14, 19, 22. Det mittersta talet är 14.'
+            hint: 'I enhetscirkeln är cos(v) x-koordinaten. Spegling i y-axeln (180° - v) byter tecken på x-koordinaten.',
+            explanation: 'cos(180° - v) = -cos(v).'
+          },
+          {
+            q: 'Lös ekvationen sin(v) = 0,5 i intervallet 0° ≤ v ≤ 180°.',
+            options: ['v₁ = 30° och v₂ = 150°', 'Endast v = 30°', 'v₁ = 30° och v₂ = 330°', 'v₁ = 60° och v₂ = 120°'],
+            correct: 0,
+            hint: 'Kom ihåg supplementvinkeln: sin(180° - v) = sin(v).',
+            explanation: 'Första vinkeln är 30° och supplementvinkeln är 180° - 30° = 150°.'
+          },
+          {
+            q: 'I vilken kvadrant är både sin(v) < 0 och cos(v) < 0?',
+            options: ['Tredje kvadranten (180° < v < 270°)', 'Andra kvadranten (90° < v < 180°)', 'Fjärde kvadranten (270° < v < 360°)', 'Första kvadranten (0° < v < 90°)'],
+            correct: 0,
+            hint: 'sin(v) är y-koordinaten och cos(v) är x-koordinaten på enhetscirkeln.',
+            explanation: 'I tredje kvadranten är både x- och y-koordinaten negativa.'
+          },
+          {
+            q: 'Vad är det exakta värdet av cos(60°)?',
+            options: ['1 / 2', '√3 / 2', '√2 / 2', '0'],
+            correct: 0,
+            hint: 'cos(60°) = sin(30°).',
+            explanation: 'cos(60°) = 1/2.'
+          },
+          {
+            q: 'Vad är det exakta värdet av tan(45°)?',
+            options: ['1', '√2 / 2', '0', '√3'],
+            correct: 0,
+            hint: 'Vid 45° är sin(45°) = cos(45°).',
+            explanation: 'tan(45°) = sin(45°) / cos(45°) = 1.'
+          },
+          {
+            q: 'Om sin(v) = 0,6 och 0° < v < 90°, vad är då värdet av cos(v) enligt trigonometriska ettan?',
+            options: ['0,8', '0,4', '0,64', '0,36'],
+            correct: 0,
+            hint: 'Använd sin²(v) + cos²(v) = 1.',
+            explanation: 'cos²(v) = 1 - 0,6² = 1 - 0,36 = 0,64 ⇒ cos(v) = 0,8 (positivt i 1:a kvadranten).'
           }
         ],
         C: [
           {
-            q: 'Du kastar två sexsidiga tärningar. Vad är sannolikheten att båda visar en sexa?',
-            options: ['1 / 36', '2 / 12', '1 / 6', '1 / 12'],
+            q: 'Bestäm det exakta värdet av sin(120°) + cos(150°).',
+            options: ['0', '√3', '-√3', '1'],
             correct: 0,
-            hint: 'Kasten är oberoende händelser: multiplicera sannolikheterna.',
-            explanation: 'P(sexa och sexa) = (1/6) · (1/6) = 1/36.'
+            hint: 'sin(120°) = sin(60°) = √3/2 och cos(150°) = -cos(30°) = -√3/2.',
+            explanation: '√3 / 2 + (-√3 / 2) = 0.'
           },
           {
-            q: 'I en påse ligger 4 röda och 6 blå kulor. Du drar två kulor UTAN återläggning. Vad är sannolikheten att båda är röda?',
-            options: ['12 / 90 (2/15)', '16 / 100', '4 / 10', '7 / 19'],
+            q: 'Lös ekvationen cos(v) = -0,5 på intervallet 0° ≤ v ≤ 360°.',
+            options: ['v₁ = 120° och v₂ = 240°', 'v₁ = 60° och v₂ = 300°', 'v₁ = 150° och v₂ = 210°', 'Endast v = 120°'],
             correct: 0,
-            hint: 'Vid andra dragningen finns bara 3 röda kulor och 9 kulor totalt kvar.',
-            explanation: 'P(röd, röd) = (4/10) · (3/9) = 12/90 = 2/15.'
+            hint: 'cos(v) är negativt i andra och tredje kvadranten (180° ± 60°).',
+            explanation: 'cos(60°) = 0,5 ⇒ cos(180° - 60°) = cos(120°) = -0,5 och cos(360° - 120°) = cos(240°) = -0,5.'
+          },
+          {
+            q: 'Lös ekvationen sin(2x) = 1 i intervallet 0° ≤ x ≤ 360°.',
+            options: ['x₁ = 45° och x₂ = 225°', 'Endast x = 45°', 'x₁ = 90° och x₂ = 270°', 'x₁ = 45° och x₂ = 135°'],
+            correct: 0,
+            hint: 'Ställ upp 2x = 90° + n · 360° och dividera alla termer med 2!',
+            explanation: '2x = 90° + n · 360° ⇒ x = 45° + n · 180°. För n = 0 fås 45° och för n = 1 fås 225°.'
+          },
+          {
+            q: 'Vad är det exakta värdet av tan(135°)?',
+            options: ['-1', '1', '-√3', '-√2 / 2'],
+            correct: 0,
+            hint: '135° ligger i andra kvadranten där sin(135°) = √2/2 och cos(135°) = -√2/2.',
+            explanation: 'tan(135°) = sin(135°) / cos(135°) = (√2/2) / (-√2/2) = -1.'
+          },
+          {
+            q: 'Om cos(v) = -5/13 och v ligger i andra kvadranten (90° < v < 180°), vad är då sin(v)?',
+            options: ['12 / 13', '-12 / 13', '8 / 13', '5 / 12'],
+            correct: 0,
+            hint: 'Använd trigonometriska ettan och tänk på att sin(v) > 0 i andra kvadranten.',
+            explanation: 'sin²(v) = 1 - (-5/13)² = 1 - 25/169 = 144/169 ⇒ sin(v) = 12/13.'
+          },
+          {
+            q: 'Lös ekvationen 2·cos(x) + √2 = 0 i intervallet 0° ≤ x ≤ 360°.',
+            options: ['x₁ = 135° och x₂ = 225°', 'x₁ = 45° och x₂ = 315°', 'x₁ = 120° och x₂ = 240°', 'x₁ = 150° och x₂ = 210°'],
+            correct: 0,
+            hint: 'Lös ut cos(x) = -√2 / 2.',
+            explanation: 'cos(x) = -√2 / 2 ger x = ±135° + n·360°, dvs. 135° och 225°.'
+          },
+          {
+            q: 'Förenkla uttrycket: (1 - cos²(v)) / sin(v) då sin(v) ≠ 0.',
+            options: ['sin(v)', 'cos(v)', 'tan(v)', '1'],
+            correct: 0,
+            hint: 'Använd trigonometriska ettan: 1 - cos²(v) = sin²(v).',
+            explanation: 'sin²(v) / sin(v) = sin(v).'
           }
         ],
         A: [
           {
-            q: 'Sannolikheten att klara ett drakprov på ett försök är 0,4. Om du gör 3 oberoende försök, vad är sannolikheten att klara provet MINST en gång?',
-            options: ['1 - 0,6³ = 0,784', '3 · 0,4 = 1,2', '0,4³ = 0,064', '1 - 0,4³ = 0,936'],
+            q: 'Hur många lösningar har ekvationen sin(3x) = -0,4 i intervallet 0° ≤ x ≤ 360°?',
+            options: ['6 lösningar', '3 lösningar', '2 lösningar', '4 lösningar'],
             correct: 0,
-            hint: 'Komplementet till "minst en gång" är "ingen gång alls" (misslyckas 3 gånger i rad).',
-            explanation: 'P(misslyckas 3 ggr) = 0,6³ = 0,216. P(minst en gång) = 1 - 0,216 = 0,784.'
+            hint: 'Varje varv (360°) ger 2 lösningar för sinus. På 0° ≤ x ≤ 360° löper 3x genom 3 hela varv (0° till 1080°).',
+            explanation: '3 varv · 2 lösningar per varv = 6 lösningar i intervallet.'
           },
           {
-            q: 'Medelvärdet av 4 tal är 15. När ett femte tal läggs till blir medelvärdet 17. Vilket var det femte talet?',
-            options: ['25', '17', '19', '23'],
+            q: 'Lös andragradsekvationen 2·sin²(x) - sin(x) - 1 = 0 i intervallet 0° ≤ x ≤ 360°.',
+            options: ['x₁ = 90°, x₂ = 210°, x₃ = 330°', 'x₁ = 30°, x₂ = 150°, x₃ = 270°', 'Endast x = 90°', 'x₁ = 90°, x₂ = 240°, x₃ = 300°'],
             correct: 0,
-            hint: 'Jämför summan av de 4 första talen med summan av alla 5 talen.',
-            explanation: 'Summa 4 tal = 4 · 15 = 60. Summa 5 tal = 5 · 17 = 85. Det femte talet är 85 - 60 = 25.'
+            hint: 'Substituera t = sin(x) och lös 2t² - t - 1 = 0 ⇒ t₁ = 1 och t₂ = -0,5.',
+            explanation: 'sin(x) = 1 ger x = 90°. sin(x) = -0,5 ger x = 210° och x = 330°.'
+          },
+          {
+            q: 'Förenkla uttrycket (sin(v) + cos(v))² - 1 så långt som möjligt.',
+            options: ['2 · sin(v) · cos(v)', '0', 'sin²(v)', '-2 · sin(v) · cos(v)'],
+            correct: 0,
+            hint: 'Utveckla parentesen med första kvadreringsregeln och använd att sin²(v) + cos²(v) = 1.',
+            explanation: 'sin²(v) + 2sin(v)cos(v) + cos²(v) - 1 = 1 + 2sin(v)cos(v) - 1 = 2sin(v)cos(v).'
+          },
+          {
+            q: 'Om tan(v) = 2 och 180° < v < 270° (tredje kvadranten), vad är då det exakta värdet av sin(v)?',
+            options: ['-2 / √5', '2 / √5', '-1 / √5', '-2 / 3'],
+            correct: 0,
+            hint: 'sin(v)/cos(v) = 2 ⇒ sin(v) = 2cos(v). Sätt in i sin²(v) + cos²(v) = 1.',
+            explanation: '4cos²(v) + cos²(v) = 1 ⇒ cos²(v) = 1/5 ⇒ cos(v) = -1/√5 (3:e kvadranten). Då är sin(v) = 2cos(v) = -2/√5.'
+          },
+          {
+            q: 'Bestäm det exakta värdet av sin(300°) · cos(210°).',
+            options: ['3 / 4', '-3 / 4', '√3 / 4', '1 / 4'],
+            correct: 0,
+            hint: 'sin(300°) = -sin(60°) = -√3/2 och cos(210°) = -cos(30°) = -√3/2.',
+            explanation: '(-√3 / 2) · (-√3 / 2) = +3 / 4.'
+          },
+          {
+            q: 'Lös ekvationen sin(x) = cos(x) i intervallet 0° ≤ x ≤ 360°.',
+            options: ['x₁ = 45° och x₂ = 225°', 'x₁ = 45° och x₂ = 135°', 'x₁ = 45° och x₂ = 315°', 'Endast x = 45°'],
+            correct: 0,
+            hint: 'Dividera båda sidor med cos(x) så får du tan(x) = 1.',
+            explanation: 'tan(x) = 1 har perioden 180°, vilket ger x₁ = 45° och x₂ = 45° + 180° = 225°.'
+          },
+          {
+            q: 'För vilka vinklar v i intervallet 0° ≤ v ≤ 360° gäller olikheten sin(v) > √3 / 2?',
+            options: ['60° < v < 120°', '30° < v < 150°', '0° < v < 60°', '120° < v < 240°'],
+            correct: 0,
+            hint: 'sin(v) = √3 / 2 för v = 60° och v = 120°. Mellan dessa vinklar är y-koordinaten ännu större.',
+            explanation: 'På enhetscirkeln ligger punkterna med y > √3/2 mellan 60° och 120°.'
           }
         ]
       },
-      problemlosning: {
+
+      // KAPITEL 7: TRIANGELSATSERNA (AREA-, SINUS- & COSINUSSATSEN)
+      triangelsatser: {
         E: [
           {
-            q: 'En taxi kostar 50 kr i startavgift plus 15 kr per kilometer. Vilken formel beskriver totalkostnaden K för x km?',
-            options: ['K = 15x + 50', 'K = 50x + 15', 'K = 65x', 'K = 15x - 50'],
+            q: 'Beräkna arean av en triangel där två sidor är 8 cm och 10 cm och mellanliggande vinkel är 30°.',
+            options: ['20 cm²', '40 cm²', '34,6 cm²', '80 cm²'],
             correct: 0,
-            hint: 'Startavgiften är fast (m-värdet) och kilometerpriset multipliceras med x (k-värdet).',
-            explanation: 'K = 15x + 50.'
+            hint: 'Använd areasatsen: A = ½ · a · b · sin(C).',
+            explanation: 'A = ½ · 8 · 10 · sin(30°) = 40 · 0,5 = 20 cm².'
+          },
+          {
+            q: 'Vilken sats passar bäst för att beräkna den tredje sidan i en triangel när du känner till två sidor och den mellanliggande vinkeln?',
+            options: ['Cosinussatsen', 'Sinussatsen', 'Pythagoras sats (gäller endast rätvinkliga)', 'Areasatsen'],
+            correct: 0,
+            hint: 'a² = b² + c² - 2bc · cos(A).',
+            explanation: 'Cosinussatsen används direkt när två sidor och mellanliggande vinkel är kända.'
+          },
+          {
+            q: 'I en triangel är vinkeln A = 30°, vinkeln B = 45° och sidan a = 10 cm. Vilket uttryck ger sidan b enligt sinussatsen?',
+            options: ['b = 10 · sin(45°) / sin(30°)', 'b = 10 · sin(30°) / sin(45°)', 'b = 10 · cos(45°) / cos(30°)', 'b = 10 · 45 / 30'],
+            correct: 0,
+            hint: 'Sinussatsen: b / sin(B) = a / sin(A).',
+            explanation: 'b / sin(45°) = 10 / sin(30°) ⇒ b = 10 · sin(45°) / sin(30°).'
+          },
+          {
+            q: 'I en triangel ABC är b = 5 cm, c = 8 cm och vinkeln A = 60°. Beräkna sidan a exakt. (cos 60° = 0,5)',
+            options: ['7 cm', '√89 cm', '√129 cm', '6 cm'],
+            correct: 0,
+            hint: 'Använd cosinussatsen: a² = 5² + 8² - 2·5·8·cos(60°).',
+            explanation: 'a² = 25 + 64 - 80 · 0,5 = 89 - 40 = 49 ⇒ a = √49 = 7 cm.'
+          },
+          {
+            q: 'Vad blir arean av en liksidig triangel med sidan 6 cm? (sin 60° = √3 / 2)',
+            options: ['9√3 cm²', '18 cm²', '18√3 cm²', '9 cm²'],
+            correct: 0,
+            hint: 'Alla vinklar i en liksidig triangel är 60°.',
+            explanation: 'A = ½ · 6 · 6 · sin(60°) = 18 · (√3 / 2) = 9√3 cm².'
+          },
+          {
+            q: 'I en triangel gäller att a² > b² + c². Vad kan vi säga om vinkeln A mitt emot sidan a?',
+            options: ['Vinkeln A är trubbig (A > 90°)', 'Vinkeln A är spetsig (A < 90°)', 'Vinkeln A är rät (A = 90°)', 'Triangeln är liksidig'],
+            correct: 0,
+            hint: 'Jämför med cosinussatsen a² = b² + c² - 2bc·cos(A). För att a² > b² + c² måste cos(A) vara negativt.',
+            explanation: 'När cos(A) < 0 ligger vinkeln i andra kvadranten, dvs. A > 90° (trubbig vinkel).'
+          },
+          {
+            q: 'En triangel har arean 24 cm², en sida på 8 cm och en annan sida på 12 cm. Vad är sin(v) för den mellanliggande vinkeln v?',
+            options: ['0,5', '0,25', '1', '0,866'],
+            correct: 0,
+            hint: 'Sätt in värdena i areasatsen 24 = ½ · 8 · 12 · sin(v).',
+            explanation: '24 = 48 · sin(v) ⇒ sin(v) = 24 / 48 = 0,5.'
           }
         ],
         C: [
           {
-            q: 'Summan av tre på varandra följande heltal är 72. Vilket är det största av de tre talen?',
-            options: ['25', '24', '26', '23'],
+            q: 'I en trubbig triangel är två sidor 7 cm och 10 cm och arean är 17,5 cm². Bestäm den trubbiga mellanliggande vinkeln!',
+            options: ['150°', '30°', '120°', '135°'],
             correct: 0,
-            hint: 'Kalla talen x, x+1 och x+2.',
-            explanation: 'x + (x+1) + (x+2) = 72 ⇒ 3x + 3 = 72 ⇒ 3x = 69 ⇒ x = 23. Största talet är 23 + 2 = 25.'
+            hint: 'Areasatsen ger sin(v) = 0,5, vilket har två lösningar: 30° och 150°. Välj den trubbiga!',
+            explanation: '17,5 = ½ · 7 · 10 · sin(v) ⇒ sin(v) = 0,5 ⇒ v = 30° eller 150°. Eftersom vinkeln är trubbig är svaret 150°.'
           },
           {
-            q: 'En rektangels längd är dubbelt så stor som bredden. Omkretsen är 54 cm. Beräkna rektangelns area.',
-            options: ['162 cm²', '81 cm²', '324 cm²', '108 cm²'],
+            q: 'En triangel har sidorna 5 cm, 6 cm och 7 cm. Bestäm det exakta värdet av cos(v) där v är den största vinkeln.',
+            options: ['1 / 5 (0,2)', '5 / 7', '-1 / 5', '19 / 35'],
             correct: 0,
-            hint: 'Om bredden är x och längden 2x blir omkretsen x + 2x + x + 2x = 6x.',
-            explanation: '6x = 54 ⇒ x = 9 cm (bredd), längd = 18 cm. Area = 9 · 18 = 162 cm².'
+            hint: 'Den största vinkeln ligger alltid mitt emot den längsta sidan (7 cm).',
+            explanation: '7² = 5² + 6² - 2·5·6·cos(v) ⇒ 49 = 61 - 60·cos(v) ⇒ 60·cos(v) = 12 ⇒ cos(v) = 12/60 = 1/5.'
+          },
+          {
+            q: 'I triangeln ABC är A = 30°, sidan a = 6 cm och sidan b = 10 cm. Hur många olika trianglar kan konstrueras med dessa mått?',
+            options: ['2 olika trianglar (både spetsig och trubbig vinkel B är möjlig)', '1 enda triangel', '0 trianglar (omöjligt)', 'Oändligt många'],
+            correct: 0,
+            hint: 'Sinussatsen ger sin(B) = 10·sin(30°)/6 = 5/6 ≈ 0,833. Kontrollera om B₂ = 180° - B₁ får plats med A = 30°!',
+            explanation: 'B₁ ≈ 56,4° och B₂ ≈ 123,6°. Eftersom 30° + 123,6° = 153,6° < 180° fungerar båda trianglarna!'
+          },
+          {
+            q: 'En parallellogram har sidorna 6 cm och 9 cm samt en vinkel på 120°. Beräkna parallellogrammens area. (sin 120° = √3 / 2)',
+            options: ['27√3 cm²', '54 cm²', '27 cm²', '54√3 cm²'],
+            correct: 0,
+            hint: 'En parallellogram består av två kongruenta trianglar, så A = a · b · sin(v).',
+            explanation: 'A = 6 · 9 · sin(120°) = 54 · (√3 / 2) = 27√3 cm².'
+          },
+          {
+            q: 'I en triangel är sidorna a = 4 cm, b = 7 cm och vinkeln C = 120°. Bestäm sidan c exakt. (cos 120° = -0,5)',
+            options: ['√93 cm', '√37 cm', '√65 cm', '9 cm'],
+            correct: 0,
+            hint: 'Var noga med minustecknet i cos(120°) = -0,5 när du använder cosinussatsen!',
+            explanation: 'c² = 4² + 7² - 2·4·7·(-0,5) = 16 + 49 + 28 = 93 ⇒ c = √93 cm.'
+          },
+          {
+            q: 'I triangeln ABC är A = 45°, B = 75° och sidan c = 8 cm. Beräkna sidan a exakt.',
+            options: ['8√2 / √3 (eller 8√6 / 3)', '4√2', '8√3', '4√3'],
+            correct: 0,
+            hint: 'Räkna ut den tredje vinkeln C först med vinkelsumman 180°!',
+            explanation: 'C = 180° - 45° - 75° = 60°. Sinussatsen: a / sin(45°) = 8 / sin(60°) ⇒ a = 8 · (√2/2) / (√3/2) = 8√2 / √3.'
+          },
+          {
+            q: 'Två drakar startar från samma torn. Den ena flyger 12 km rakt norrut och den andra flyger 15 km i riktning 60° öster om norr. Hur långt ifrån varandra är drakarna?',
+            options: ['√189 km (≈ 13,7 km)', '√369 km', '27 km', '√549 km'],
+            correct: 0,
+            hint: 'Vinkeln mellan flygvägarna är 60°. Använd cosinussatsen med cos(60°) = 0,5.',
+            explanation: 'd² = 12² + 15² - 2·12·15·0,5 = 144 + 225 - 180 = 189 ⇒ d = √189 km.'
           }
         ],
         A: [
           {
-            q: 'En guldsmed smälter samman 200 g guld med 75 % finhalt och 300 g guld med 50 % finhalt. Vilken finhalt får legeringen?',
-            options: ['60 %', '62,5 %', '55 %', '65 %'],
+            q: 'I en triangel ABC är sidorna a, b och c sådana att a² + b² - c² = ab. Bestäm vinkeln C.',
+            options: ['C = 60°', 'C = 120°', 'C = 45°', 'C = 30°'],
             correct: 0,
-            hint: 'Beräkna totala mängden rent guld delat med totala vikten (500 g).',
-            explanation: 'Rent guld: 0,75·200 + 0,50·300 = 150 + 150 = 300 g. Andel: 300 / 500 = 0,60 = 60 %.'
+            hint: 'Jämför sambandet med cosinussatsen c² = a² + b² - 2ab · cos(C).',
+            explanation: 'c² = a² + b² - ab jämfört med cosinussatsen ger 2ab · cos(C) = ab ⇒ cos(C) = 0,5 ⇒ C = 60°.'
           },
           {
-            q: 'Halveringstiden för ett radioaktivt ämne är 8 dygn. Hur stor andel återstår efter 24 dygn?',
-            options: ['12,5 % (1/8)', '25 % (1/4)', '33,3 % (1/3)', '6,25 % (1/16)'],
+            q: 'I en fyrhörning ABCD dras diagonalen AC = 10 cm. Vinkeln BAC = 30°, sidan AB = 8 cm, sidan AD = 6 cm och vinkeln DAC = 90°. Beräkna fyrhörningens totala area.',
+            options: ['50 cm²', '44 cm²', '64 cm²', '38 cm²'],
             correct: 0,
-            hint: 'Hur många halveringstider ryms på 24 dygn?',
-            explanation: '24 / 8 = 3 halveringar. (0,5)³ = 0,125 = 12,5 %.'
+            hint: 'Dela upp fyrhörningen i två trianglar längs diagonalen AC och beräkna vardera triangelns area.',
+            explanation: 'Area(ABC) = ½ · 8 · 10 · sin(30°) = 20 cm². Area(ADC) = ½ · 6 · 10 · sin(90°) = 30 cm². Total area = 20 + 30 = 50 cm².'
+          },
+          {
+            q: 'En triangel har arean 15√3 cm² och vinkeln C = 60°. Om sidan a är 4 cm längre än sidan b (a = b + 4), bestäm sidan b.',
+            options: ['b = 6 cm', 'b = 10 cm', 'b = 5 cm', 'b = 8 cm'],
+            correct: 0,
+            hint: 'Areasatsen: 15√3 = ½ · (b + 4) · b · (√3 / 2).',
+            explanation: '15√3 = b(b + 4)√3 / 4 ⇒ b² + 4b = 60 ⇒ b² + 4b - 60 = 0 ⇒ b = 6 cm (eftersom b > 0).'
+          },
+          {
+            q: 'I en triangel ABC gäller att sin(A) : sin(B) : sin(C) = 3 : 5 : 7. Bestäm den största vinkeln i triangeln!',
+            options: ['120°', '135°', '150°', '105°'],
+            correct: 0,
+            hint: 'Enligt sinussatsen är sidorna direkt proportionella mot sinusvärdena, så vi kan sätta a = 3, b = 5 och c = 7.',
+            explanation: 'Cosinussatsen för största vinkeln C: 7² = 3² + 5² - 2·3·5·cos(C) ⇒ 49 = 34 - 30·cos(C) ⇒ cos(C) = -15/30 = -0,5 ⇒ C = 120°.'
+          },
+          {
+            q: 'I triangeln ABC är A = 30°, sidan b = 12 cm. För vilket intervall av längder på sidan a bildas EXAKT TVÅ olika trianglar?',
+            options: ['6 < a < 12', 'a > 12', 'a = 6', '0 < a < 6'],
+            correct: 0,
+            hint: 'Höjden mot sidan c är h = b · sin(30°) = 6 cm. För två trianglar måste a vara längre än höjden men kortare än b.',
+            explanation: 'Om a < 6 når inte sidan ner; om a = 6 blir den rätvinklig (1 triangel); om a ≥ 12 slår den bara ner åt ett håll (1 triangel). Alltså 6 < a < 12.'
+          },
+          {
+            q: 'En regelbunden sexhörning (hexagon) har sidan 4 cm. Beräkna sexhörningens totala area.',
+            options: ['24√3 cm²', '48√3 cm²', '12√3 cm²', '36 cm²'],
+            correct: 0,
+            hint: 'En regelbunden sexhörning består av 6 kongruenta liksidiga trianglar med sidan 4 cm.',
+            explanation: 'Area av en liksidig triangel = ½ · 4 · 4 · sin(60°) = 4√3 cm². Sex stycken ger 6 · 4√3 = 24√3 cm².'
+          },
+          {
+            q: 'Medianen m_c dras från hörnet C till mittpunkten på sidan c i en triangel med sidorna a = 6, b = 8 och c = 10. Hur lång är medianen m_c?',
+            options: ['5 cm', '6 cm', '7 cm', '4,8 cm'],
+            correct: 0,
+            hint: 'Observera att 6² + 8² = 100 = 10², vilket betyder att triangeln är rätvinklig i C!',
+            explanation: 'I en rätvinklig triangel är medianen mot hypotenusan alltid hälften så lång som hypotenusan (Thales sats): 10 / 2 = 5 cm.'
           }
         ]
       }
     };
 
-    // Combine all topics for Chapter 8 (Master Marcus)
+    // Synthesize comprehensive NP bank for Final Boss Master Marcus (Chapter 8)
     QUESTION_BANK.blandat = {
       E: [
-        ...QUESTION_BANK.potenser.E,
-        ...QUESTION_BANK.algebra.E,
-        ...QUESTION_BANK.funktioner.E,
-        ...QUESTION_BANK.geometri.E,
-        ...QUESTION_BANK.procent.E,
-        ...QUESTION_BANK.sannolikhet.E
+        ...QUESTION_BANK.rationella.E.slice(0, 3),
+        ...QUESTION_BANK.gransvarden.E.slice(0, 3),
+        ...QUESTION_BANK.derivering.E.slice(0, 3),
+        ...QUESTION_BANK.integraler.E.slice(0, 3),
+        ...QUESTION_BANK.enhetscirkeln.E.slice(0, 3),
+        ...QUESTION_BANK.triangelsatser.E.slice(0, 3)
       ],
       C: [
-        ...QUESTION_BANK.potenser.C,
-        ...QUESTION_BANK.algebra.C,
-        ...QUESTION_BANK.funktioner.C,
-        ...QUESTION_BANK.geometri.C,
-        ...QUESTION_BANK.procent.C,
-        ...QUESTION_BANK.sannolikhet.C,
-        ...QUESTION_BANK.problemlosning.C
+        ...QUESTION_BANK.rationella.C.slice(0, 3),
+        ...QUESTION_BANK.gransvarden.C.slice(0, 3),
+        ...QUESTION_BANK.derivering.C.slice(0, 3),
+        ...QUESTION_BANK.extrempunkter.C.slice(0, 3),
+        ...QUESTION_BANK.integraler.C.slice(0, 3),
+        ...QUESTION_BANK.enhetscirkeln.C.slice(0, 3),
+        ...QUESTION_BANK.triangelsatser.C.slice(0, 3)
       ],
       A: [
-        ...QUESTION_BANK.potenser.A,
-        ...QUESTION_BANK.algebra.A,
-        ...QUESTION_BANK.funktioner.A,
-        ...QUESTION_BANK.geometri.A,
-        ...QUESTION_BANK.procent.A,
-        ...QUESTION_BANK.sannolikhet.A,
-        ...QUESTION_BANK.problemlosning.A
+        ...QUESTION_BANK.rationella.A.slice(0, 3),
+        ...QUESTION_BANK.gransvarden.A.slice(0, 3),
+        ...QUESTION_BANK.derivering.A.slice(0, 3),
+        ...QUESTION_BANK.extrempunkter.A.slice(0, 3),
+        ...QUESTION_BANK.integraler.A.slice(0, 3),
+        ...QUESTION_BANK.enhetscirkeln.A.slice(0, 3),
+        ...QUESTION_BANK.triangelsatser.A.slice(0, 3)
       ]
     };
 
     // =========================================================================
-    // 2. GAME STATE & PERSISTENCE
+    // 3. GAME STATE & NON-REPEATING QUESTION TRACKER
     // =========================================================================
+    const TEACHER_PIN = '6767';
+
     const state = {
       studentName: '',
       selectedHeroId: 'stella',
-      completedChapters: [], // array of chapter IDs (1..8)
-      unlockedGear: [],      // array of gear IDs
+      completedChapters: [],
+      unlockedGear: [],
       xp: 0,
       stats: {
         eCorrect: 0,
@@ -1275,16 +2134,19 @@
       activeChapter: null,
       heroCurrentHp: 130,
       heroMaxHp: 130,
-      bossCurrentHp: 95,
-      bossMaxHp: 95,
+      bossCurrentHp: 115,
+      bossMaxHp: 115,
       currentTier: null,
       currentQuestion: null,
-      usedQuestionPrompts: new Set(),
+      // Tracks asked questions per chapter+tier so NO question repeats until entire pool is exhausted
+      usedQuestionsByPool: {},
+      // Custom or loaded image URLs
+      customImageUrls: {},
       assetStatus: {}
     };
 
     // =========================================================================
-    // 3. WEB AUDIO API PROCEDURAL SYNTHESIZER (NO EXTERNAL MP3s NEEDED)
+    // 4. WEB AUDIO API PROCEDURAL FANTASY SYNTHESIZER
     // =========================================================================
     let audioCtx = null;
     let ambientInterval = null;
@@ -1321,7 +2183,7 @@
       stopAmbientLoop();
       if (!state.soundEnabled) return;
 
-      const notes = [146.83, 174.61, 220.00, 196.00, 164.81, 146.83]; // D minor fantasy motif
+      const notes = [146.83, 174.61, 220.00, 196.00, 164.81, 146.83];
       let step = 0;
 
       ambientInterval = setInterval(() => {
@@ -1336,7 +2198,7 @@
 
         osc.frequency.setValueAtTime(freq, now);
         gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(isStorm ? 0.025 : 0.02, now + 0.3);
+        gain.gain.exponentialRampToValueAtTime(isStorm ? 0.025 : 0.018, now + 0.3);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
 
         osc.connect(gain);
@@ -1376,7 +2238,6 @@
         osc.start(now);
         osc.stop(now + 0.09);
       } else if (type === 'slash') {
-        // Metallic sword slash + magic chime
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sawtooth';
@@ -1389,7 +2250,6 @@
         osc.start(now);
         osc.stop(now + 0.3);
 
-        // Chime
         [523.25, 659.25, 783.99].forEach((f, idx) => {
           const cOsc = audioCtx.createOscillator();
           const cGain = audioCtx.createGain();
@@ -1403,7 +2263,6 @@
           cOsc.stop(now + idx * 0.06 + 0.36);
         });
       } else if (type === 'hit') {
-        // Heavy low thud for wrong answer
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'square';
@@ -1432,7 +2291,6 @@
           osc.stop(now + idx * 0.11 + 0.6);
         });
       } else if (type === 'thunder') {
-        // Filtered white noise rumble for Arena 8 lightning
         const bufferSize = audioCtx.sampleRate * 0.8;
         const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const data = buffer.getChannelData(0);
@@ -1458,7 +2316,619 @@
     }
 
     // =========================================================================
-    // 4. LIVE LIGHTNING CANVAS ANIMATION (FOR ARENA 8: MÄSTARE MARCUS)
+    // 5. ASSET MANAGEMENT & IMAGE CACHE FOR CANVAS OVERWORLD + DOM SPRITES
+    // =========================================================================
+    const loadedImages = {};
+
+    function getImageSrc(file) {
+      return state.customImageUrls[file] || `./${file}`;
+    }
+
+    function checkAllAssets() {
+      const allFiles = [
+        ...HEROES.map(h => h.file),
+        ...CHAPTERS.map(c => c.bossFile),
+        ...CHAPTERS.map(c => c.arenaFile),
+        'worldmap.png'
+      ];
+
+      let loadedCount = 0;
+      allFiles.forEach(file => {
+        const img = new Image();
+        img.onload = () => {
+          state.assetStatus[file] = true;
+          loadedImages[file] = img;
+          loadedCount++;
+          updateAssetHud(loadedCount, allFiles.length);
+        };
+        img.onerror = () => {
+          state.assetStatus[file] = false;
+          updateAssetHud(loadedCount, allFiles.length);
+        };
+        img.src = getImageSrc(file);
+      });
+    }
+
+    function handleLocalAssetUpload(event) {
+      const files = Array.from(event.target.files || []);
+      files.forEach(file => {
+        const lowerName = file.name.toLowerCase();
+        const url = URL.createObjectURL(file);
+        state.customImageUrls[lowerName] = url;
+      });
+      checkAllAssets();
+      renderHeroSelection();
+      setTimeout(openAssetModal, 350);
+    }
+
+    function updateAssetHud(loaded, total) {
+      const el = document.getElementById('hud-assets-count');
+      if (el) el.textContent = `${loaded}/${total}`;
+    }
+
+    function renderCharacterVisual(file, name, color = '#d4af37', sizeClass = 'h-full w-auto object-contain') {
+      const initials = name.slice(0, 2).toUpperCase();
+      const src = getImageSrc(file);
+      return `
+        <img src="${src}" alt="${name}" class="${sizeClass}"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div style="display:none; border-color:${color};"
+          class="w-24 h-28 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 flex-col items-center justify-center p-2 text-center shadow-xl">
+          <span class="font-fantasy text-2xl font-black text-amber-300">${initials}</span>
+          <span class="text-[11px] text-slate-300 mt-1 font-semibold">${name}</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE 2D OVERWORLD ENGINE (ADVENTUREQUEST-STYLE ISLAND MAP)
+    // =========================================================================
+    const overworld = {
+      animId: null,
+      playerX: 0.16,
+      playerY: 0.83,
+      targetX: null,
+      targetY: null,
+      facingLeft: false,
+      walkCycle: 0,
+      keys: {},
+      dpad: { up: false, down: false, left: false, right: false },
+      nearbyChapter: null,
+      clouds: [
+        { x: 0.15, y: 0.14, speed: 0.00012, scale: 1.1 },
+        { x: 0.62, y: 0.10, speed: 0.00009, scale: 1.4 },
+        { x: 0.85, y: 0.42, speed: 0.00014, scale: 0.9 }
+      ],
+      dragons: [
+        { x: 0.30, y: 0.25, angle: 0, speed: 0.008 },
+        { x: 0.72, y: 0.45, angle: 2.1, speed: 0.006 }
+      ],
+      dustParticles: []
+    };
+
+    function setDpad(dir, active) {
+      overworld.dpad[dir] = active;
+      if (active) {
+        overworld.targetX = null;
+        overworld.targetY = null;
+      }
+    }
+
+    window.addEventListener('keydown', e => {
+      // Secret Teacher Mode Shortcut: Ctrl+Shift+L or Alt+L
+      if ((e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'l') || (e.altKey && e.key.toLowerCase() === 'l')) {
+        e.preventDefault();
+        openTeacherPinModal();
+        return;
+      }
+
+      if (document.getElementById('view-map').classList.contains('hidden')) return;
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+
+      const k = e.key.toLowerCase();
+      if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
+        e.preventDefault();
+        overworld.keys[k] = true;
+        overworld.targetX = null;
+        overworld.targetY = null;
+      }
+      if ((k === ' ' || k === 'enter') && overworld.nearbyChapter) {
+        e.preventDefault();
+        challengeNearbyBoss();
+      }
+    });
+
+    window.addEventListener('keyup', e => {
+      const k = e.key.toLowerCase();
+      overworld.keys[k] = false;
+    });
+
+    function setupOverworldCanvas() {
+      const canvas = document.getElementById('overworld-canvas');
+      if (!canvas) return;
+
+      canvas.onclick = function (e) {
+        const rect = canvas.getBoundingClientRect();
+        const clickX = (e.clientX - rect.left) / rect.width;
+        const clickY = (e.clientY - rect.top) / rect.height;
+
+        // Check if user clicked directly on a visible boss landmark
+        const visibleChapters = getVisibleOverworldChapters();
+        for (const ch of visibleChapters) {
+          const dist = Math.hypot(clickX - ch.mapX, clickY - ch.mapY);
+          if (dist < 0.065) {
+            overworld.targetX = ch.mapX;
+            overworld.targetY = Math.min(0.92, ch.mapY + 0.045);
+            return;
+          }
+        }
+
+        overworld.targetX = Math.max(0.06, Math.min(0.94, clickX));
+        overworld.targetY = Math.max(0.12, Math.min(0.92, clickY));
+      };
+    }
+
+    function getVisibleOverworldChapters() {
+      // Show chapters 1..7 always; Chapter 8 (Master Marcus) appears once 1..7 are defeated (or if already completed)
+      const allSevenDone = [1, 2, 3, 4, 5, 6, 7].every(id => state.completedChapters.includes(id));
+      return CHAPTERS.filter(ch => !ch.isFinalBoss || allSevenDone || state.completedChapters.includes(8));
+    }
+
+    function startOverworldLoop() {
+      stopOverworldLoop();
+      const canvas = document.getElementById('overworld-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function loop() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+          canvas.width = Math.floor(rect.width);
+          canvas.height = Math.floor(rect.height);
+        }
+
+        updateOverworldMovement();
+        drawOverworldScene(ctx, canvas.width, canvas.height);
+
+        overworld.animId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    function stopOverworldLoop() {
+      if (overworld.animId) {
+        cancelAnimationFrame(overworld.animId);
+        overworld.animId = null;
+      }
+    }
+
+    function updateOverworldMovement() {
+      const speed = 0.0042;
+      let dx = 0;
+      let dy = 0;
+
+      if (overworld.keys['w'] || overworld.keys['arrowup'] || overworld.dpad.up) dy -= 1;
+      if (overworld.keys['s'] || overworld.keys['arrowdown'] || overworld.dpad.down) dy += 1;
+      if (overworld.keys['a'] || overworld.keys['arrowleft'] || overworld.dpad.left) dx -= 1;
+      if (overworld.keys['d'] || overworld.keys['arrowright'] || overworld.dpad.right) dx += 1;
+
+      if (dx !== 0 || dy !== 0) {
+        const len = Math.hypot(dx, dy);
+        dx = (dx / len) * speed;
+        dy = (dy / len) * speed;
+      } else if (overworld.targetX !== null && overworld.targetY !== null) {
+        const tdx = overworld.targetX - overworld.playerX;
+        const tdy = overworld.targetY - overworld.playerY;
+        const dist = Math.hypot(tdx, tdy);
+        if (dist > 0.008) {
+          dx = (tdx / dist) * speed;
+          dy = (tdy / dist) * speed;
+        } else {
+          overworld.targetX = null;
+          overworld.targetY = null;
+        }
+      }
+
+      if (dx !== 0 || dy !== 0) {
+        overworld.playerX = Math.max(0.05, Math.min(0.95, overworld.playerX + dx));
+        overworld.playerY = Math.max(0.12, Math.min(0.92, overworld.playerY + dy));
+        if (dx < -0.0005) overworld.facingLeft = true;
+        if (dx > 0.0005) overworld.facingLeft = false;
+        overworld.walkCycle += 0.24;
+
+        if (Math.random() < 0.35) {
+          overworld.dustParticles.push({
+            x: overworld.playerX,
+            y: overworld.playerY + 0.02,
+            alpha: 0.7,
+            size: 2 + Math.random() * 3
+          });
+        }
+      }
+
+      // Update clouds & circling dragons
+      overworld.clouds.forEach(c => {
+        c.x += c.speed;
+        if (c.x > 1.15) c.x = -0.15;
+      });
+      overworld.dragons.forEach(d => {
+        d.angle += d.speed;
+      });
+      for (let i = overworld.dustParticles.length - 1; i >= 0; i--) {
+        overworld.dustParticles[i].alpha -= 0.03;
+        overworld.dustParticles[i].y -= 0.0005;
+        if (overworld.dustParticles[i].alpha <= 0) overworld.dustParticles.splice(i, 1);
+      }
+
+      // Check proximity to visible bosses
+      const visible = getVisibleOverworldChapters();
+      let closest = null;
+      let minDist = 0.085;
+      for (const ch of visible) {
+        const d = Math.hypot(overworld.playerX - ch.mapX, overworld.playerY - ch.mapY);
+        if (d < minDist) {
+          minDist = d;
+          closest = ch;
+        }
+      }
+
+      if (closest !== overworld.nearbyChapter) {
+        overworld.nearbyChapter = closest;
+        updateOverworldPromptBar(closest);
+      }
+    }
+
+    function updateOverworldPromptBar(ch) {
+      const bar = document.getElementById('overworld-prompt-bar');
+      if (!ch) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      const idx = CHAPTERS.findIndex(c => c.id === ch.id);
+      const isUnlocked = idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id);
+      const isDone = state.completedChapters.includes(ch.id);
+
+      document.getElementById('prompt-boss-icon').innerHTML = renderCharacterVisual(ch.bossFile, ch.bossName, '#ef4444', 'h-full w-full object-cover object-top');
+      document.getElementById('prompt-chapter-title').textContent = isDone ? `${ch.name} (✓ Avklarad)` : ch.name;
+      document.getElementById('prompt-boss-name').textContent = `${ch.bossName} – ${ch.bossTitle}`;
+      document.getElementById('prompt-topic').textContent = ch.topicLabel;
+
+      const btn = document.getElementById('prompt-challenge-btn');
+      if (isUnlocked) {
+        btn.disabled = false;
+        btn.className = 'px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-fantasy font-black text-xs tracking-wide shadow-lg shrink-0 cursor-pointer';
+        btn.textContent = isDone ? 'SPELA IGEN ⚔️' : 'UTMANA ⚔️';
+      } else {
+        btn.disabled = true;
+        btn.className = 'px-4 py-2.5 rounded-xl bg-slate-800 text-slate-400 font-fantasy font-bold text-xs shrink-0 cursor-not-allowed';
+        btn.textContent = `🔒 LÅST (Kräver Kap ${ch.id - 1})`;
+      }
+
+      bar.classList.remove('hidden');
+    }
+
+    function challengeNearbyBoss() {
+      if (!overworld.nearbyChapter) return;
+      const idx = CHAPTERS.findIndex(c => c.id === overworld.nearbyChapter.id);
+      const isUnlocked = idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id);
+      if (isUnlocked) {
+        enterChapter(overworld.nearbyChapter.id);
+      }
+    }
+
+    function drawOverworldScene(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Background: Use worldmap.png if available, otherwise rich AdventureQuest-style painted island
+      if (loadedImages['worldmap.png']) {
+        ctx.drawImage(loadedImages['worldmap.png'], 0, 0, w, h);
+      } else {
+        drawProceduralBasgiathIsland(ctx, w, h);
+      }
+
+      // 2. Cobblestone winding paths connecting chapters 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
+      const visible = getVisibleOverworldChapters();
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Outer road border
+      ctx.beginPath();
+      visible.forEach((ch, idx) => {
+        const px = ch.mapX * w;
+        const py = ch.mapY * h;
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.strokeStyle = 'rgba(30, 22, 14, 0.75)';
+      ctx.lineWidth = 14;
+      ctx.stroke();
+
+      // Inner golden/cobble path
+      ctx.strokeStyle = 'rgba(214, 184, 128, 0.8)';
+      ctx.lineWidth = 8;
+      ctx.setLineDash([10, 7]);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Click Destination Marker
+      if (overworld.targetX !== null && overworld.targetY !== null) {
+        const tx = overworld.targetX * w;
+        const ty = overworld.targetY * h;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(tx, ty, 10 + Math.sin(Date.now() * 0.01) * 3, 0, Math.PI * 2);
+        ctx.strokeStyle = '#fde047';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 4. Dust particles
+      overworld.dustParticles.forEach(p => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(235, 215, 175, ${p.alpha})`;
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // 5. Render Boss Landmarks & Sprites on the Map
+      visible.forEach((ch, idx) => {
+        const bx = ch.mapX * w;
+        const by = ch.mapY * h;
+        const isDone = state.completedChapters.includes(ch.id);
+        const isUnlocked = idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id);
+        const isNearby = overworld.nearbyChapter && overworld.nearbyChapter.id === ch.id;
+
+        // Glowing Sigil Ring under boss
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(bx, by + 18, isNearby ? 34 : 26, isNearby ? 15 : 11, 0, 0, Math.PI * 2);
+        ctx.fillStyle = isDone
+          ? 'rgba(16, 185, 129, 0.35)'
+          : ch.isFinalBoss
+            ? 'rgba(244, 63, 94, 0.45)'
+            : isUnlocked
+              ? 'rgba(251, 191, 36, 0.35)'
+              : 'rgba(100, 116, 139, 0.25)';
+        ctx.fill();
+        ctx.strokeStyle = isDone ? '#34d399' : ch.isFinalBoss ? '#fb7185' : isUnlocked ? '#fbbf24' : '#64748b';
+        ctx.lineWidth = isNearby ? 3 : 2;
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw Boss Sprite (or clean Fantasy Badge Fallback)
+        const bossImg = loadedImages[ch.bossFile];
+        const bob = Math.sin(Date.now() * 0.004 + ch.id) * 2.5;
+        if (bossImg) {
+          const spriteH = ch.isFinalBoss ? 78 : 66;
+          const aspect = bossImg.width / bossImg.height || 0.75;
+          const spriteW = spriteH * aspect;
+          ctx.save();
+          if (!isUnlocked) ctx.globalAlpha = 0.6;
+          ctx.drawImage(bossImg, bx - spriteW / 2, by - spriteH + 18 + bob, spriteW, spriteH);
+          ctx.restore();
+        } else {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(bx, by - 14 + bob, 20, 0, Math.PI * 2);
+          ctx.fillStyle = ch.isFinalBoss ? '#881337' : '#1e293b';
+          ctx.fill();
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#fde047';
+          ctx.font = 'bold 12px Cinzel, serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(ch.bossName.slice(0, 2).toUpperCase(), bx, by - 10 + bob);
+          ctx.restore();
+        }
+
+        // Nameplate pill above boss
+        const label = `${isDone ? '✓ ' : !isUnlocked ? '🔒 ' : ''}${ch.bossName}`;
+        ctx.save();
+        ctx.font = 'bold 11px Inter, sans-serif';
+        const textW = ctx.measureText(label).width + 14;
+        const pillY = by - (ch.isFinalBoss ? 72 : 60);
+        ctx.fillStyle = 'rgba(10, 12, 20, 0.88)';
+        ctx.beginPath();
+        ctx.roundRect(bx - textW / 2, pillY, textW, 18, 6);
+        ctx.fill();
+        ctx.strokeStyle = isDone ? '#10b981' : ch.isFinalBoss ? '#f43f5e' : '#d97706';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = isDone ? '#6ee7b7' : ch.isFinalBoss ? '#fda4af' : '#fef3c7';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, bx, pillY + 13);
+        ctx.restore();
+      });
+
+      // 6. Draw Player Hero Sprite
+      const hero = getSelectedHero();
+      const px = overworld.playerX * w;
+      const py = overworld.playerY * h;
+      const walkBob = Math.abs(Math.sin(overworld.walkCycle)) * 4;
+
+      // Ground shadow
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(px, py + 16, 20, 8, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+      ctx.fill();
+      ctx.restore();
+
+      const heroImg = loadedImages[hero.file];
+      if (heroImg) {
+        const spriteH = 72;
+        const aspect = heroImg.width / heroImg.height || 0.75;
+        const spriteW = spriteH * aspect;
+        ctx.save();
+        ctx.translate(px, py + 16 - walkBob);
+        if (overworld.facingLeft) ctx.scale(-1, 1);
+        ctx.drawImage(heroImg, -spriteW / 2, -spriteH, spriteW, spriteH);
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(px, py - 14 - walkBob, 20, 0, Math.PI * 2);
+        ctx.fillStyle = hero.color;
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 12px Cinzel, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(hero.name.slice(0, 2).toUpperCase(), px, py - 10 - walkBob);
+        ctx.restore();
+      }
+
+      // Player floating tag
+      ctx.save();
+      ctx.font = 'bold 11px Inter, sans-serif';
+      const pTag = `★ ${hero.name}`;
+      const pW = ctx.measureText(pTag).width + 12;
+      ctx.fillStyle = 'rgba(6, 78, 59, 0.9)';
+      ctx.beginPath();
+      ctx.roundRect(px - pW / 2, py - 68 - walkBob, pW, 17, 6);
+      ctx.fill();
+      ctx.fillStyle = '#a7f3d0';
+      ctx.textAlign = 'center';
+      ctx.fillText(pTag, px, py - 56 - walkBob);
+      ctx.restore();
+
+      // 7. Ambient Flying Dragons & Drifting Clouds
+      overworld.dragons.forEach(d => {
+        const dx = (d.x + Math.cos(d.angle) * 0.08) * w;
+        const dy = (d.y + Math.sin(d.angle * 1.3) * 0.05) * h;
+        const wing = Math.sin(Date.now() * 0.012 + d.angle) * 7;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.65)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(dx - 14, dy + wing);
+        ctx.quadraticCurveTo(dx - 5, dy - 6, dx, dy);
+        ctx.quadraticCurveTo(dx + 5, dy - 6, dx + 14, dy + wing);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      overworld.clouds.forEach(c => {
+        const cx = c.x * w;
+        const cy = c.y * h;
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 34 * c.scale, 0, Math.PI * 2);
+        ctx.arc(cx + 28 * c.scale, cy - 6, 26 * c.scale, 0, Math.PI * 2);
+        ctx.arc(cx - 26 * c.scale, cy + 4, 24 * c.scale, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    }
+
+    function drawProceduralBasgiathIsland(ctx, w, h) {
+      // Deep ocean backdrop
+      const seaGrad = ctx.createLinearGradient(0, 0, 0, h);
+      seaGrad.addColorStop(0, '#0c243c');
+      seaGrad.addColorStop(0.5, '#133b5c');
+      seaGrad.addColorStop(1, '#09192b');
+      ctx.fillStyle = seaGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Animated subtle ocean waves
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i < 12; i++) {
+        const wy = ((i + 0.5) / 12) * h;
+        const shift = Math.sin(Date.now() * 0.002 + i) * 18;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.04 + shift, wy);
+        ctx.quadraticCurveTo(w * 0.12 + shift, wy - 5, w * 0.20 + shift, wy);
+        ctx.stroke();
+      }
+
+      // Main Fantasy Island Continent (Layered grass, highlands, volcanic ridge & storm peak)
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(w * 0.08, h * 0.84);
+      ctx.quadraticCurveTo(w * 0.06, h * 0.45, w * 0.18, h * 0.26);
+      ctx.quadraticCurveTo(w * 0.36, h * 0.10, w * 0.52, h * 0.11);
+      ctx.quadraticCurveTo(w * 0.74, h * 0.12, w * 0.88, h * 0.28);
+      ctx.quadraticCurveTo(w * 0.94, h * 0.56, w * 0.89, h * 0.78);
+      ctx.quadraticCurveTo(w * 0.65, h * 0.90, w * 0.44, h * 0.84);
+      ctx.quadraticCurveTo(w * 0.24, h * 0.92, w * 0.08, h * 0.84);
+      ctx.closePath();
+
+      // Golden sandy coastline border
+      ctx.lineWidth = 14;
+      ctx.strokeStyle = '#927447';
+      ctx.stroke();
+
+      const landGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 40, w * 0.5, h * 0.5, w * 0.5);
+      landGrad.addColorStop(0, '#3f6236');
+      landGrad.addColorStop(0.65, '#2d4a2b');
+      landGrad.addColorStop(1, '#1e3322');
+      ctx.fillStyle = landGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Landmark 1: Stone Courtyard (Bottom Left)
+      ctx.fillStyle = '#64748b';
+      ctx.fillRect(w * 0.11, h * 0.72, 65, 34);
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(w * 0.12, h * 0.68, 16, 40);
+      ctx.fillRect(w * 0.16, h * 0.68, 16, 40);
+
+      // Landmark 3: Misty Forest Trees (Upper Left)
+      for (let i = 0; i < 14; i++) {
+        const tx = w * (0.14 + (i % 5) * 0.035);
+        const ty = h * (0.28 + Math.floor(i / 5) * 0.045);
+        ctx.fillStyle = i % 2 === 0 ? '#14532d' : '#166534';
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 16);
+        ctx.lineTo(tx - 10, ty + 6);
+        ctx.lineTo(tx + 10, ty + 6);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Landmark 5: Glowing Purple Crystal Cavern (Center Right)
+      ctx.fillStyle = '#311042';
+      ctx.beginPath();
+      ctx.arc(w * 0.68, h * 0.50, 32, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = '#c084fc';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.66, h * 0.50);
+      ctx.lineTo(w * 0.67, h * 0.43);
+      ctx.lineTo(w * 0.68, h * 0.50);
+      ctx.fill();
+
+      // Landmark 8: Stormy Lightning Summit Peak (Top Center)
+      ctx.fillStyle = '#334155';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.42, h * 0.25);
+      ctx.lineTo(w * 0.50, h * 0.11);
+      ctx.lineTo(w * 0.58, h * 0.25);
+      ctx.closePath();
+      ctx.fill();
+      // Snow/lightning cap
+      ctx.fillStyle = '#94a3b8';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.47, h * 0.16);
+      ctx.lineTo(w * 0.50, h * 0.11);
+      ctx.lineTo(w * 0.53, h * 0.16);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // =========================================================================
+    // 7. LIVE LIGHTNING CANVAS ANIMATION (FOR ARENA 8: MÄSTARE MARCUS)
     // =========================================================================
     let lightningAnimId = null;
     let activeBolts = [];
@@ -1479,9 +2949,7 @@
         canvas.height = rect.height;
       }
       resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
 
-      // Initialize floating storm embers/sparks
       stormSparks = Array.from({ length: 28 }, () => ({
         x: Math.random() * canvas.width,
         y: Math.random() * canvas.height,
@@ -1515,18 +2983,15 @@
         }
       }
 
-      // Spawn an immediate dramatic bolt on entry
       setTimeout(spawnLightningBolt, 300);
 
       function renderStorm() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Random bolt spawn
         if (Math.random() < 0.024) {
           spawnLightningBolt();
         }
 
-        // Draw floating electric sparks
         for (const s of stormSparks) {
           s.x += s.vx;
           s.y += s.vy;
@@ -1542,7 +3007,6 @@
         }
         ctx.globalAlpha = 1.0;
 
-        // Draw active jagged lightning bolts
         for (let i = activeBolts.length - 1; i >= 0; i--) {
           const bolt = activeBolts[i];
           ctx.save();
@@ -1552,14 +3016,12 @@
             ctx.lineTo(bolt.segments[j].x, bolt.segments[j].y);
           }
 
-          // Outer electric blue glow
           ctx.strokeStyle = `rgba(56, 189, 248, ${bolt.alpha * 0.75})`;
           ctx.lineWidth = bolt.width * 4;
           ctx.shadowColor = '#0ea5e9';
           ctx.shadowBlur = 18;
           ctx.stroke();
 
-          // Inner bright white core
           ctx.strokeStyle = `rgba(255, 255, 255, ${bolt.alpha})`;
           ctx.lineWidth = bolt.width;
           ctx.stroke();
@@ -1590,55 +3052,7 @@
     }
 
     // =========================================================================
-    // 5. ASSET CHECKING & CHARACTER PORTRAIT RENDERING (WITH CLEAN FALLBACK)
-    // =========================================================================
-    function checkAllAssets() {
-      const files = [
-        ...HEROES.map(h => ({ label: h.name, file: h.file })),
-        ...CHAPTERS.map(c => ({ label: c.bossName, file: c.bossFile })),
-        ...CHAPTERS.map(c => ({ label: `Arena ${c.id}`, file: c.arenaFile }))
-      ];
-
-      let loadedCount = 0;
-      let checkedCount = 0;
-
-      files.forEach(item => {
-        const img = new Image();
-        img.onload = () => {
-          state.assetStatus[item.file] = true;
-          loadedCount++;
-          checkedCount++;
-          updateAssetHud(loadedCount, files.length);
-        };
-        img.onerror = () => {
-          state.assetStatus[item.file] = false;
-          checkedCount++;
-          updateAssetHud(loadedCount, files.length);
-        };
-        img.src = `./${item.file}`;
-      });
-    }
-
-    function updateAssetHud(loaded, total) {
-      const el = document.getElementById('hud-assets-count');
-      if (el) el.textContent = `${loaded}/${total}`;
-    }
-
-    function renderCharacterVisual(file, name, color = '#d4af37', sizeClass = 'h-full w-auto object-contain') {
-      const initials = name.slice(0, 2).toUpperCase();
-      return `
-        <img src="./${file}" alt="${name}" class="${sizeClass}"
-          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div style="display:none; border-color:${color};"
-          class="w-24 h-28 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 flex-col items-center justify-center p-2 text-center shadow-xl">
-          <span class="font-fantasy text-2xl font-black text-amber-300">${initials}</span>
-          <span class="text-[11px] text-slate-300 mt-1 font-semibold">${name}</span>
-        </div>
-      `;
-    }
-
-    // =========================================================================
-    // 6. STAT CALCULATION (HERO BASE + UNLOCKED GEAR)
+    // 8. STAT CALCULATION & NAVIGATION
     // =========================================================================
     function getSelectedHero() {
       return HEROES.find(h => h.id === state.selectedHeroId) || HEROES[0];
@@ -1678,17 +3092,42 @@
       state.studentName = val.trim();
     }
 
-    // =========================================================================
-    // 7. VIEW NAVIGATION & UI RENDERERS
-    // =========================================================================
     function switchView(viewName) {
       ['hero-select', 'map', 'battle'].forEach(v => {
         document.getElementById(`view-${v}`).classList.add('hidden');
       });
       document.getElementById(`view-${viewName}`).classList.remove('hidden');
 
+      if (viewName === 'map') {
+        startOverworldLoop();
+      } else {
+        stopOverworldLoop();
+      }
+
       if (viewName !== 'battle') {
         stopArena8Lightning();
+      }
+    }
+
+    function toggleMapSubView(sub) {
+      playSfx('click');
+      const overworldDiv = document.getElementById('subview-overworld');
+      const chaptersDiv = document.getElementById('subview-chapters');
+      const btnOw = document.getElementById('btn-tab-overworld');
+      const btnCh = document.getElementById('btn-tab-chapters');
+
+      if (sub === 'overworld') {
+        overworldDiv.classList.remove('hidden');
+        chaptersDiv.classList.add('hidden');
+        btnOw.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition cursor-pointer';
+        btnCh.className = 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-xs transition cursor-pointer';
+        startOverworldLoop();
+      } else {
+        overworldDiv.classList.add('hidden');
+        chaptersDiv.classList.remove('hidden');
+        btnCh.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition cursor-pointer';
+        btnOw.className = 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-xs transition cursor-pointer';
+        stopOverworldLoop();
       }
     }
 
@@ -1746,7 +3185,7 @@
 
       document.getElementById('map-hero-avatar').innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-full object-cover object-top');
       document.getElementById('map-hero-name').textContent = `${hero.name} (${hero.title})`;
-      document.getElementById('map-hero-title').textContent = state.unlockedGear.includes('gear8') ? '👑 Mästare av Basgiath' : hero.role;
+      document.getElementById('map-hero-title').textContent = state.unlockedGear.includes('gear8') ? '👑 Stormästare av Basgiath' : hero.role;
       document.getElementById('map-hero-stats').innerHTML = `
         <span>❤️ Max HP: <strong class="text-emerald-400">${stats.maxHp}</strong></span>
         <span>⚔️ ATK: <strong class="text-amber-300">${stats.atk}</strong></span>
@@ -1771,9 +3210,8 @@
                   : 'bg-slate-950/70 border border-slate-800 opacity-75'
           }">
             <div>
-              <!-- Arena Thumbnail -->
               <div class="relative h-32 w-full bg-slate-950 overflow-hidden">
-                <img src="./${ch.arenaFile}" alt="${ch.name}" class="w-full h-full object-cover ${!isUnlocked ? 'grayscale opacity-40' : ''}"
+                <img src="${getImageSrc(ch.arenaFile)}" alt="${ch.name}" class="w-full h-full object-cover ${!isUnlocked ? 'grayscale opacity-40' : ''}"
                   onerror="this.style.display='none'" />
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
                 <div class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
@@ -1781,7 +3219,6 @@
                 }">
                   ${isCompleted ? '✓ Avklarad' : isFinal ? '⚡ Slutstrid' : `Kapitel ${ch.id}`}
                 </div>
-                <!-- Mini Boss Avatar -->
                 <div class="absolute bottom-1 right-2 h-20 w-16 flex items-end justify-center">
                   ${renderCharacterVisual(ch.bossFile, ch.bossName, '#ef4444', 'h-full w-auto object-contain character-shadow')}
                 </div>
@@ -1789,7 +3226,7 @@
 
               <div class="p-3.5">
                 <h4 class="font-fantasy text-base font-bold ${isFinal ? 'text-rose-300' : 'text-amber-300'} leading-tight">
-                  ${ch.name.replace(/^Kapitel \d+: /, '')}
+                  ${ch.shortName}
                 </h4>
                 <div class="text-xs font-semibold text-slate-200 mt-0.5">Boss: ${ch.bossName} (${ch.bossHp} HP)</div>
                 <p class="text-[11px] text-slate-400 mt-1">${ch.topicLabel}</p>
@@ -1825,7 +3262,7 @@
     }
 
     // =========================================================================
-    // 8. COMBAT ENGINE & QUESTION FLOW
+    // 9. COMBAT ENGINE & NON-REPEATING QUESTION SELECTOR
     // =========================================================================
     function enterChapter(chapterId) {
       playSfx('click');
@@ -1835,6 +3272,12 @@
       const hero = getSelectedHero();
       const stats = getComputedHeroStats();
 
+      // Move overworld player to this chapter's position so returning to map places them right there
+      overworld.playerX = chapter.mapX;
+      overworld.playerY = Math.min(0.92, chapter.mapY + 0.045);
+      overworld.targetX = null;
+      overworld.targetY = null;
+
       state.activeChapter = chapter;
       state.heroMaxHp = stats.maxHp;
       state.heroCurrentHp = stats.maxHp;
@@ -1843,14 +3286,12 @@
       state.currentTier = null;
       state.currentQuestion = null;
 
-      // Setup Arena Image
       const bgImg = document.getElementById('arena-bg-img');
       const fallbackBg = document.getElementById('arena-fallback-bg');
       bgImg.classList.remove('hidden');
       fallbackBg.classList.add('hidden');
-      bgImg.src = `./${chapter.arenaFile}`;
+      bgImg.src = getImageSrc(chapter.arenaFile);
 
-      // Setup Titles & HUD
       document.getElementById('battle-chapter-badge').textContent = chapter.name;
       document.getElementById('battle-arena-title').textContent = chapter.arenaTitle;
       document.getElementById('battle-hero-name').textContent = hero.name;
@@ -1858,19 +3299,16 @@
       document.getElementById('battle-boss-name').textContent = chapter.bossName;
       document.getElementById('battle-boss-topic').textContent = chapter.topicLabel;
 
-      // Update expected damage labels on tier buttons
       document.getElementById('tier-e-dmg').textContent = `Skada: ~${Math.round(18 + stats.atk * 0.6)} HP`;
       document.getElementById('tier-c-dmg').textContent = `Skada: ~${Math.round(28 + (stats.atk + stats.mag) * 0.55)} HP`;
       document.getElementById('tier-a-dmg').textContent = `Skada: ~${Math.round(40 + stats.mag * 1.1)} HP + 15 HP läkning`;
 
-      // Render Hero & Boss Sprites
       document.getElementById('hero-sprite-container').innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color);
       document.getElementById('boss-sprite-container').innerHTML = renderCharacterVisual(chapter.bossFile, chapter.bossName, '#ef4444');
 
       updateCombatHpBars();
       resetCombatPanels();
 
-      // Special handling for Chapter 8 (Arena 8 Lightning + Betrayal Cutscene)
       if (chapter.isFinalBoss) {
         startArena8Lightning();
         document.getElementById('betrayal-cutscene').classList.remove('hidden');
@@ -1925,24 +3363,35 @@
       playSfx('click');
       state.currentTier = tier;
 
-      const topicPool = QUESTION_BANK[state.activeChapter.topicKey][tier];
-      // Pick a question not recently used if possible
-      let candidates = topicPool.filter(item => !state.usedQuestionPrompts.has(item.q));
-      if (candidates.length === 0) {
-        candidates = topicPool;
+      const topicKey = state.activeChapter.topicKey;
+      const poolKey = `${topicKey}_${tier}`;
+      const topicPool = QUESTION_BANK[topicKey][tier];
+
+      if (!state.usedQuestionsByPool[poolKey]) {
+        state.usedQuestionsByPool[poolKey] = new Set();
       }
-      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
-      state.usedQuestionPrompts.add(chosen.q);
+      const usedSet = state.usedQuestionsByPool[poolKey];
+
+      // Filter out already asked questions in this pool
+      let availableIndices = topicPool.map((_, i) => i).filter(i => !usedSet.has(i));
+      if (availableIndices.length === 0) {
+        // Only reset once ALL unique questions in the pool have been answered
+        usedSet.clear();
+        availableIndices = topicPool.map((_, i) => i);
+      }
+
+      const chosenIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+      usedSet.add(chosenIdx);
+      const chosen = topicPool[chosenIdx];
       state.currentQuestion = chosen;
 
-      // Shuffle options while tracking correct index
+      // Shuffle answer options
       const indexedOptions = chosen.options.map((text, idx) => ({ text, isCorrect: idx === chosen.correct }));
       for (let i = indexedOptions.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
       }
 
-      // Render Question UI
       document.getElementById('attack-tier-selector').classList.add('hidden');
       document.getElementById('feedback-box').classList.add('hidden');
       document.getElementById('question-box').classList.remove('hidden');
@@ -1953,6 +3402,7 @@
       badge.textContent = `${tier}-nivå`;
 
       document.getElementById('q-topic-label').textContent = state.activeChapter.topicLabel;
+      document.getElementById('q-pool-counter').textContent = `(Fråga ${usedSet.size} av ${topicPool.length} i denna bank)`;
       document.getElementById('q-prompt').textContent = chosen.q;
       document.getElementById('current-question-hint').textContent = chosen.hint;
 
@@ -2077,7 +3527,7 @@
 
         banner.className = 'p-3.5 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-950 mb-3';
         title.textContent = `⚔️ Träff! ${hero.name} använder ${hero.signature} (-${damage} HP${heal ? `, +${heal} HP läkt` : ''})`;
-        expl.textContent = `Förklaring: ${q.explanation}`;
+        expl.textContent = `Lösning: ${q.explanation}`;
 
         if (state.bossCurrentHp <= 0) {
           nextBtn.textContent = 'Hämta Kapitlets Belöning 🏆';
@@ -2107,7 +3557,6 @@
     function continueAfterFeedback() {
       const ch = state.activeChapter;
 
-      // Check Boss Defeated
       if (state.bossCurrentHp <= 0) {
         if (!state.completedChapters.includes(ch.id)) {
           state.completedChapters.push(ch.id);
@@ -2134,19 +3583,17 @@
         return;
       }
 
-      // Check Hero Defeated
       if (state.heroCurrentHp <= 0) {
         renderWorldMap();
         switchView('map');
         return;
       }
 
-      // Continue Battle
       resetCombatPanels();
     }
 
     // =========================================================================
-    // 9. GEAR UNLOCK POPUP & INVENTORY MODAL
+    // 10. GEAR UNLOCK POPUP & INVENTORY MODAL
     // =========================================================================
     let pendingFinalReceipt = false;
 
@@ -2217,7 +3664,7 @@
     }
 
     // =========================================================================
-    // 10. RESULT RECEIPT MODAL (RESULTATKVITTO)
+    // 11. RESULT RECEIPT MODAL (NP-KVITTO Ma3c)
     // =========================================================================
     function openReceiptModal() {
       playSfx('click');
@@ -2240,25 +3687,23 @@
       document.getElementById('receipt-c-count').textContent = state.stats.cCorrect;
       document.getElementById('receipt-a-count').textContent = state.stats.aCorrect;
 
-      // Chapter checklist
       document.getElementById('receipt-chapter-list').innerHTML = CHAPTERS.map(ch => {
         const done = state.completedChapters.includes(ch.id);
         return `
           <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg ${
             done ? 'bg-emerald-900/15 text-emerald-950 font-semibold' : 'bg-amber-900/10 text-amber-950/60'
           }">
-            <span class="truncate">${done ? '✅' : '⬜'} ${ch.name.replace(/^Kapitel \d+: /, '')} (${ch.bossName})</span>
+            <span class="truncate">${done ? '✅' : '⬜'} ${ch.shortName} (${ch.bossName})</span>
             <span class="text-[11px] ml-2 shrink-0">${done ? ch.gear.icon : ''}</span>
           </div>
         `;
       }).join('');
 
-      // Academic Rank Calculation
       let rank = 'Aspirant vid Borggården';
       if (state.completedChapters.includes(8) && state.stats.aCorrect >= 4) {
-        rank = '👑 Stormästare av Basgiath – Utmärkt A-nivå!';
+        rank = '👑 Stormästare av Basgiath – NP Ma3c Utmärkt A-nivå!';
       } else if (state.completedChapters.includes(8)) {
-        rank = '🐉 Fullvärdig Drakryttare av Basgiath – Kursen Avklarad!';
+        rank = '🐉 Fullvärdig Drakryttare av Basgiath – NP Ma3c Avklarad!';
       } else if (state.completedChapters.length >= 4) {
         rank = '⚔️ Sigillriddare av Andra Årskursen';
       } else if (state.completedChapters.length >= 1) {
@@ -2274,7 +3719,7 @@
     }
 
     // =========================================================================
-    // 11. ASSET DIAGNOSTICS MODAL
+    // 12. ASSET DIAGNOSTICS MODAL
     // =========================================================================
     function openAssetModal() {
       playSfx('click');
@@ -2294,11 +3739,107 @@
     }
 
     // =========================================================================
-    // 12. INITIALIZATION
+    // 13. HIDDEN TEACHER MODE (PIN: 6767)
+    // =========================================================================
+    function openTeacherPinModal() {
+      document.getElementById('teacher-pin-input').value = '';
+      document.getElementById('teacher-pin-error').classList.add('hidden');
+      document.getElementById('teacher-pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('teacher-pin-input').focus(), 100);
+    }
+
+    function closeTeacherPinModal() {
+      document.getElementById('teacher-pin-modal').classList.add('hidden');
+    }
+
+    function verifyTeacherPin() {
+      const entered = document.getElementById('teacher-pin-input').value.trim();
+      if (entered === TEACHER_PIN) {
+        closeTeacherPinModal();
+        openTeacherDashboard();
+      } else {
+        document.getElementById('teacher-pin-error').classList.remove('hidden');
+        document.getElementById('teacher-pin-input').value = '';
+      }
+    }
+
+    function openTeacherDashboard() {
+      // Populate Boss Teleport Buttons
+      const bossBtns = document.getElementById('teacher-boss-buttons');
+      bossBtns.innerHTML = CHAPTERS.map(ch => `
+        <button onclick="teacherTeleportChapter(${ch.id})"
+          class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-600 hover:text-slate-950 border border-slate-600 text-xs text-slate-200 font-semibold transition cursor-pointer">
+          Kap ${ch.id}: ${ch.bossName}
+        </button>
+      `).join('');
+
+      // Populate Complete Ma3c Question Bank & Solutions
+      const qList = document.getElementById('teacher-qbank-list');
+      let html = '';
+      CHAPTERS.slice(0, 7).forEach(ch => {
+        html += `<div class="border-b border-slate-800 pb-2">
+          <div class="font-fantasy font-bold text-amber-300 text-sm mb-1">${ch.name} (${ch.bossName}) — ${ch.topicLabel}</div>`;
+        ['E', 'C', 'A'].forEach(tier => {
+          const items = QUESTION_BANK[ch.topicKey][tier];
+          items.forEach((item, idx) => {
+            html += `
+              <div class="ml-2 mb-1.5 p-2 rounded bg-slate-900/90 border border-slate-800">
+                <div class="text-slate-200"><span class="px-1.5 py-0.5 rounded bg-slate-700 text-amber-300 font-bold mr-1">${tier}${idx + 1}</span> ${item.q}</div>
+                <div class="text-emerald-400 font-semibold mt-0.5">✓ Rätt svar: ${item.options[item.correct]}</div>
+                <div class="text-slate-400 text-[11px]">Lösning: ${item.explanation}</div>
+              </div>
+            `;
+          });
+        });
+        html += `</div>`;
+      });
+      qList.innerHTML = html;
+
+      document.getElementById('teacher-dashboard-modal').classList.remove('hidden');
+    }
+
+    function closeTeacherDashboard() {
+      document.getElementById('teacher-dashboard-modal').classList.add('hidden');
+    }
+
+    function teacherUnlockAll() {
+      CHAPTERS.forEach(ch => {
+        if (!state.completedChapters.includes(ch.id)) state.completedChapters.push(ch.id);
+        if (!state.unlockedGear.includes(ch.gear.id)) state.unlockedGear.push(ch.gear.id);
+      });
+      updateGlobalHud();
+      renderWorldMap();
+      closeTeacherDashboard();
+    }
+
+    function teacherTeleportChapter(chapterId) {
+      // Unlock prerequisite chapters so player can fight immediately
+      for (let i = 1; i < chapterId; i++) {
+        if (!state.completedChapters.includes(i)) state.completedChapters.push(i);
+      }
+      updateGlobalHud();
+      closeTeacherDashboard();
+      enterChapter(chapterId);
+    }
+
+    function teacherResetProgress() {
+      state.completedChapters = [];
+      state.unlockedGear = [];
+      state.xp = 0;
+      state.stats = { eCorrect: 0, cCorrect: 0, aCorrect: 0, totalAnswered: 0, totalCorrect: 0 };
+      state.usedQuestionsByPool = {};
+      updateGlobalHud();
+      renderWorldMap();
+      closeTeacherDashboard();
+    }
+
+    // =========================================================================
+    // 14. INITIALIZATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       checkAllAssets();
       renderHeroSelection();
+      setupOverworldCanvas();
       updateGlobalHud();
     });
   </script>
