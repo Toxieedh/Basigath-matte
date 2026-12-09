@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Basgiath: De Sju Sigillen & Mästarens Svek — Matematik 3c NP-Edition</title>
+  <title>Basgiath: Matematik 3c NP — Demon Slayer Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,8 @@
     :root {
       --gold-primary: #d4af37;
       --gold-bright: #fde047;
-      --obsidian-bg: #0a0c12;
+      --obsidian-bg: #080a10;
+      --wisteria-purple: #a855f7;
       --parchment-bg: #f5ebd6;
       --parchment-ink: #2b1d0e;
     }
@@ -29,9 +30,15 @@
       font-family: 'Cinzel', serif;
     }
 
+    /* Demon Slayer sumi-e & gold border styling */
     .gold-border {
       border: 2px solid #b48a28;
-      box-shadow: 0 0 20px rgba(212, 175, 55, 0.25), inset 0 0 12px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.22), inset 0 0 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .storm-border {
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.45), inset 0 0 18px rgba(14, 165, 233, 0.3);
     }
 
     .parchment-card {
@@ -85,11 +92,11 @@
     }
 
     @keyframes stormFlash {
-      0%, 92%, 100% { opacity: 0; }
-      93% { opacity: 0.45; }
-      94% { opacity: 0.08; }
-      96% { opacity: 0.65; }
-      98% { opacity: 0; }
+      0%, 91%, 100% { opacity: 0; }
+      92% { opacity: 0.45; }
+      93% { opacity: 0.08; }
+      95% { opacity: 0.65; }
+      97% { opacity: 0; }
     }
 
     .anim-idle { animation: idleFloat 3.2s ease-in-out infinite; }
@@ -101,7 +108,7 @@
 
     .storm-overlay-pulse {
       background: radial-gradient(circle at 50% 25%, rgba(186, 230, 253, 0.85), rgba(56, 189, 248, 0.25) 55%, transparent 85%);
-      animation: stormFlash 6.5s infinite;
+      animation: stormFlash 5.5s infinite;
       pointer-events: none;
     }
 
@@ -134,7 +141,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-[#0b0d14] to-black">
+<body class="min-h-screen flex flex-col bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-[#080a10] to-black">
 
   <!-- TOP HUD BAR -->
   <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-amber-600/40 px-3 sm:px-6 py-2.5 shadow-lg">
@@ -142,12 +149,12 @@
       <!-- Brand & Secret Teacher Trigger (Double-click Crest or Ctrl+Shift+L) -->
       <div class="flex items-center gap-3">
         <div id="academy-crest" ondblclick="openTeacherPinModal()" title="Kungliga Drakryttarakademin"
-          class="w-9 h-9 rounded-lg bg-gradient-to-br from-amber-500 to-amber-800 flex items-center justify-center border border-amber-300 shadow cursor-pointer">
+          class="w-9 h-9 rounded-lg bg-gradient-to-br from-purple-700 via-amber-600 to-amber-800 flex items-center justify-center border border-amber-300 shadow cursor-pointer">
           <span class="text-lg">🐉</span>
         </div>
         <div>
           <h1 class="font-fantasy text-sm sm:text-base font-bold tracking-wider text-amber-400 leading-tight">
-            BASGIATH: DE SJU SIGILLEN <span class="text-xs font-normal text-amber-200/80">• Ma3c NP</span>
+            BASGIATH: DE SJU SIGILLEN <span class="text-xs font-normal text-purple-300">• Ma3c NP</span>
           </h1>
           <div class="flex items-center gap-1.5 text-xs text-slate-300">
             <span>Kadett:</span>
@@ -187,7 +194,7 @@
         <button onclick="openGearModal()"
           class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-xs font-medium text-amber-200 flex items-center gap-1 transition cursor-pointer">
           <span>🛡️</span>
-          <span>Utrustning (<span id="hud-gear-count">0</span>/8)</span>
+          <span>Andning (<span id="hud-gear-count">0</span>/8)</span>
         </button>
 
         <button onclick="openReceiptModal()"
@@ -205,14 +212,14 @@
     <!-- ==================== VIEW 1: HERO SELECTION ==================== -->
     <section id="view-hero-select" class="flex-1 flex flex-col justify-center">
       <div class="text-center max-w-3xl mx-auto mb-5">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-semibold tracking-wider uppercase mb-2">
-          Nationella Provet • Matematik 3c (Gy25)
+        <span class="inline-block px-3 py-1 rounded-full bg-purple-500/15 border border-purple-400/40 text-purple-300 text-xs font-semibold tracking-wider uppercase mb-2">
+          Nationella Provet • Matematik 3c (Gy25) • Demon Slayer Edition
         </span>
-        <h2 class="font-fantasy text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 drop-shadow">
-          Välj Din Drakryttarkadett
+        <h2 class="font-fantasy text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-purple-300 drop-shadow">
+          Välj Din Svärdskadett
         </h2>
         <p class="text-slate-300 text-sm sm:text-base mt-1.5">
-          Utforska Basgiaths akademiområde, vandra mellan sigillens väktare och bemästra derivata, integraler, trigonometri och rationella uttryck inför NP i Matematik 3c!
+          Vandra genom blåregnsskogar, bambulundar och vulkanfästningar. Träna med Mästare Marcus, besegra de sju sigillens mästare i <strong>Matematik 3c NP</strong> och avslöja sanningen vid Stormtemplet!
         </p>
       </div>
 
@@ -222,17 +229,17 @@
 
       <div class="max-w-xl mx-auto w-full bg-slate-900/90 gold-border rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="text-center sm:text-left">
-          <div class="text-xs text-slate-400">Vald hjälte:</div>
+          <div class="text-xs text-slate-400">Vald kadett:</div>
           <div id="selected-hero-banner" class="font-fantasy text-lg font-bold text-amber-300">Stella – Den Tuffe</div>
         </div>
         <button onclick="startCampaign()"
           class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-fantasy font-black text-sm sm:text-base tracking-wide shadow-lg shadow-amber-500/20 transition transform hover:scale-105 cursor-pointer">
-          UTFORSKA BASGIATH 🗺️
+          UTFORSKA VÄRLDEN 🗺️
         </button>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: INTERACTIVE 2D OVERWORLD EXPLORATION + CHAPTER LIST ==================== -->
+    <!-- ==================== VIEW 2: INTERACTIVE 2D DEMON SLAYER OVERWORLD + CHAPTER LIST ==================== -->
     <section id="view-map" class="hidden flex-1 flex flex-col gap-4">
       <!-- Top Hero Bar & Mode Toggle -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-900/90 border border-amber-500/30 rounded-2xl p-3.5">
@@ -241,7 +248,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h2 id="map-hero-name" class="font-fantasy text-base sm:text-lg font-bold text-amber-300">Hjälte</h2>
-              <span id="map-hero-title" class="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30">Kadett</span>
+              <span id="map-hero-title" class="text-[11px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-400/30">Kadett</span>
             </div>
             <div id="map-hero-stats" class="text-xs text-slate-300 mt-0.5 flex flex-wrap gap-3">
               <!-- Stats populated by JS -->
@@ -252,11 +259,11 @@
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="toggleMapSubView('overworld')" id="btn-tab-overworld"
             class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition cursor-pointer">
-            🧭 Världskarta (Gå runt)
+            🧭 Demon Slayer-karta
           </button>
           <button onclick="toggleMapSubView('chapters')" id="btn-tab-chapters"
             class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-xs transition cursor-pointer">
-            📋 Kapitelöversikt
+            📋 Alla 8 Kapitel (Ma3c)
           </button>
           <button onclick="switchView('hero-select')"
             class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs text-slate-300 transition cursor-pointer">
@@ -265,20 +272,20 @@
         </div>
       </div>
 
-      <!-- SUBVIEW A: INTERACTIVE ADVENTUREQUEST-STYLE 2D OVERWORLD -->
+      <!-- SUBVIEW A: INTERACTIVE DEMON SLAYER 2D OVERWORLD -->
       <div id="subview-overworld" class="flex-1 flex flex-col gap-3">
-        <div class="relative w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden gold-border bg-slate-950 shadow-2xl">
+        <div id="overworld-frame" class="relative w-full h-[480px] sm:h-[560px] rounded-2xl overflow-hidden gold-border bg-slate-950 shadow-2xl">
           <canvas id="overworld-canvas" class="w-full h-full block cursor-pointer"></canvas>
 
-          <!-- Top-Left Controls Hint -->
-          <div class="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-sm border border-amber-500/40 rounded-xl px-3 py-2 text-xs text-slate-200 pointer-events-none max-w-xs">
-            <div class="font-fantasy font-bold text-amber-300 mb-0.5">🧭 Basgiaths Akademiområde</div>
-            <p class="text-[11px] text-slate-300">
-              Styr med <strong>WASD / Piltangenter</strong> eller <strong>klicka/tryck</strong> på kartan för att vandra fram till en boss. Tryck <strong>Mellanslag</strong> eller klicka på utmaningsknappen vid en boss!
+          <!-- Top-Left Controls & World Status Hint -->
+          <div id="overworld-status-box" class="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-sm border border-purple-500/40 rounded-xl px-3 py-2 text-xs text-slate-200 pointer-events-none max-w-xs">
+            <div id="overworld-world-title" class="font-fantasy font-bold text-amber-300 mb-0.5">🌸 Blåregnets Övärld</div>
+            <p id="overworld-world-desc" class="text-[11px] text-slate-300">
+              Styr med <strong>WASD / Piltangenter</strong> eller <strong>klicka/peka</strong> på kartan. Prata med Mästare Marcus vid Dojon eller utmana de 7 mästarna!
             </p>
           </div>
 
-          <!-- Proximity Boss Interaction Banner -->
+          <!-- Proximity NPC / Boss Interaction Banner -->
           <div id="overworld-prompt-bar" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl px-4 py-3 shadow-2xl flex flex-col sm:flex-row items-center gap-3 w-[92%] max-w-lg">
             <div id="prompt-boss-icon" class="w-12 h-12 rounded-xl bg-slate-900 border border-amber-400/50 overflow-hidden flex items-center justify-center shrink-0"></div>
             <div class="flex-1 text-center sm:text-left min-w-0">
@@ -286,7 +293,7 @@
               <div id="prompt-boss-name" class="font-fantasy text-base font-black text-white truncate">Carina – Sigillväktaren</div>
               <div id="prompt-topic" class="text-xs text-slate-300 truncate">Rationella uttryck & Polynom</div>
             </div>
-            <button id="prompt-challenge-btn" onclick="challengeNearbyBoss()"
+            <button id="prompt-challenge-btn" onclick="interactNearbyEntity()"
               class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-fantasy font-black text-xs tracking-wide shadow-lg shrink-0 cursor-pointer">
               UTMANA ⚔️
             </button>
@@ -300,7 +307,7 @@
             <div></div>
             <button onpointerdown="setDpad('left', true)" onpointerup="setDpad('left', false)" onpointerleave="setDpad('left', false)"
               class="bg-slate-900/90 active:bg-amber-500 active:text-slate-950 border border-amber-500/50 rounded-lg flex items-center justify-center text-amber-300 font-bold text-sm shadow">◀</button>
-            <button onclick="challengeNearbyBoss()"
+            <button onclick="interactNearbyEntity()"
               class="bg-amber-600/90 active:bg-amber-400 border border-amber-300 rounded-lg flex items-center justify-center text-slate-950 font-black text-xs shadow" title="Interagera">⚔️</button>
             <button onpointerdown="setDpad('right', true)" onpointerup="setDpad('right', false)" onpointerleave="setDpad('right', false)"
               class="bg-slate-900/90 active:bg-amber-500 active:text-slate-950 border border-amber-500/50 rounded-lg flex items-center justify-center text-amber-300 font-bold text-sm shadow">▶</button>
@@ -330,7 +337,7 @@
         </button>
         <div class="text-center">
           <span id="battle-chapter-badge" class="text-xs uppercase tracking-widest text-amber-400 font-bold">Kapitel 1</span>
-          <h2 id="battle-arena-title" class="font-fantasy text-base sm:text-lg font-bold text-white">Borggården</h2>
+          <h2 id="battle-arena-title" class="font-fantasy text-base sm:text-lg font-bold text-white">Dojon</h2>
         </div>
         <button onclick="toggleFormulaDrawer()"
           class="px-3 py-1 rounded-lg bg-indigo-900/80 hover:bg-indigo-800 text-xs text-indigo-200 border border-indigo-400/40 font-medium transition cursor-pointer">
@@ -343,7 +350,7 @@
         <img id="arena-bg-img" src="" alt="Stridsarena"
           class="absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-500"
           onerror="handleArenaFallback()" />
-        <div id="arena-fallback-bg" class="hidden absolute inset-0 bg-gradient-to-b from-slate-800 via-indigo-950 to-slate-950"></div>
+        <div id="arena-fallback-bg" class="hidden absolute inset-0 bg-gradient-to-b from-slate-800 via-purple-950 to-slate-950"></div>
         <div class="absolute inset-0 arena-vignette pointer-events-none"></div>
 
         <!-- LIVE STORM & LIGHTNING OVERLAY (Arena 8) -->
@@ -393,19 +400,19 @@
         </div>
 
         <!-- Betrayal Cutscene Overlay (Chapter 8: Master Marcus) -->
-        <div id="betrayal-cutscene" class="hidden absolute inset-0 z-30 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+        <div id="betrayal-cutscene" class="hidden absolute inset-0 z-30 bg-slate-950/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
           <span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400 text-rose-300 text-xs font-bold uppercase tracking-widest mb-2">
-            ⚡ Förräderiet vid Toppaltaret ⚡
+            ⚡ Förräderiet vid Stormtemplet ⚡
           </span>
           <h3 class="font-fantasy text-xl sm:text-3xl font-black text-amber-300 mb-3">
-            Mästare Marcus Avslöjar Sitt Sanna Jag!
+            Mästare Marcus Har Svikit Er!
           </h3>
           <p class="max-w-2xl text-slate-200 text-sm sm:text-base leading-relaxed italic mb-5">
-            "Du trodde verkligen att jag tränade dig för att rädda Basgiath? De sju sigillen du just låst upp har överfört all arkanisk kraft rakt till mig! Lös mina sista NP-prövningar i Matematik 3c om du kan – annars faller akademin i evigt mörker!"
+            "Tack för att ni bröt de sju sigillen åt mig, mina kära elever! Nu flödar all urkraft genom Stormtemplet – och om ingen stoppar mig kommer jag att förgöra hela denna värld! Visa vad ni verkligen lärt er i Matematik 3c!"
           </p>
           <button onclick="dismissBetrayalCutscene()"
             class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-fantasy font-bold text-sm shadow-lg cursor-pointer">
-            MÖT MÄSTARE MARCUS I SLUTSTRID ⚔️
+            STOPPA MÄSTARE MARCUS ⚔️
           </button>
         </div>
       </div>
@@ -436,8 +443,8 @@
         <div id="attack-tier-selector">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
             <div>
-              <h3 class="font-fantasy text-lg font-black text-amber-950">Välj Din Stridsformel (NP-nivå Ma3c)</h3>
-              <p class="text-xs text-amber-900/80">Varje fråga väljs utan upprepning från bossens NP-bank!</p>
+              <h3 class="font-fantasy text-lg font-black text-amber-950">Välj Din Andningsteknik (NP-nivå Ma3c)</h3>
+              <p class="text-xs text-amber-900/80">Varje fråga väljs utan upprepning från mästarens NP-bank!</p>
             </div>
             <span id="battle-log-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-900/15 text-amber-950 border border-amber-800/30">
               Din tur att anfalla!
@@ -448,7 +455,7 @@
             <button onclick="selectAttackTier('E')"
               class="p-3.5 rounded-xl bg-white/80 hover:bg-white border-2 border-emerald-700/60 hover:border-emerald-600 text-left transition shadow-sm hover:shadow-md cursor-pointer">
               <div class="flex justify-between items-center mb-1">
-                <span class="font-fantasy font-bold text-emerald-900 text-sm sm:text-base">⚔️ Snabbt Hugg</span>
+                <span class="font-fantasy font-bold text-emerald-900 text-sm sm:text-base">⚔️ Första Formen: Snabbt Hugg</span>
                 <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-bold">E-nivå</span>
               </div>
               <p class="text-xs text-slate-700 mb-2">Procedurhantering och grundläggande begrepp i Ma3c.</p>
@@ -458,7 +465,7 @@
             <button onclick="selectAttackTier('C')"
               class="p-3.5 rounded-xl bg-white/80 hover:bg-white border-2 border-sky-700/60 hover:border-sky-600 text-left transition shadow-sm hover:shadow-md cursor-pointer">
               <div class="flex justify-between items-center mb-1">
-                <span class="font-fantasy font-bold text-sky-950 text-sm sm:text-base">🔮 Runmagi</span>
+                <span class="font-fantasy font-bold text-sky-950 text-sm sm:text-base">🌊 Andra Formen: Vattenflöde</span>
                 <span class="px-2 py-0.5 rounded bg-sky-700 text-white text-xs font-bold">C-nivå</span>
               </div>
               <p class="text-xs text-slate-700 mb-2">Flerstegsanalys, metodval och samband i Ma3c.</p>
@@ -468,7 +475,7 @@
             <button onclick="selectAttackTier('A')"
               class="p-3.5 rounded-xl bg-white/80 hover:bg-white border-2 border-amber-700/70 hover:border-amber-600 text-left transition shadow-sm hover:shadow-md cursor-pointer">
               <div class="flex justify-between items-center mb-1">
-                <span class="font-fantasy font-bold text-amber-950 text-sm sm:text-base">🐉 Drakens Ultimata</span>
+                <span class="font-fantasy font-bold text-amber-950 text-sm sm:text-base">🔥 Tredje Formen: Solens Dans</span>
                 <span class="px-2 py-0.5 rounded bg-amber-700 text-white text-xs font-bold">A-nivå</span>
               </div>
               <p class="text-xs text-slate-700 mb-2">Avancerad NP-problemlösning (+15 HP läkning!).</p>
@@ -515,11 +522,71 @@
 
   </main>
 
+  <!-- ==================== MODAL: MENTOR MARCUS WISDOM DIALOGUE (PHASE 1) ==================== -->
+  <div id="mentor-dialogue-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-lg w-full bg-slate-900 gold-border rounded-2xl p-6 shadow-2xl relative">
+      <div class="flex items-center gap-4 mb-4">
+        <div id="mentor-modal-avatar" class="w-16 h-16 rounded-2xl bg-slate-800 border-2 border-amber-400 overflow-hidden flex items-center justify-center shrink-0"></div>
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+            Akademins Övermästare
+          </span>
+          <h3 class="font-fantasy text-xl font-black text-white mt-0.5">Mästare Marcus</h3>
+          <div class="text-xs text-slate-400">Dojon vid Körsbärsgården</div>
+        </div>
+      </div>
+
+      <div class="parchment-card rounded-xl p-4 mb-4">
+        <p id="mentor-wisdom-text" class="text-sm sm:text-base font-medium leading-relaxed italic text-slate-900">
+          "Andningen är nyckeln till både svärdet och derivatan, min unga kadett..."
+        </p>
+        <div class="mt-3 pt-2.5 border-t border-amber-900/20 text-xs text-amber-950 font-semibold flex items-center justify-between">
+          <span>🏆 Besegrade mästare: <strong id="mentor-progress-count">0 / 7</strong></span>
+          <span id="mentor-next-target" class="text-amber-800">Nästa: Carina vid Dojon</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap justify-between gap-2">
+        <button onclick="cycleMentorWisdom()"
+          class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-200 text-xs font-bold cursor-pointer">
+          💬 Fler visdomsord & NP-tips
+        </button>
+        <button onclick="closeMentorModal()"
+          class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-fantasy font-black text-xs shadow cursor-pointer">
+          TACK, MÄSTARE! ⚔️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DRAMATIC BETRAYAL CINEMATIC (7/7 MASTERS DEFEATED) ==================== -->
+  <div id="world-betrayal-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-gradient-to-b from-slate-950 via-rose-950/40 to-slate-950 border-2 border-rose-500 rounded-2xl p-6 sm:p-8 text-center shadow-[0_0_60px_rgba(244,63,94,0.45)]">
+      <div class="inline-block px-3.5 py-1 rounded-full bg-rose-600/30 border border-rose-400 text-rose-200 text-xs font-black uppercase tracking-widest mb-3 animate-pulse">
+        ⚡ HIMLEN MÖRKNAR ÖVER HELA VÄRLDEN ⚡
+      </div>
+      <div id="betrayal-modal-avatar" class="w-24 h-24 mx-auto mb-3 rounded-2xl bg-slate-900 border-2 border-rose-500 overflow-hidden flex items-center justify-center shadow-xl"></div>
+      <h2 class="font-fantasy text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-300 via-amber-300 to-rose-300 mb-3">
+        MÄSTARE MARCUS HAR SVIKIT ER!
+      </h2>
+      <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-4">
+        När det sjunde sigillet bröts slocknade körsbärsblommen. Mästare Marcus har visat sitt sanna ansikte – han utnyttjade er för att samla kraften från alla sju mästarna och har nu stigit upp till <strong>Stormtemplet</strong> på bergets topp!
+      </p>
+      <div class="bg-rose-950/60 border border-rose-500/50 rounded-xl p-3.5 text-rose-100 text-xs sm:text-sm font-semibold mb-6">
+        ⚠️ Hela världen skakar av blixtar och rasande vågor. Om Marcus inte stoppas kommer han att förgöra hela världen!
+      </div>
+      <button onclick="closeWorldBetrayalModal()"
+        class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 via-red-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-fantasy font-black text-sm sm:text-base tracking-wider shadow-xl cursor-pointer">
+        SE STORMEN PÅ KARTAN & GÅ TILL STORMTEMPLET ⚡
+      </button>
+    </div>
+  </div>
+
   <!-- ==================== MODAL 1: GEAR UNLOCK POPUP ==================== -->
   <div id="gear-unlock-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-slate-900 gold-border rounded-2xl p-6 text-center shadow-2xl">
-      <div class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-1">✨ Ny Utrustning Upplåst! ✨</div>
-      <div id="unlock-gear-icon" class="w-20 h-20 mx-auto my-3 rounded-2xl bg-gradient-to-br from-amber-500/30 to-amber-900/40 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-lg">
+      <div class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-1">✨ Ny Andningsteknik & Utrustning! ✨</div>
+      <div id="unlock-gear-icon" class="w-20 h-20 mx-auto my-3 rounded-2xl bg-gradient-to-br from-amber-500/30 to-purple-900/40 border-2 border-amber-400 flex items-center justify-center text-4xl shadow-lg">
         💍
       </div>
       <h3 id="unlock-gear-name" class="font-fantasy text-2xl font-black text-amber-300">Carinas Runring</h3>
@@ -539,8 +606,8 @@
     <div class="max-w-3xl w-full bg-slate-900 gold-border rounded-2xl p-5 sm:p-6 max-h-[90vh] flex flex-col">
       <div class="flex justify-between items-center pb-3 border-b border-amber-500/30">
         <div>
-          <h3 class="font-fantasy text-xl font-bold text-amber-300">🛡️ Basgiaths Skattkammare & Utrustning</h3>
-          <p class="text-xs text-slate-400">Besegra varje kapitels boss för att låsa upp permanent utrustning.</p>
+          <h3 class="font-fantasy text-xl font-bold text-amber-300">🛡️ Andningstekniker & Skattkammare</h3>
+          <p class="text-xs text-slate-400">Besegra varje kapitels mästare för att låsa upp permanent kraft.</p>
         </div>
         <button onclick="closeGearModal()" class="text-slate-400 hover:text-white text-lg cursor-pointer">✕</button>
       </div>
@@ -608,7 +675,7 @@
 
         <div class="bg-amber-950 text-amber-200 rounded-xl p-3.5 text-center border border-amber-600 mb-4">
           <div class="text-[11px] uppercase tracking-widest text-amber-400">Uppskattad Akademisk Grad (Ma3c)</div>
-          <div id="receipt-rank" class="font-fantasy text-lg font-black text-white mt-0.5">Aspirant vid Borggården</div>
+          <div id="receipt-rank" class="font-fantasy text-lg font-black text-white mt-0.5">Aspirant vid Dojon</div>
         </div>
 
         <div class="no-print flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-amber-900/20">
@@ -633,7 +700,7 @@
         <button onclick="closeAssetModal()" class="text-slate-400 hover:text-white cursor-pointer">✕</button>
       </div>
       <p class="text-xs text-slate-300 mb-3">
-        Spelet laddar automatiskt dina `.png`-filer (`stella.png`..`marcus.png`, `arena1.png`..`arena8.png`, `worldmap.png`) från samma mapp. Kör du filen lokalt kan du även välja flera `.png`-filer på en gång nedan:
+        Spelet laddar automatiskt dina `.png`-filer (`worldmap.png`, `stella.png`..`marcus.png`, `arena1.png`..`arena8.png`) från samma mapp. Du kan även ladda upp dem lokalt nedan:
       </p>
       <div class="mb-3">
         <label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-400/50 text-xs text-amber-200 font-semibold cursor-pointer">
@@ -665,30 +732,30 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 6: TEACHER DASHBOARD (UNLOCKED WITH PIN) ==================== -->
+  <!-- ==================== MODAL 6: TEACHER DASHBOARD (UNLOCKED WITH PIN 6767) ==================== -->
   <div id="teacher-dashboard-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="max-w-4xl w-full bg-slate-900 gold-border rounded-2xl p-5 sm:p-6 max-h-[90vh] flex flex-col">
       <div class="flex justify-between items-center pb-3 border-b border-amber-500/30">
         <div>
           <h3 class="font-fantasy text-xl font-bold text-amber-300">🎓 Lärarpanel — Matematik 3c NP-Edition</h3>
-          <p class="text-xs text-slate-400">Snabbnavigering, utrustningskontroll och fullständigt facit för samtliga NP-frågor.</p>
+          <p class="text-xs text-slate-400">Snabbnavigering, förräderi-demo och fullständigt facit för samtliga Ma3c-frågor.</p>
         </div>
         <button onclick="closeTeacherDashboard()" class="text-slate-400 hover:text-white text-lg cursor-pointer">✕</button>
       </div>
 
       <!-- Quick Actions -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-3">
-        <button onclick="teacherUnlockAll()"
-          class="p-2.5 rounded-xl bg-emerald-700/80 hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer">
-          🔓 Lås upp alla 8 kapitel & all utrustning
+        <button onclick="teacherTriggerBetrayalStorm()"
+          class="p-2.5 rounded-xl bg-purple-700/85 hover:bg-purple-600 text-white text-xs font-bold cursor-pointer">
+          ⚡ Utlös Marcus Förräderi & Storm på Kartan
         </button>
         <button onclick="teacherTeleportChapter(8)"
           class="p-2.5 rounded-xl bg-rose-700/80 hover:bg-rose-600 text-white text-xs font-bold cursor-pointer">
-          ⚡ Starta Slutstrid (Mästare Marcus)
+          🔥 Starta Slutstrid (Mästare Marcus)
         </button>
-        <button onclick="closeTeacherDashboard(); openReceiptModal();"
-          class="p-2.5 rounded-xl bg-amber-600/80 hover:bg-amber-500 text-slate-950 text-xs font-bold cursor-pointer">
-          📜 Öppna NP-Kvitto
+        <button onclick="teacherUnlockAll()"
+          class="p-2.5 rounded-xl bg-emerald-700/80 hover:bg-emerald-600 text-white text-xs font-bold cursor-pointer">
+          🔓 Lås upp alla 8 kapitel & utrustning
         </button>
         <button onclick="teacherResetProgress()"
           class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs font-semibold cursor-pointer">
@@ -698,12 +765,12 @@
 
       <!-- Teleport to specific boss -->
       <div class="mb-3">
-        <div class="text-xs font-semibold text-amber-200 mb-1.5">Teleportera direkt till boss:</div>
+        <div class="text-xs font-semibold text-amber-200 mb-1.5">Teleportera direkt till mästare / boss:</div>
         <div id="teacher-boss-buttons" class="flex flex-wrap gap-1.5"></div>
       </div>
 
       <!-- Full Ma3c Question Bank & Solutions Viewer -->
-      <div class="text-xs font-semibold text-amber-200 mb-1.5">Fullständig Frågebank & Facit (Ma3c):</div>
+      <div class="text-xs font-semibold text-amber-200 mb-1.5">Fullständig Frågebank & Facit (Samtliga 8 bossar — Ma3c):</div>
       <div id="teacher-qbank-list" class="flex-1 overflow-y-auto bg-slate-950 rounded-xl p-3 border border-slate-800 space-y-2.5 text-xs"></div>
     </div>
   </div>
@@ -711,8 +778,11 @@
   <!-- ==================== JAVASCRIPT GAME ENGINE ==================== -->
   <script>
     // =========================================================================
-    // 1. HEROES & CHAPTERS / BOSSES / GEAR (MATEMATIK 3c NP)
+    // 1. HEROES, MENTOR MARCUS WISDOM & DEMON SLAYER MAP CHAPTERS (Ma3c NP)
     // =========================================================================
+    const STORAGE_KEY = 'basgiath_ma3c_demonslayer_v2';
+    const TEACHER_PIN = '6767';
+
     const HEROES = [
       {
         id: 'stella',
@@ -781,121 +851,130 @@
       }
     ];
 
+    const MARCUS_WISDOM_QUOTES = [
+      '”Andningen är nyckeln till både svärdet och derivatan. Andas lugnt, kontrollera definitionsmängden och låt varje steg flöda naturligt!”',
+      '”Kom ihåg mitt gyllene råd inför Nationella Provet i Matematik 3c: Deriverar du en sträcka får du hastighet – integrerar du hastigheten får du tillbaka sträckan!”',
+      '”Varje mästare på denna ö vaktar ett av de sju sigillen. Börja hos Carina vid Dojon, vandra genom bambulunden och blåregnsskogen – jag vakar över er härifrån!”',
+      '”Fastnar du på en C- eller A-uppgift? Öppna formelbladet och rita en skiss över kurvan eller enhetscirkeln. En tydlig figur är halva lösningen!”',
+      '”När alla sju sigillen är brutna kommer sanningen om Basgiaths urkraft att uppenbaras. Visa nu vilket virke ni är gjorda av!”'
+    ];
+
+    // Coordinates (mapX, mapY) matched directly to landmarks on the Demon Slayer worldmap.png
     const CHAPTERS = [
       {
         id: 1,
-        name: 'Kapitel 1: Borggården',
-        shortName: 'Borggården',
-        arenaTitle: 'Borggården vid Skymning',
+        name: 'Kapitel 1: Körsbärsdojon',
+        shortName: 'Körsbärsdojon',
+        arenaTitle: 'Dojon bland Körsbärsträden',
         arenaFile: 'arena1.png',
         bossName: 'Carina',
-        bossTitle: 'Sigillväktaren',
+        bossTitle: 'Dojons Sigillväktare',
         bossFile: 'carina.png',
         bossHp: 115,
         bossAtk: 16,
-        mapX: 0.16,
-        mapY: 0.76,
+        mapX: 0.56,
+        mapY: 0.82,
         topicKey: 'rationella',
         topicLabel: 'Rationella uttryck, polynom & faktorsatsen',
         gear: {
           id: 'gear1',
-          name: 'Carinas Runring',
-          icon: '💍',
+          name: 'Körsbärsblommens Klinga',
+          icon: '⚔️',
           bonusText: '+10 ATK',
           atk: 10, mag: 0, hp: 0,
-          desc: 'En glödande runring som förstärker varje fysiskt hugg med arkanisk tyngd.'
+          desc: 'Smidd i Dojons ässja. Varje hugg lämnar glödande körsbärsblad i luften.'
         }
       },
       {
         id: 2,
-        name: 'Kapitel 2: Stora Arkivet',
-        shortName: 'Stora Arkivet',
-        arenaTitle: 'Stora Arkivet',
+        name: 'Kapitel 2: Bambulunden',
+        shortName: 'Bambulunden',
+        arenaTitle: 'Den Susande Bambulunden',
         arenaFile: 'arena2.png',
         bossName: 'Bengan',
-        bossTitle: 'Arkivets Väktare',
+        bossTitle: 'Bambulundens Väktare',
         bossFile: 'bengan.png',
         bossHp: 125,
         bossAtk: 18,
-        mapX: 0.34,
-        mapY: 0.58,
+        mapX: 0.37,
+        mapY: 0.59,
         topicKey: 'gransvarden',
         topicLabel: 'Gränsvärden & derivatans h-definition',
         gear: {
           id: 'gear2',
-          name: 'Arkivets Aegis-sköld',
+          name: 'Vindandningens Bambusköld',
           icon: '🛡️',
           bonusText: '+25 Max HP',
           atk: 0, mag: 0, hp: 25,
-          desc: 'Smidd av förtrollat pergamentstål. Ökar din maximala livskraft avsevärt.'
+          desc: 'Lätt som bambu men hård som stål. Ökar din uthållighet i långa strider.'
         }
       },
       {
         id: 3,
-        name: 'Kapitel 3: Dimskogens Ruiner',
-        shortName: 'Dimskogens Ruiner',
-        arenaTitle: 'Dimskogens Ruiner',
+        name: 'Kapitel 3: Blåregnsskogen',
+        shortName: 'Blåregnsskogen',
+        arenaTitle: 'Blåregnets Heliga Skog',
         arenaFile: 'arena3.png',
         bossName: 'Gertrud',
-        bossTitle: 'Dimskogens Häxmästare',
+        bossTitle: 'Blåregnets Häxmästare',
         bossFile: 'gertrud.png',
         bossHp: 135,
         bossAtk: 20,
-        mapX: 0.22,
-        mapY: 0.34,
+        mapX: 0.21,
+        mapY: 0.72,
         topicKey: 'derivering',
         topicLabel: 'Deriveringsregler, eˣ, aˣ & tangenter',
         gear: {
           id: 'gear3',
-          name: 'Dimskogens Naturstav',
-          icon: '🪄',
+          name: 'Blåregnets Talisman',
+          icon: '🌸',
           bonusText: '+12 MAG',
           atk: 0, mag: 12, hp: 0,
-          desc: 'Krönt med en smaragdgrön skogslykta som höjer din runmagiska skada.'
+          desc: 'Skyddar bäraren med blåregnets uråldriga kraft och förstärker din runmagi.'
         }
       },
       {
         id: 4,
-        name: 'Kapitel 4: Träningsringen',
-        shortName: 'Träningsringen',
-        arenaTitle: 'Träningsringen vid Bergskammen',
+        name: 'Kapitel 4: Träningshelgedomen',
+        shortName: 'Träningshelgedomen',
+        arenaTitle: 'Bergskammens Träningsring',
         arenaFile: 'arena4.png',
         bossName: 'Sörling',
         bossTitle: 'Vapenmästaren',
         bossFile: 'sorling.png',
         bossHp: 145,
         bossAtk: 22,
-        mapX: 0.52,
-        mapY: 0.72,
+        mapX: 0.20,
+        mapY: 0.43,
         topicKey: 'extrempunkter',
         topicLabel: 'Extrempunkter, teckentabell & optimering',
         gear: {
           id: 'gear4',
-          name: 'Drakryttarens Järnhandskar',
+          name: 'Stenfästets Stridshandskar',
           icon: '🥊',
           bonusText: '+15 ATK',
           atk: 15, mag: 0, hp: 0,
-          desc: 'Järnsmidda stridshandskar från bergskammens smedja. Ger massiv slagkraft.'
+          desc: 'Handskar från bergshelgedomen som ger maximal precision i varje svärdsslag.'
         }
       },
       {
         id: 5,
-        name: 'Kapitel 5: Skuggornas Grotta',
-        shortName: 'Skuggornas Grotta',
-        arenaTitle: 'Skuggornas Grotthelgedom',
+        name: 'Kapitel 5: Obsidianfästningen',
+        shortName: 'Obsidianfästningen',
+        arenaTitle: 'Ametist- & Obsidianklyftan',
         arenaFile: 'arena5.png',
         bossName: 'Andreas',
         bossTitle: 'Skuggkristallens Herre',
         bossFile: 'andreas.png',
         bossHp: 155,
         bossAtk: 24,
-        mapX: 0.68,
-        mapY: 0.52,
+        mapX: 0.36,
+        mapY: 0.38,
         topicKey: 'integraler',
         topicLabel: 'Primitiva funktioner, integraler & area',
         gear: {
           id: 'gear5',
-          name: 'Skuggkristallens Amulett',
+          name: 'Ametistkristallens Amulett',
           icon: '🔮',
           bonusText: '+15 MAG & +15 HP',
           atk: 0, mag: 15, hp: 15,
@@ -904,75 +983,78 @@
       },
       {
         id: 6,
-        name: 'Kapitel 6: Bergspassets Drakfästning',
-        shortName: 'Bergspasset',
-        arenaTitle: 'Bergspassets Drakfästning',
+        name: 'Kapitel 6: Vulkanborgen',
+        shortName: 'Vulkanborgen',
+        arenaTitle: 'Drakbenens Vulkanfästning',
         arenaFile: 'arena6.png',
         bossName: 'Oscar',
-        bossTitle: 'Drakbenens Befälhavare',
+        bossTitle: 'Eldandningens Befälhavare',
         bossFile: 'oscar.png',
         bossHp: 165,
         bossAtk: 26,
-        mapX: 0.84,
-        mapY: 0.68,
+        mapX: 0.60,
+        mapY: 0.47,
         topicKey: 'enhetscirkeln',
         topicLabel: 'Enhetscirkeln & trigonometriska ekvationer',
         gear: {
           id: 'gear6',
-          name: 'Drakbensbågen',
+          name: 'Flammornas Drakbåge',
           icon: '🏹',
           bonusText: '+20 ATK',
           atk: 20, mag: 0, hp: 0,
-          desc: 'Täljd ur uråldriga drakben från bergspasset. Missar aldrig sitt mål.'
+          desc: 'Smidd i vulkanens hetta. Varje skott träffar med eldens obönhörliga kraft.'
         }
       },
       {
         id: 7,
-        name: 'Kapitel 7: Stjärnobservatoriet',
-        shortName: 'Stjärnobservatoriet',
-        arenaTitle: 'Stjärnobservatoriet ovan Molnen',
+        name: 'Kapitel 7: Pagodobservatoriet',
+        shortName: 'Pagodobservatoriet',
+        arenaTitle: 'Stjärnpagoden ovan Vågorna',
         arenaFile: 'arena7.png',
         bossName: 'Felicia',
         bossTitle: 'Astralväktaren',
         bossFile: 'felicia.png',
         bossHp: 175,
         bossAtk: 28,
-        mapX: 0.78,
-        mapY: 0.28,
+        mapX: 0.81,
+        mapY: 0.34,
         topicKey: 'triangelsatser',
         topicLabel: 'Area-, sinus- & cosinussatsen',
         gear: {
           id: 'gear7',
-          name: 'Astralobservatoriets Mantel',
+          name: 'Stjärnhimlens Haori-mantel',
           icon: '🧥',
           bonusText: '+25 MAG & +25 HP',
           atk: 0, mag: 25, hp: 25,
-          desc: 'Vävd av stjärnljus och astrolabiernas kraft. Förbereder dig för slutstriden.'
+          desc: 'Vävd av stjärnljus från pagodens astrolabier. Förbereder dig för den sista prövningen.'
         }
       },
       {
         id: 8,
-        name: 'Kapitel 8: Toppaltaret i Storm',
-        shortName: 'Toppaltaret i Storm',
-        arenaTitle: 'Toppaltaret i Storm (Slutstrid)',
+        name: 'Kapitel 8: Stormtemplet',
+        shortName: 'Stormtemplet',
+        arenaTitle: 'Stormtemplet på Toppen (Slutstrid)',
         arenaFile: 'arena8.png',
         bossName: 'Mästare Marcus',
-        bossTitle: 'Förrädaren av Basgiath',
+        bossTitle: 'Världsförstöraren & Förrädaren',
         bossFile: 'marcus.png',
-        bossHp: 220,
+        bossHp: 230,
         bossAtk: 32,
+        // Before betrayal: stands peacefully at Dojo courtyard (0.48, 0.78). After betrayal: teleports to Storm Temple summit (0.50, 0.19)!
+        mentorMapX: 0.47,
+        mentorMapY: 0.77,
         mapX: 0.50,
-        mapY: 0.20,
+        mapY: 0.19,
         topicKey: 'blandat',
         topicLabel: 'Slutprov NP: Syntes i hela Matematik 3c',
         isFinalBoss: true,
         gear: {
           id: 'gear8',
-          name: 'Basgiaths Gyllene Krona',
+          name: 'Solandningens Gyllene Krona',
           icon: '👑',
           bonusText: '+30 ATK, +30 MAG & +50 HP',
           atk: 30, mag: 30, hp: 50,
-          desc: 'Beviset på att du bemästrat hela Matematik 3c och räddat akademin från förräderiet!'
+          desc: 'Beviset på att du bemästrat hela Matematik 3c och räddat världen från Mästare Marcus!'
         }
       }
     ];
@@ -981,7 +1063,7 @@
     // 2. EXTENSIVE MATEMATIK 3c (Ma3c) NP QUESTION BANK (170+ UNIQUE QUESTIONS)
     // =========================================================================
     const QUESTION_BANK = {
-      // KAPITEL 1: RATIONELLA UTTRYCK & POLYNOM
+      // KAPITEL 1 (CARINA): RATIONELLA UTTRYCK & POLYNOM
       rationella: {
         E: [
           {
@@ -1087,18 +1169,18 @@
         ],
         A: [
           {
-            q: 'För vilka värden på konstanten a saknar ekvationen (x² - a) / (x - 3) = 2x - 3 reella lösningar eller har enbart falska rötter?',
+            q: 'För vilket värde på konstanten a saknar ekvationen (x² - a) / (x - 3) = 6 reella lösningar (ger endast falsk rot)?',
             options: ['a = 9', 'a = 0', 'a = 3', 'a = -9'],
             correct: 0,
-            hint: 'Testa vad som händer om täljaren x² - a innehåller faktorn (x - 3).',
-            explanation: 'Om a = 9 blir vänsterledet (x² - 9)/(x - 3) = x + 3 (för x ≠ 3). Ekvationen x + 3 = 2x - 3 ger x = 6, vänta: pröva x = 3! För a = 9: x + 3 = 2x - 3 ⇒ x = 6 (giltig). Om istället (x² - a)/(x - 3) = x + 3 med a = 9? Vänta: om ekvationen ger x = 3 så krävs 3 + 3 = 2(3) - 3 (falskt). För a = 9 ger (x²-9)/(x-3) = 6 ⇒ x+3=6 ⇒ x=3 (falsk rot!).'
+            hint: 'Om täljaren x² - a innehåller faktorn (x - 3) kan bråket förkortas till x + 3.',
+            explanation: 'För a = 9 blir vänsterledet (x² - 9)/(x - 3) = x + 3 (för x ≠ 3). Ekvationen x + 3 = 6 ger x = 3, vilket är en falsk rot!'
           },
           {
             q: 'Polynomet P(x) = x³ + ax² + bx - 6 är delbart med både (x - 1) och (x + 2). Bestäm a + b.',
             options: ['a + b = 5', 'a + b = 6', 'a + b = -5', 'a + b = 7'],
             correct: 0,
             hint: 'Enligt faktorsatsen är P(1) = 0 och P(-2) = 0.',
-            explanation: 'P(1) = 1 + a + b - 6 = 0 ⇒ a + b = 5. (Kontroll: P(-2) = -8 + 4a - 2b - 6 = 0 ⇒ 2a - b = 7 ⇒ a = 4, b = 1 ⇒ a + b = 5).'
+            explanation: 'P(1) = 1 + a + b - 6 = 0 ⇒ a + b = 5.'
           },
           {
             q: 'Förenkla det sammansatta bråket: (1/x - 1/y) / (1/x² - 1/y²) då x ≠ ±y, x ≠ 0, y ≠ 0.',
@@ -1112,7 +1194,7 @@
             options: ['x - 2', 'x + 2', 'x - 4', 'x² - 2'],
             correct: 0,
             hint: 'Multiplicera (x - 2) med (x² + 2x + 4) för att kontrollera kubernas differens!',
-            explanation: '(x - 2)(x² + 2x + 4) = x³ + 2x² + 4x - 2x² - 4x - 8 = x³ - 8. Alltså blir kvoten x - 2.'
+            explanation: '(x - 2)(x² + 2x + 4) = x³ - 8. Alltså blir kvoten x - 2.'
           },
           {
             q: 'Bestäm samtliga värden på konstanten k så att det rationella uttrycket (x + 1) / (x² + kx + 9) är definierat för ALLA reella tal x.',
@@ -1126,19 +1208,19 @@
             options: ['x = 2,5', 'x = 2', 'x = 3', 'x = 0'],
             correct: 0,
             hint: 'Förenkla vänsterledet för sig och högerledet för sig till varsitt bråk.',
-            explanation: 'VL = -1 / ((x-1)(x-2)) och HL = -1 / ((x-3)(x-4)). Alltså (x-1)(x-2) = (x-3)(x-4) ⇒ x² - 3x + 2 = x² - 7x + 12 ⇒ 4x = 10 ⇒ x = 2,5.'
+            explanation: 'VL = -1 / ((x-1)(x-2)) och HL = -1 / ((x-3)(x-4)). Alltså (x-1)(x-2) = (x-3)(x-4) ⇒ 4x = 10 ⇒ x = 2,5.'
           },
           {
             q: 'Ett polynom P(x) ger resten 5 vid division med (x - 1) och resten 11 vid division med (x - 3). Vilken rest ger P(x) vid division med (x - 1)(x - 3)?',
             options: ['3x + 2', '2x + 3', '3x - 2', '6x - 1'],
             correct: 0,
-            hint: 'Resten vid division med ett andragradspolynom har formen R(x) = ax + b, där R(1) = P(1) = 5 och R(3) = P(3) = 11.',
+            hint: 'Resten vid division med ett andragradspolynom har formen R(x) = ax + b, där R(1) = 5 och R(3) = 11.',
             explanation: 'R(1) = a + b = 5 och R(3) = 3a + b = 11 ⇒ 2a = 6 ⇒ a = 3 och b = 2. Resten är 3x + 2.'
           }
         ]
       },
 
-      // KAPITEL 2: GRÄNSVÄRDEN & DERIVATANS DEFINITION
+      // KAPITEL 2 (BENGAN): GRÄNSVÄRDEN & DERIVATANS DEFINITION
       gransvarden: {
         E: [
           {
@@ -1283,7 +1365,7 @@
             options: ['a = 3, b = -4', 'a = 5, b = -6', 'a = -3, b = 2', 'a = 4, b = -5'],
             correct: 0,
             hint: 'För att gränsvärdet ska existera då nämnaren går mot 0 måste täljaren också vara 0 för x = 1.',
-            explanation: '1 + a + b = 0 ⇒ b = -1 - a. Täljaren faktoriseras som (x - 1)(x + a + 1). Gränsvärdet x + a + 1 = 5 för x = 1 ger 1 + a + 1 = 5 ⇒ a = 3 och b = -4.'
+            explanation: '1 + a + b = 0 ⇒ b = -1 - a. Täljaren faktoriseras som (x - 1)(x + a + 1). Gränsvärdet x + a + 1 = 5 för x = 1 ger a = 3 och b = -4.'
           },
           {
             q: 'För en deriverbar funktion f gäller att f\'(5) = -2. Beräkna lim(h → 0) (f(5 + h) - f(5 - h)) / h.',
@@ -1295,7 +1377,7 @@
         ]
       },
 
-      // KAPITEL 3: DERIVERINGSREGLER, EXPONENTIALFUNKTIONER & TANGENTER
+      // KAPITEL 3 (GERTRUD): DERIVERINGSREGLER, EXPONENTIALFUNKTIONER & TANGENTER
       derivering: {
         E: [
           {
@@ -1452,7 +1534,7 @@
         ]
       },
 
-      // KAPITEL 4: EXTREMPUNKTER, TECKENTABELL & KURVKONSTRUKTION
+      // KAPITEL 4 (SÖRLING): EXTREMPUNKTER, TECKENTABELL & KURVKONSTRUKTION
       extrempunkter: {
         E: [
           {
@@ -1609,7 +1691,7 @@
         ]
       },
 
-      // KAPITEL 5: PRIMITIVA FUNKTIONER & INTEGRALER
+      // KAPITEL 5 (ANDREAS): PRIMITIVA FUNKTIONER & INTEGRALER
       integraler: {
         E: [
           {
@@ -1682,7 +1764,7 @@
             options: ['4,5 areaenheter (9/2)', '9 areaenheter', '2,5 areaenheter', '6 areaenheter'],
             correct: 0,
             hint: 'Hitta skärningspunkterna x² = x + 2 och integrera (övre kurva - undre kurva).',
-            explanation: 'x² - x - 2 = 0 ⇒ x₁ = -1, x₂ = 2. Area = ∫₋₁² (x + 2 - x²) dx = [x²/2 + 2x - x³/3]₋₁² = (2 + 4 - 8/3) - (0,5 - 2 + 1/3) = 4,5.'
+            explanation: 'x² - x - 2 = 0 ⇒ x₁ = -1, x₂ = 2. Area = ∫₋₁² (x + 2 - x²) dx = [x²/2 + 2x - x³/3]₋₁² = 4,5.'
           },
           {
             q: 'Beräkna integralen: ∫₁² (6 / x²) dx',
@@ -1761,12 +1843,12 @@
             options: ['b = 3', 'b = 2', 'b = 6', 'b = 1,5'],
             correct: 0,
             hint: 'Primitiv funktion är F(x) = x³ - 3x². Lös ekvationen b³ - 3b² = 0 för b > 0.',
-            explanation: 'b²(b - 3) = 0 ⇒ b = 3 (eftersom b > 0). Den negativa arean mellan 0 och 2 balanseras exakt av den positiva mellan 2 och 3!'
+            explanation: 'b²(b - 3) = 0 ⇒ b = 3 (eftersom b > 0).'
           }
         ]
       },
 
-      // KAPITEL 6: ENHETSCIRKELN & TRIGONOMETRISKA EKVATIONER
+      // KAPITEL 6 (OSCAR): ENHETSCIRKELN & TRIGONOMETRISKA EKVATIONER
       enhetscirkeln: {
         E: [
           {
@@ -1832,7 +1914,7 @@
             options: ['v₁ = 120° och v₂ = 240°', 'v₁ = 60° och v₂ = 300°', 'v₁ = 150° och v₂ = 210°', 'Endast v = 120°'],
             correct: 0,
             hint: 'cos(v) är negativt i andra och tredje kvadranten (180° ± 60°).',
-            explanation: 'cos(60°) = 0,5 ⇒ cos(180° - 60°) = cos(120°) = -0,5 och cos(360° - 120°) = cos(240°) = -0,5.'
+            explanation: 'cos(60°) = 0,5 ⇒ cos(120°) = -0,5 och cos(240°) = -0,5.'
           },
           {
             q: 'Lös ekvationen sin(2x) = 1 i intervallet 0° ≤ x ≤ 360°.',
@@ -1897,7 +1979,7 @@
             options: ['-2 / √5', '2 / √5', '-1 / √5', '-2 / 3'],
             correct: 0,
             hint: 'sin(v)/cos(v) = 2 ⇒ sin(v) = 2cos(v). Sätt in i sin²(v) + cos²(v) = 1.',
-            explanation: '4cos²(v) + cos²(v) = 1 ⇒ cos²(v) = 1/5 ⇒ cos(v) = -1/√5 (3:e kvadranten). Då är sin(v) = 2cos(v) = -2/√5.'
+            explanation: '4cos²(v) + cos²(v) = 1 ⇒ cos²(v) = 1/5 ⇒ cos(v) = -1/√5. Då är sin(v) = 2cos(v) = -2/√5.'
           },
           {
             q: 'Bestäm det exakta värdet av sin(300°) · cos(210°).',
@@ -1923,7 +2005,7 @@
         ]
       },
 
-      // KAPITEL 7: TRIANGELSATSERNA (AREA-, SINUS- & COSINUSSATSEN)
+      // KAPITEL 7 (FELICIA): TRIANGELSATSERNA (AREA-, SINUS- & COSINUSSATSEN)
       triangelsatser: {
         E: [
           {
@@ -2114,14 +2196,14 @@
     // =========================================================================
     // 3. GAME STATE & NON-REPEATING QUESTION TRACKER
     // =========================================================================
-    const TEACHER_PIN = '6767';
-
     const state = {
       studentName: '',
       selectedHeroId: 'stella',
       completedChapters: [],
       unlockedGear: [],
       xp: 0,
+      betrayalTriggered: false,
+      mentorQuoteIdx: 0,
       stats: {
         eCorrect: 0,
         cCorrect: 0,
@@ -2138,12 +2220,56 @@
       bossMaxHp: 115,
       currentTier: null,
       currentQuestion: null,
-      // Tracks asked questions per chapter+tier so NO question repeats until entire pool is exhausted
       usedQuestionsByPool: {},
-      // Custom or loaded image URLs
       customImageUrls: {},
       assetStatus: {}
     };
+
+    function saveProgress() {
+      try {
+        const payload = {
+          studentName: state.studentName,
+          selectedHeroId: state.selectedHeroId,
+          completedChapters: state.completedChapters,
+          unlockedGear: state.unlockedGear,
+          xp: state.xp,
+          betrayalTriggered: state.betrayalTriggered,
+          stats: state.stats
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed.studentName) {
+          state.studentName = parsed.studentName;
+          const inp = document.getElementById('student-name-input');
+          if (inp) inp.value = state.studentName;
+        }
+        if (parsed.selectedHeroId) state.selectedHeroId = parsed.selectedHeroId;
+        if (Array.isArray(parsed.completedChapters)) state.completedChapters = parsed.completedChapters;
+        if (Array.isArray(parsed.unlockedGear)) state.unlockedGear = parsed.unlockedGear;
+        if (typeof parsed.xp === 'number') state.xp = parsed.xp;
+        if (typeof parsed.betrayalTriggered === 'boolean') state.betrayalTriggered = parsed.betrayalTriggered;
+        if (parsed.stats) state.stats = { ...state.stats, ...parsed.stats };
+      } catch (e) {
+        // Ignore corrupt JSON
+      }
+    }
+
+    function isSevenMastersDefeated() {
+      return [1, 2, 3, 4, 5, 6, 7].every(id => state.completedChapters.includes(id));
+    }
+
+    function isWorldInStormMode() {
+      return state.betrayalTriggered || isSevenMastersDefeated() || state.completedChapters.includes(8);
+    }
 
     // =========================================================================
     // 4. WEB AUDIO API PROCEDURAL FANTASY SYNTHESIZER
@@ -2192,7 +2318,7 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
 
-        const isStorm = state.activeChapter && state.activeChapter.isFinalBoss;
+        const isStorm = isWorldInStormMode() || (state.activeChapter && state.activeChapter.isFinalBoss);
         osc.type = isStorm ? 'sawtooth' : 'triangle';
         const freq = isStorm ? notes[step % notes.length] * 0.75 : notes[step % notes.length];
 
@@ -2206,7 +2332,7 @@
         osc.start(now);
         osc.stop(now + 1.45);
 
-        if (isStorm && step % 4 === 0) {
+        if (isStorm && step % 5 === 0) {
           playSfx('thunder');
         }
         step++;
@@ -2381,28 +2507,36 @@
     }
 
     // =========================================================================
-    // 6. INTERACTIVE 2D OVERWORLD ENGINE (ADVENTUREQUEST-STYLE ISLAND MAP)
+    // 6. INTERACTIVE 2D DEMON SLAYER OVERWORLD ENGINE (WAVES, WISTERIA & WORLD STORM)
     // =========================================================================
     const overworld = {
       animId: null,
-      playerX: 0.16,
-      playerY: 0.83,
+      playerX: 0.51,
+      playerY: 0.85,
       targetX: null,
       targetY: null,
       facingLeft: false,
       walkCycle: 0,
       keys: {},
       dpad: { up: false, down: false, left: false, right: false },
-      nearbyChapter: null,
-      clouds: [
-        { x: 0.15, y: 0.14, speed: 0.00012, scale: 1.1 },
-        { x: 0.62, y: 0.10, speed: 0.00009, scale: 1.4 },
-        { x: 0.85, y: 0.42, speed: 0.00014, scale: 0.9 }
-      ],
-      dragons: [
-        { x: 0.30, y: 0.25, angle: 0, speed: 0.008 },
-        { x: 0.72, y: 0.45, angle: 2.1, speed: 0.006 }
-      ],
+      nearbyEntity: null,
+      wisteriaPetals: Array.from({ length: 26 }, () => ({
+        x: 0.08 + Math.random() * 0.28,
+        y: 0.58 + Math.random() * 0.28,
+        vx: 0.0003 + Math.random() * 0.0005,
+        vy: 0.0002 + Math.random() * 0.0004,
+        phase: Math.random() * Math.PI * 2,
+        size: 2.5 + Math.random() * 2.5
+      })),
+      volcanoEmbers: Array.from({ length: 18 }, () => ({
+        x: 0.55 + Math.random() * 0.14,
+        y: 0.35 + Math.random() * 0.18,
+        vy: -0.0006 - Math.random() * 0.0008,
+        alpha: 0.4 + Math.random() * 0.6,
+        size: 1.5 + Math.random() * 2
+      })),
+      worldLightningBolts: [],
+      worldFlashAlpha: 0,
       dustParticles: []
     };
 
@@ -2432,9 +2566,9 @@
         overworld.targetX = null;
         overworld.targetY = null;
       }
-      if ((k === ' ' || k === 'enter') && overworld.nearbyChapter) {
+      if ((k === ' ' || k === 'enter') && overworld.nearbyEntity) {
         e.preventDefault();
-        challengeNearbyBoss();
+        interactNearbyEntity();
       }
     });
 
@@ -2442,6 +2576,13 @@
       const k = e.key.toLowerCase();
       overworld.keys[k] = false;
     });
+
+    function getEntityMapCoords(ch) {
+      if (ch.isFinalBoss && !isWorldInStormMode()) {
+        return { x: ch.mentorMapX, y: ch.mentorMapY };
+      }
+      return { x: ch.mapX, y: ch.mapY };
+    }
 
     function setupOverworldCanvas() {
       const canvas = document.getElementById('overworld-canvas');
@@ -2452,13 +2593,13 @@
         const clickX = (e.clientX - rect.left) / rect.width;
         const clickY = (e.clientY - rect.top) / rect.height;
 
-        // Check if user clicked directly on a visible boss landmark
-        const visibleChapters = getVisibleOverworldChapters();
-        for (const ch of visibleChapters) {
-          const dist = Math.hypot(clickX - ch.mapX, clickY - ch.mapY);
+        // Check if user clicked directly on any chapter master or Mentor Marcus
+        for (const ch of CHAPTERS) {
+          const pos = getEntityMapCoords(ch);
+          const dist = Math.hypot(clickX - pos.x, clickY - pos.y);
           if (dist < 0.065) {
-            overworld.targetX = ch.mapX;
-            overworld.targetY = Math.min(0.92, ch.mapY + 0.045);
+            overworld.targetX = pos.x;
+            overworld.targetY = Math.min(0.92, pos.y + 0.045);
             return;
           }
         }
@@ -2468,14 +2609,9 @@
       };
     }
 
-    function getVisibleOverworldChapters() {
-      // Show chapters 1..7 always; Chapter 8 (Master Marcus) appears once 1..7 are defeated (or if already completed)
-      const allSevenDone = [1, 2, 3, 4, 5, 6, 7].every(id => state.completedChapters.includes(id));
-      return CHAPTERS.filter(ch => !ch.isFinalBoss || allSevenDone || state.completedChapters.includes(8));
-    }
-
     function startOverworldLoop() {
       stopOverworldLoop();
+      updateOverworldStatusHeader();
       const canvas = document.getElementById('overworld-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
@@ -2502,8 +2638,66 @@
       }
     }
 
+    function updateOverworldStatusHeader() {
+      const stormMode = isWorldInStormMode();
+      const frame = document.getElementById('overworld-frame');
+      const title = document.getElementById('overworld-world-title');
+      const desc = document.getElementById('overworld-world-desc');
+
+      if (stormMode) {
+        frame.classList.remove('gold-border');
+        frame.classList.add('storm-border');
+        title.innerHTML = '⚡ APOKALYPS ÖVER BASGIATH ⚡';
+        title.className = 'font-fantasy font-bold text-rose-400 mb-0.5';
+        desc.innerHTML = 'Mästare Marcus har svikit er och vänt himlen till storm! Gå upp till <strong>Stormtemplet</strong> på bergets topp och stoppa honom innan världen går under!';
+      } else {
+        frame.classList.add('gold-border');
+        frame.classList.remove('storm-border');
+        title.innerHTML = '🌸 Blåregnets & Drakarnas Övärld';
+        title.className = 'font-fantasy font-bold text-amber-300 mb-0.5';
+        desc.innerHTML = 'Styr med <strong>WASD / Piltangenter</strong> eller <strong>klicka/peka</strong> på kartan. Prata med <strong>Mästare Marcus</strong> vid Dojon eller besegra de 7 mästarna!';
+      }
+    }
+
+    function spawnWorldMapLightning(w, h) {
+      const startX = w * (0.1 + Math.random() * 0.8);
+      let currX = startX;
+      let currY = 0;
+      const segments = [{ x: currX, y: currY }];
+      const targetY = h * (0.35 + Math.random() * 0.55);
+
+      while (currY < targetY) {
+        currX += (Math.random() - 0.5) * 48;
+        currY += 16 + Math.random() * 24;
+        segments.push({ x: currX, y: currY });
+      }
+
+      // Optional branch
+      const branchStart = segments[Math.floor(segments.length * 0.45)];
+      const branch = [{ x: branchStart.x, y: branchStart.y }];
+      let bx = branchStart.x;
+      let by = branchStart.y;
+      for (let k = 0; k < 4; k++) {
+        bx += (Math.random() > 0.5 ? 1 : -1) * (15 + Math.random() * 20);
+        by += 14 + Math.random() * 18;
+        branch.push({ x: bx, y: by });
+      }
+
+      overworld.worldLightningBolts.push({
+        segments,
+        branch,
+        alpha: 1.0,
+        width: 2 + Math.random() * 2
+      });
+      overworld.worldFlashAlpha = 0.28;
+
+      if (state.soundEnabled && Math.random() > 0.35) {
+        playSfx('thunder');
+      }
+    }
+
     function updateOverworldMovement() {
-      const speed = 0.0042;
+      const speed = 0.0044;
       let dx = 0;
       let dy = 0;
 
@@ -2546,34 +2740,50 @@
         }
       }
 
-      // Update clouds & circling dragons
-      overworld.clouds.forEach(c => {
-        c.x += c.speed;
-        if (c.x > 1.15) c.x = -0.15;
+      // Update wisteria petals
+      overworld.wisteriaPetals.forEach(p => {
+        p.phase += 0.04;
+        p.x += p.vx + Math.sin(p.phase) * 0.0003;
+        p.y += p.vy;
+        if (p.x > 0.38 || p.y > 0.88) {
+          p.x = 0.08 + Math.random() * 0.24;
+          p.y = 0.56 + Math.random() * 0.14;
+        }
       });
-      overworld.dragons.forEach(d => {
-        d.angle += d.speed;
+
+      // Update volcano embers
+      overworld.volcanoEmbers.forEach(e => {
+        e.y += e.vy;
+        e.x += Math.sin(Date.now() * 0.005 + e.y * 20) * 0.0003;
+        e.alpha -= 0.006;
+        if (e.alpha <= 0 || e.y < 0.24) {
+          e.x = 0.56 + Math.random() * 0.10;
+          e.y = 0.42 + Math.random() * 0.08;
+          e.alpha = 0.85;
+        }
       });
+
+      // Update dust
       for (let i = overworld.dustParticles.length - 1; i >= 0; i--) {
         overworld.dustParticles[i].alpha -= 0.03;
         overworld.dustParticles[i].y -= 0.0005;
         if (overworld.dustParticles[i].alpha <= 0) overworld.dustParticles.splice(i, 1);
       }
 
-      // Check proximity to visible bosses
-      const visible = getVisibleOverworldChapters();
+      // Check proximity to all 8 entities (7 chapter masters + Mentor/Traitor Marcus)
       let closest = null;
       let minDist = 0.085;
-      for (const ch of visible) {
-        const d = Math.hypot(overworld.playerX - ch.mapX, overworld.playerY - ch.mapY);
+      for (const ch of CHAPTERS) {
+        const pos = getEntityMapCoords(ch);
+        const d = Math.hypot(overworld.playerX - pos.x, overworld.playerY - pos.y);
         if (d < minDist) {
           minDist = d;
           closest = ch;
         }
       }
 
-      if (closest !== overworld.nearbyChapter) {
-        overworld.nearbyChapter = closest;
+      if (closest !== overworld.nearbyEntity) {
+        overworld.nearbyEntity = closest;
         updateOverworldPromptBar(closest);
       }
     }
@@ -2585,8 +2795,26 @@
         return;
       }
 
+      // Case 1: Master Marcus as Friendly Mentor BEFORE all 7 masters are defeated
+      if (ch.isFinalBoss && !isWorldInStormMode()) {
+        document.getElementById('prompt-boss-icon').innerHTML = renderCharacterVisual(ch.bossFile, ch.bossName, '#fbbf24', 'h-full w-full object-cover object-top');
+        document.getElementById('prompt-chapter-title').textContent = 'Akademins Övermästare • Mentor';
+        document.getElementById('prompt-boss-name').textContent = 'Mästare Marcus';
+        document.getElementById('prompt-topic').textContent = 'Visdomsord, studietips & vägledning inför Ma3c NP';
+
+        const btn = document.getElementById('prompt-challenge-btn');
+        btn.disabled = false;
+        btn.className = 'px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-fantasy font-black text-xs tracking-wide shadow-lg shrink-0 cursor-pointer';
+        btn.textContent = 'PRATA 💬';
+        bar.classList.remove('hidden');
+        return;
+      }
+
+      // Case 2: Standard Chapter Master or Traitor Marcus in Storm Mode
       const idx = CHAPTERS.findIndex(c => c.id === ch.id);
-      const isUnlocked = idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id);
+      const isUnlocked = ch.isFinalBoss
+        ? isWorldInStormMode()
+        : (idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id));
       const isDone = state.completedChapters.includes(ch.id);
 
       document.getElementById('prompt-boss-icon').innerHTML = renderCharacterVisual(ch.bossFile, ch.bossName, '#ef4444', 'h-full w-full object-cover object-top');
@@ -2597,8 +2825,10 @@
       const btn = document.getElementById('prompt-challenge-btn');
       if (isUnlocked) {
         btn.disabled = false;
-        btn.className = 'px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-fantasy font-black text-xs tracking-wide shadow-lg shrink-0 cursor-pointer';
-        btn.textContent = isDone ? 'SPELA IGEN ⚔️' : 'UTMANA ⚔️';
+        btn.className = ch.isFinalBoss
+          ? 'px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-fantasy font-black text-xs tracking-wide shadow-lg shrink-0 cursor-pointer'
+          : 'px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-fantasy font-black text-xs tracking-wide shadow-lg shrink-0 cursor-pointer';
+        btn.textContent = isDone ? 'SPELA IGEN ⚔️' : ch.isFinalBoss ? 'STOPPA FÖRRÄDAREN ⚡' : 'UTMANA ⚔️';
       } else {
         btn.disabled = true;
         btn.className = 'px-4 py-2.5 rounded-xl bg-slate-800 text-slate-400 font-fantasy font-bold text-xs shrink-0 cursor-not-allowed';
@@ -2608,64 +2838,110 @@
       bar.classList.remove('hidden');
     }
 
-    function challengeNearbyBoss() {
-      if (!overworld.nearbyChapter) return;
-      const idx = CHAPTERS.findIndex(c => c.id === overworld.nearbyChapter.id);
-      const isUnlocked = idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id);
+    function interactNearbyEntity() {
+      if (!overworld.nearbyEntity) return;
+      const ch = overworld.nearbyEntity;
+
+      if (ch.isFinalBoss && !isWorldInStormMode()) {
+        openMentorModal();
+        return;
+      }
+
+      const idx = CHAPTERS.findIndex(c => c.id === ch.id);
+      const isUnlocked = ch.isFinalBoss
+        ? isWorldInStormMode()
+        : (idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id));
+
       if (isUnlocked) {
-        enterChapter(overworld.nearbyChapter.id);
+        enterChapter(ch.id);
       }
     }
 
     function drawOverworldScene(ctx, w, h) {
       ctx.clearRect(0, 0, w, h);
+      const now = Date.now();
+      const stormMode = isWorldInStormMode();
 
-      // 1. Background: Use worldmap.png if available, otherwise rich AdventureQuest-style painted island
+      // 1. Background: Use Demon Slayer worldmap.png if available, otherwise rich sumi-e procedural fallback
       if (loadedImages['worldmap.png']) {
-        ctx.drawImage(loadedImages['worldmap.png'], 0, 0, w, h);
+        ctx.save();
+        // Subtle tidal breathing motion on the island/sea image
+        const swayX = Math.sin(now * 0.0012) * 3;
+        const swayY = Math.cos(now * 0.0015) * 2;
+        ctx.drawImage(loadedImages['worldmap.png'], -6 + swayX, -6 + swayY, w + 12, h + 12);
+        ctx.restore();
       } else {
-        drawProceduralBasgiathIsland(ctx, w, h);
+        drawDemonSlayerProceduralMap(ctx, w, h);
       }
 
-      // 2. Cobblestone winding paths connecting chapters 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8
-      const visible = getVisibleOverworldChapters();
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
+      // 2. Animated Ukiyo-e Ocean Waves & Shoreline Foam Ripples around the island
+      drawAnimatedUkiyoeWaves(ctx, w, h, now, stormMode);
 
-      // Outer road border
-      ctx.beginPath();
-      visible.forEach((ch, idx) => {
-        const px = ch.mapX * w;
-        const py = ch.mapY * h;
-        if (idx === 0) ctx.moveTo(px, py);
-        else ctx.lineTo(px, py);
+      // 3. Ambient Demon Slayer Particles (Wisteria petals & Volcano embers)
+      overworld.wisteriaPetals.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x * w, p.y * h);
+        ctx.rotate(p.phase);
+        ctx.fillStyle = stormMode ? 'rgba(192, 132, 252, 0.45)' : 'rgba(216, 180, 254, 0.85)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       });
-      ctx.strokeStyle = 'rgba(30, 22, 14, 0.75)';
-      ctx.lineWidth = 14;
-      ctx.stroke();
 
-      // Inner golden/cobble path
-      ctx.strokeStyle = 'rgba(214, 184, 128, 0.8)';
-      ctx.lineWidth = 8;
-      ctx.setLineDash([10, 7]);
-      ctx.stroke();
-      ctx.restore();
+      overworld.volcanoEmbers.forEach(e => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(e.x * w, e.y * h, e.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(251, 146, 60, ${e.alpha})`;
+        ctx.fill();
+        ctx.restore();
+      });
 
-      // 3. Click Destination Marker
+      // 4. Storm Atmosphere Overlay when Marcus has betrayed the academy!
+      if (stormMode) {
+        // Dark apocalyptic storm tint over the whole world
+        const stormGrad = ctx.createLinearGradient(0, 0, 0, h);
+        stormGrad.addColorStop(0, 'rgba(9, 13, 28, 0.58)');
+        stormGrad.addColorStop(0.5, 'rgba(15, 23, 42, 0.35)');
+        stormGrad.addColorStop(1, 'rgba(9, 13, 28, 0.52)');
+        ctx.fillStyle = stormGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Rolling dark storm clouds across the sky
+        ctx.save();
+        for (let c = 0; c < 6; c++) {
+          const cx = (((now * 0.025 + c * 220) % (w + 300)) - 150);
+          const cy = h * (0.06 + (c % 3) * 0.05);
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 75, 0, Math.PI * 2);
+          ctx.arc(cx + 60, cy + 10, 65, 0, Math.PI * 2);
+          ctx.arc(cx - 55, cy + 12, 60, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Randomly strike lightning across the entire world map!
+        if (Math.random() < 0.032) {
+          spawnWorldMapLightning(w, h);
+        }
+      }
+
+      // 5. Click Destination Marker
       if (overworld.targetX !== null && overworld.targetY !== null) {
         const tx = overworld.targetX * w;
         const ty = overworld.targetY * h;
         ctx.save();
         ctx.beginPath();
-        ctx.arc(tx, ty, 10 + Math.sin(Date.now() * 0.01) * 3, 0, Math.PI * 2);
+        ctx.arc(tx, ty, 10 + Math.sin(now * 0.01) * 3, 0, Math.PI * 2);
         ctx.strokeStyle = '#fde047';
         ctx.lineWidth = 2.5;
         ctx.stroke();
         ctx.restore();
       }
 
-      // 4. Dust particles
+      // 6. Player Footstep Dust
       overworld.dustParticles.forEach(p => {
         ctx.save();
         ctx.beginPath();
@@ -2675,85 +2951,90 @@
         ctx.restore();
       });
 
-      // 5. Render Boss Landmarks & Sprites on the Map
-      visible.forEach((ch, idx) => {
-        const bx = ch.mapX * w;
-        const by = ch.mapY * h;
+      // 7. Render All 7 Masters + Mästare Marcus (Mentor or Storm Temple Traitor Boss)
+      CHAPTERS.forEach((ch, idx) => {
+        const pos = getEntityMapCoords(ch);
+        const bx = pos.x * w;
+        const by = pos.y * h;
+        const isMentorMode = ch.isFinalBoss && !stormMode;
         const isDone = state.completedChapters.includes(ch.id);
-        const isUnlocked = idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id);
-        const isNearby = overworld.nearbyChapter && overworld.nearbyChapter.id === ch.id;
+        const isUnlocked = isMentorMode || (ch.isFinalBoss ? stormMode : (idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id)));
+        const isNearby = overworld.nearbyEntity && overworld.nearbyEntity.id === ch.id;
 
-        // Glowing Sigil Ring under boss
+        // Glowing Demon Slayer Sigil Ring under character
         ctx.save();
         ctx.beginPath();
-        ctx.ellipse(bx, by + 18, isNearby ? 34 : 26, isNearby ? 15 : 11, 0, 0, Math.PI * 2);
-        ctx.fillStyle = isDone
-          ? 'rgba(16, 185, 129, 0.35)'
-          : ch.isFinalBoss
-            ? 'rgba(244, 63, 94, 0.45)'
-            : isUnlocked
-              ? 'rgba(251, 191, 36, 0.35)'
-              : 'rgba(100, 116, 139, 0.25)';
+        ctx.ellipse(bx, by + 16, isNearby ? 32 : 24, isNearby ? 14 : 10, 0, 0, Math.PI * 2);
+        ctx.fillStyle = isMentorMode
+          ? 'rgba(250, 204, 21, 0.35)'
+          : isDone
+            ? 'rgba(16, 185, 129, 0.35)'
+            : ch.isFinalBoss
+              ? 'rgba(244, 63, 94, 0.5)'
+              : isUnlocked
+                ? 'rgba(168, 85, 247, 0.38)'
+                : 'rgba(100, 116, 139, 0.25)';
         ctx.fill();
-        ctx.strokeStyle = isDone ? '#34d399' : ch.isFinalBoss ? '#fb7185' : isUnlocked ? '#fbbf24' : '#64748b';
+        ctx.strokeStyle = isMentorMode ? '#fde047' : isDone ? '#34d399' : ch.isFinalBoss ? '#fb7185' : isUnlocked ? '#c084fc' : '#64748b';
         ctx.lineWidth = isNearby ? 3 : 2;
         ctx.stroke();
         ctx.restore();
 
-        // Draw Boss Sprite (or clean Fantasy Badge Fallback)
+        // Draw Sprite (or stylized Sumi-e Badge Fallback)
         const bossImg = loadedImages[ch.bossFile];
-        const bob = Math.sin(Date.now() * 0.004 + ch.id) * 2.5;
+        const bob = Math.sin(now * 0.004 + ch.id) * 2.5;
         if (bossImg) {
-          const spriteH = ch.isFinalBoss ? 78 : 66;
+          const spriteH = ch.isFinalBoss ? 76 : 64;
           const aspect = bossImg.width / bossImg.height || 0.75;
           const spriteW = spriteH * aspect;
           ctx.save();
-          if (!isUnlocked) ctx.globalAlpha = 0.6;
-          ctx.drawImage(bossImg, bx - spriteW / 2, by - spriteH + 18 + bob, spriteW, spriteH);
+          if (!isUnlocked && !isMentorMode) ctx.globalAlpha = 0.65;
+          ctx.drawImage(bossImg, bx - spriteW / 2, by - spriteH + 16 + bob, spriteW, spriteH);
           ctx.restore();
         } else {
           ctx.save();
           ctx.beginPath();
-          ctx.arc(bx, by - 14 + bob, 20, 0, Math.PI * 2);
-          ctx.fillStyle = ch.isFinalBoss ? '#881337' : '#1e293b';
+          ctx.arc(bx, by - 14 + bob, 19, 0, Math.PI * 2);
+          ctx.fillStyle = isMentorMode ? '#92400e' : ch.isFinalBoss ? '#881337' : '#1e1b4b';
           ctx.fill();
-          ctx.strokeStyle = '#fbbf24';
+          ctx.strokeStyle = isMentorMode ? '#fde047' : '#c084fc';
           ctx.lineWidth = 2;
           ctx.stroke();
-          ctx.fillStyle = '#fde047';
-          ctx.font = 'bold 12px Cinzel, serif';
+          ctx.fillStyle = '#fef3c7';
+          ctx.font = 'bold 11px Cinzel, serif';
           ctx.textAlign = 'center';
           ctx.fillText(ch.bossName.slice(0, 2).toUpperCase(), bx, by - 10 + bob);
           ctx.restore();
         }
 
-        // Nameplate pill above boss
-        const label = `${isDone ? '✓ ' : !isUnlocked ? '🔒 ' : ''}${ch.bossName}`;
+        // Nameplate pill above character
+        const label = isMentorMode
+          ? '💬 Mästare Marcus (Mentor)'
+          : `${isDone ? '✓ ' : !isUnlocked ? '🔒 ' : ch.isFinalBoss ? '⚡ ' : ''}${ch.bossName}`;
         ctx.save();
         ctx.font = 'bold 11px Inter, sans-serif';
         const textW = ctx.measureText(label).width + 14;
-        const pillY = by - (ch.isFinalBoss ? 72 : 60);
-        ctx.fillStyle = 'rgba(10, 12, 20, 0.88)';
+        const pillY = by - (ch.isFinalBoss ? 70 : 58);
+        ctx.fillStyle = 'rgba(10, 12, 20, 0.9)';
         ctx.beginPath();
         ctx.roundRect(bx - textW / 2, pillY, textW, 18, 6);
         ctx.fill();
-        ctx.strokeStyle = isDone ? '#10b981' : ch.isFinalBoss ? '#f43f5e' : '#d97706';
+        ctx.strokeStyle = isMentorMode ? '#facc15' : isDone ? '#10b981' : ch.isFinalBoss ? '#f43f5e' : '#a855f7';
         ctx.lineWidth = 1.2;
         ctx.stroke();
 
-        ctx.fillStyle = isDone ? '#6ee7b7' : ch.isFinalBoss ? '#fda4af' : '#fef3c7';
+        ctx.fillStyle = isMentorMode ? '#fef08a' : isDone ? '#6ee7b7' : ch.isFinalBoss ? '#fda4af' : '#f3e8ff';
         ctx.textAlign = 'center';
         ctx.fillText(label, bx, pillY + 13);
         ctx.restore();
       });
 
-      // 6. Draw Player Hero Sprite
+      // 8. Draw Player Hero Sprite
       const hero = getSelectedHero();
       const px = overworld.playerX * w;
       const py = overworld.playerY * h;
       const walkBob = Math.abs(Math.sin(overworld.walkCycle)) * 4;
 
-      // Ground shadow
       ctx.save();
       ctx.beginPath();
       ctx.ellipse(px, py + 16, 20, 8, 0, 0, Math.PI * 2);
@@ -2792,7 +3073,7 @@
       ctx.font = 'bold 11px Inter, sans-serif';
       const pTag = `★ ${hero.name}`;
       const pW = ctx.measureText(pTag).width + 12;
-      ctx.fillStyle = 'rgba(6, 78, 59, 0.9)';
+      ctx.fillStyle = 'rgba(6, 78, 59, 0.92)';
       ctx.beginPath();
       ctx.roundRect(px - pW / 2, py - 68 - walkBob, pW, 17, 6);
       ctx.fill();
@@ -2801,134 +3082,180 @@
       ctx.fillText(pTag, px, py - 56 - walkBob);
       ctx.restore();
 
-      // 7. Ambient Flying Dragons & Drifting Clouds
-      overworld.dragons.forEach(d => {
-        const dx = (d.x + Math.cos(d.angle) * 0.08) * w;
-        const dy = (d.y + Math.sin(d.angle * 1.3) * 0.05) * h;
-        const wing = Math.sin(Date.now() * 0.012 + d.angle) * 7;
+      // 9. Render World-Wide Storm Lightning Bolts & Flash (when Marcus betrays)
+      if (overworld.worldFlashAlpha > 0) {
         ctx.save();
-        ctx.strokeStyle = 'rgba(15, 23, 42, 0.65)';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(dx - 14, dy + wing);
-        ctx.quadraticCurveTo(dx - 5, dy - 6, dx, dy);
-        ctx.quadraticCurveTo(dx + 5, dy - 6, dx + 14, dy + wing);
-        ctx.stroke();
+        ctx.fillStyle = `rgba(186, 230, 253, ${overworld.worldFlashAlpha})`;
+        ctx.fillRect(0, 0, w, h);
         ctx.restore();
-      });
+        overworld.worldFlashAlpha = Math.max(0, overworld.worldFlashAlpha - 0.035);
+      }
 
-      overworld.clouds.forEach(c => {
-        const cx = c.x * w;
-        const cy = c.y * h;
+      for (let i = overworld.worldLightningBolts.length - 1; i >= 0; i--) {
+        const bolt = overworld.worldLightningBolts[i];
         ctx.save();
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
         ctx.beginPath();
-        ctx.arc(cx, cy, 34 * c.scale, 0, Math.PI * 2);
-        ctx.arc(cx + 28 * c.scale, cy - 6, 26 * c.scale, 0, Math.PI * 2);
-        ctx.arc(cx - 26 * c.scale, cy + 4, 24 * c.scale, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(bolt.segments[0].x, bolt.segments[0].y);
+        for (let j = 1; j < bolt.segments.length; j++) {
+          ctx.lineTo(bolt.segments[j].x, bolt.segments[j].y);
+        }
+        ctx.strokeStyle = `rgba(56, 189, 248, ${bolt.alpha * 0.8})`;
+        ctx.lineWidth = bolt.width * 4;
+        ctx.shadowColor = '#38bdf8';
+        ctx.shadowBlur = 20;
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(255, 255, 255, ${bolt.alpha})`;
+        ctx.lineWidth = bolt.width;
+        ctx.stroke();
+
+        // Draw branch
+        if (bolt.branch) {
+          ctx.beginPath();
+          ctx.moveTo(bolt.branch[0].x, bolt.branch[0].y);
+          for (let j = 1; j < bolt.branch.length; j++) {
+            ctx.lineTo(bolt.branch[j].x, bolt.branch[j].y);
+          }
+          ctx.lineWidth = bolt.width * 0.6;
+          ctx.stroke();
+        }
         ctx.restore();
-      });
+
+        bolt.alpha -= 0.055;
+        if (bolt.alpha <= 0) {
+          overworld.worldLightningBolts.splice(i, 1);
+        }
+      }
     }
 
-    function drawProceduralBasgiathIsland(ctx, w, h) {
-      // Deep ocean backdrop
+    function drawAnimatedUkiyoeWaves(ctx, w, h, now, stormMode) {
+      const waveSpeed = stormMode ? 0.0045 : 0.002;
+      const waveAmp = stormMode ? 9 : 4.5;
+      const waveColor = stormMode ? 'rgba(186, 230, 253, 0.34)' : 'rgba(224, 242, 254, 0.22)';
+
+      ctx.save();
+      ctx.strokeStyle = waveColor;
+      ctx.lineWidth = stormMode ? 2.4 : 1.6;
+
+      // Subtle animated wave crests in the outer sea corners & edges
+      const waveSpots = [
+        [0.08, 0.18], [0.16, 0.12], [0.88, 0.16], [0.92, 0.55],
+        [0.07, 0.52], [0.11, 0.88], [0.86, 0.86], [0.74, 0.92],
+        [0.28, 0.93], [0.93, 0.72]
+      ];
+
+      waveSpots.forEach(([sx, sy], idx) => {
+        const offsetX = Math.sin(now * waveSpeed + idx * 1.3) * waveAmp * 1.6;
+        const offsetY = Math.cos(now * waveSpeed + idx) * waveAmp;
+        const cx = sx * w + offsetX;
+        const cy = sy * h + offsetY;
+
+        ctx.beginPath();
+        ctx.moveTo(cx - 22, cy);
+        ctx.quadraticCurveTo(cx - 10, cy - 6 - (stormMode ? 3 : 0), cx, cy);
+        ctx.quadraticCurveTo(cx + 10, cy - 6 - (stormMode ? 3 : 0), cx + 22, cy);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function drawDemonSlayerProceduralMap(ctx, w, h) {
+      // Fallback ukiyo-e ocean & sumi-e island if worldmap.png is missing
       const seaGrad = ctx.createLinearGradient(0, 0, 0, h);
-      seaGrad.addColorStop(0, '#0c243c');
-      seaGrad.addColorStop(0.5, '#133b5c');
-      seaGrad.addColorStop(1, '#09192b');
+      seaGrad.addColorStop(0, '#162836');
+      seaGrad.addColorStop(0.5, '#254356');
+      seaGrad.addColorStop(1, '#12222e');
       ctx.fillStyle = seaGrad;
       ctx.fillRect(0, 0, w, h);
 
-      // Animated subtle ocean waves
-      ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)';
-      ctx.lineWidth = 2;
-      for (let i = 0; i < 12; i++) {
-        const wy = ((i + 0.5) / 12) * h;
-        const shift = Math.sin(Date.now() * 0.002 + i) * 18;
-        ctx.beginPath();
-        ctx.moveTo(w * 0.04 + shift, wy);
-        ctx.quadraticCurveTo(w * 0.12 + shift, wy - 5, w * 0.20 + shift, wy);
-        ctx.stroke();
-      }
-
-      // Main Fantasy Island Continent (Layered grass, highlands, volcanic ridge & storm peak)
+      // Island silhouette
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(w * 0.08, h * 0.84);
-      ctx.quadraticCurveTo(w * 0.06, h * 0.45, w * 0.18, h * 0.26);
-      ctx.quadraticCurveTo(w * 0.36, h * 0.10, w * 0.52, h * 0.11);
-      ctx.quadraticCurveTo(w * 0.74, h * 0.12, w * 0.88, h * 0.28);
-      ctx.quadraticCurveTo(w * 0.94, h * 0.56, w * 0.89, h * 0.78);
-      ctx.quadraticCurveTo(w * 0.65, h * 0.90, w * 0.44, h * 0.84);
-      ctx.quadraticCurveTo(w * 0.24, h * 0.92, w * 0.08, h * 0.84);
+      ctx.moveTo(w * 0.10, h * 0.78);
+      ctx.quadraticCurveTo(w * 0.08, h * 0.42, w * 0.22, h * 0.28);
+      ctx.quadraticCurveTo(w * 0.42, h * 0.12, w * 0.52, h * 0.12);
+      ctx.quadraticCurveTo(w * 0.78, h * 0.16, w * 0.88, h * 0.34);
+      ctx.quadraticCurveTo(w * 0.92, h * 0.65, w * 0.84, h * 0.84);
+      ctx.quadraticCurveTo(w * 0.52, h * 0.93, w * 0.10, h * 0.78);
       ctx.closePath();
 
-      // Golden sandy coastline border
-      ctx.lineWidth = 14;
-      ctx.strokeStyle = '#927447';
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = '#1e293b';
       ctx.stroke();
 
       const landGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 40, w * 0.5, h * 0.5, w * 0.5);
-      landGrad.addColorStop(0, '#3f6236');
-      landGrad.addColorStop(0.65, '#2d4a2b');
-      landGrad.addColorStop(1, '#1e3322');
+      landGrad.addColorStop(0, '#4d6b47');
+      landGrad.addColorStop(0.65, '#375238');
+      landGrad.addColorStop(1, '#263a2a');
       ctx.fillStyle = landGrad;
       ctx.fill();
       ctx.restore();
 
-      // Landmark 1: Stone Courtyard (Bottom Left)
-      ctx.fillStyle = '#64748b';
-      ctx.fillRect(w * 0.11, h * 0.72, 65, 34);
-      ctx.fillStyle = '#475569';
-      ctx.fillRect(w * 0.12, h * 0.68, 16, 40);
-      ctx.fillRect(w * 0.16, h * 0.68, 16, 40);
-
-      // Landmark 3: Misty Forest Trees (Upper Left)
-      for (let i = 0; i < 14; i++) {
-        const tx = w * (0.14 + (i % 5) * 0.035);
-        const ty = h * (0.28 + Math.floor(i / 5) * 0.045);
-        ctx.fillStyle = i % 2 === 0 ? '#14532d' : '#166534';
-        ctx.beginPath();
-        ctx.moveTo(tx, ty - 16);
-        ctx.lineTo(tx - 10, ty + 6);
-        ctx.lineTo(tx + 10, ty + 6);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // Landmark 5: Glowing Purple Crystal Cavern (Center Right)
-      ctx.fillStyle = '#311042';
+      // Wisteria Grove (Bottom Left Purple Glow)
+      ctx.fillStyle = 'rgba(168, 85, 247, 0.38)';
       ctx.beginPath();
-      ctx.arc(w * 0.68, h * 0.50, 32, Math.PI, 0);
-      ctx.fill();
-      ctx.fillStyle = '#c084fc';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.66, h * 0.50);
-      ctx.lineTo(w * 0.67, h * 0.43);
-      ctx.lineTo(w * 0.68, h * 0.50);
-      ctx.fill();
-
-      // Landmark 8: Stormy Lightning Summit Peak (Top Center)
-      ctx.fillStyle = '#334155';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.42, h * 0.25);
-      ctx.lineTo(w * 0.50, h * 0.11);
-      ctx.lineTo(w * 0.58, h * 0.25);
-      ctx.closePath();
-      ctx.fill();
-      // Snow/lightning cap
-      ctx.fillStyle = '#94a3b8';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.47, h * 0.16);
-      ctx.lineTo(w * 0.50, h * 0.11);
-      ctx.lineTo(w * 0.53, h * 0.16);
-      ctx.closePath();
+      ctx.ellipse(w * 0.21, h * 0.72, 68, 42, 0, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // =========================================================================
-    // 7. LIVE LIGHTNING CANVAS ANIMATION (FOR ARENA 8: MÄSTARE MARCUS)
+    // 7. MENTOR MARCUS & DRAMATIC BETRAYAL CINEMATIC MODALS
+    // =========================================================================
+    function openMentorModal() {
+      playSfx('click');
+      const marcus = CHAPTERS.find(c => c.isFinalBoss);
+      document.getElementById('mentor-modal-avatar').innerHTML = renderCharacterVisual(marcus.bossFile, marcus.bossName, '#fbbf24', 'h-full w-full object-cover object-top');
+      document.getElementById('mentor-wisdom-text').textContent = MARCUS_WISDOM_QUOTES[state.mentorQuoteIdx % MARCUS_WISDOM_QUOTES.length];
+
+      const defeatedSeven = [1, 2, 3, 4, 5, 6, 7].filter(id => state.completedChapters.includes(id)).length;
+      document.getElementById('mentor-progress-count').textContent = `${defeatedSeven} / 7`;
+
+      const nextCh = CHAPTERS.slice(0, 7).find(c => !state.completedChapters.includes(c.id));
+      document.getElementById('mentor-next-target').textContent = nextCh
+        ? `Nästa sigill: ${nextCh.bossName} (${nextCh.shortName})`
+        : 'Alla 7 sigillen är brutna!';
+
+      document.getElementById('mentor-dialogue-modal').classList.remove('hidden');
+    }
+
+    function cycleMentorWisdom() {
+      playSfx('click');
+      state.mentorQuoteIdx = (state.mentorQuoteIdx + 1) % MARCUS_WISDOM_QUOTES.length;
+      document.getElementById('mentor-wisdom-text').textContent = MARCUS_WISDOM_QUOTES[state.mentorQuoteIdx];
+    }
+
+    function closeMentorModal() {
+      document.getElementById('mentor-dialogue-modal').classList.add('hidden');
+    }
+
+    function triggerWorldBetrayalEvent() {
+      state.betrayalTriggered = true;
+      saveProgress();
+      updateOverworldStatusHeader();
+
+      const marcus = CHAPTERS.find(c => c.isFinalBoss);
+      document.getElementById('betrayal-modal-avatar').innerHTML = renderCharacterVisual(marcus.bossFile, marcus.bossName, '#f43f5e', 'h-full w-full object-cover object-top');
+      document.getElementById('world-betrayal-modal').classList.remove('hidden');
+
+      if (state.soundEnabled) {
+        playSfx('thunder');
+        startAmbientLoop();
+      }
+    }
+
+    function closeWorldBetrayalModal() {
+      document.getElementById('world-betrayal-modal').classList.add('hidden');
+      renderWorldMap();
+      switchView('map');
+      // Spawn an immediate dramatic lightning strike when the player sees the map
+      const canvas = document.getElementById('overworld-canvas');
+      if (canvas) {
+        spawnWorldMapLightning(canvas.width || 800, canvas.height || 500);
+      }
+    }
+
+    // =========================================================================
+    // 8. LIVE LIGHTNING CANVAS ANIMATION (FOR ARENA 8: MÄSTARE MARCUS)
     // =========================================================================
     let lightningAnimId = null;
     let activeBolts = [];
@@ -2988,7 +3315,7 @@
       function renderStorm() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        if (Math.random() < 0.024) {
+        if (Math.random() < 0.026) {
           spawnLightningBolt();
         }
 
@@ -3052,7 +3379,7 @@
     }
 
     // =========================================================================
-    // 8. STAT CALCULATION & NAVIGATION
+    // 9. STAT CALCULATION & NAVIGATION
     // =========================================================================
     function getSelectedHero() {
       return HEROES.find(h => h.id === state.selectedHeroId) || HEROES[0];
@@ -3090,6 +3417,7 @@
 
     function updateStudentName(val) {
       state.studentName = val.trim();
+      saveProgress();
     }
 
     function switchView(viewName) {
@@ -3170,6 +3498,7 @@
     function selectHero(heroId) {
       playSfx('click');
       state.selectedHeroId = heroId;
+      saveProgress();
       renderHeroSelection();
     }
 
@@ -3182,22 +3511,25 @@
     function renderWorldMap() {
       const hero = getSelectedHero();
       const stats = getComputedHeroStats();
+      const stormMode = isWorldInStormMode();
 
       document.getElementById('map-hero-avatar').innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-full object-cover object-top');
       document.getElementById('map-hero-name').textContent = `${hero.name} (${hero.title})`;
-      document.getElementById('map-hero-title').textContent = state.unlockedGear.includes('gear8') ? '👑 Stormästare av Basgiath' : hero.role;
+      document.getElementById('map-hero-title').textContent = state.unlockedGear.includes('gear8') ? '👑 Solandningens Stormästare' : hero.role;
       document.getElementById('map-hero-stats').innerHTML = `
         <span>❤️ Max HP: <strong class="text-emerald-400">${stats.maxHp}</strong></span>
         <span>⚔️ ATK: <strong class="text-amber-300">${stats.atk}</strong></span>
         <span>🔮 MAG: <strong class="text-sky-300">${stats.mag}</strong></span>
-        <span>✨ Signatur: <strong class="text-purple-300">${hero.signature}</strong></span>
+        <span>✨ Teknik: <strong class="text-purple-300">${hero.signature}</strong></span>
       `;
 
       const grid = document.getElementById('chapters-grid');
       grid.innerHTML = CHAPTERS.map((ch, idx) => {
         const isCompleted = state.completedChapters.includes(ch.id);
-        const isUnlocked = idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id);
         const isFinal = ch.isFinalBoss;
+        const isUnlocked = isFinal
+          ? stormMode
+          : (idx === 0 || state.completedChapters.includes(CHAPTERS[idx - 1].id));
 
         return `
           <div class="rounded-2xl overflow-hidden flex flex-col justify-between transition ${
@@ -3211,13 +3543,13 @@
           }">
             <div>
               <div class="relative h-32 w-full bg-slate-950 overflow-hidden">
-                <img src="${getImageSrc(ch.arenaFile)}" alt="${ch.name}" class="w-full h-full object-cover ${!isUnlocked ? 'grayscale opacity-40' : ''}"
+                <img src="${getImageSrc(ch.arenaFile)}" alt="${ch.name}" class="w-full h-full object-cover ${!isUnlocked && !isFinal ? 'grayscale opacity-40' : ''}"
                   onerror="this.style.display='none'" />
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
                 <div class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                  isCompleted ? 'bg-emerald-600 text-white' : isFinal ? 'bg-rose-600 text-white' : 'bg-slate-900/90 text-amber-300 border border-amber-500/40'
+                  isCompleted ? 'bg-emerald-600 text-white' : isFinal ? (stormMode ? 'bg-rose-600 text-white' : 'bg-amber-600 text-slate-950') : 'bg-slate-900/90 text-amber-300 border border-amber-500/40'
                 }">
-                  ${isCompleted ? '✓ Avklarad' : isFinal ? '⚡ Slutstrid' : `Kapitel ${ch.id}`}
+                  ${isCompleted ? '✓ Avklarad' : isFinal ? (stormMode ? '⚡ Förrädaren' : '💬 Mentor') : `Kapitel ${ch.id}`}
                 </div>
                 <div class="absolute bottom-1 right-2 h-20 w-16 flex items-end justify-center">
                   ${renderCharacterVisual(ch.bossFile, ch.bossName, '#ef4444', 'h-full w-auto object-contain character-shadow')}
@@ -3228,7 +3560,9 @@
                 <h4 class="font-fantasy text-base font-bold ${isFinal ? 'text-rose-300' : 'text-amber-300'} leading-tight">
                   ${ch.shortName}
                 </h4>
-                <div class="text-xs font-semibold text-slate-200 mt-0.5">Boss: ${ch.bossName} (${ch.bossHp} HP)</div>
+                <div class="text-xs font-semibold text-slate-200 mt-0.5">
+                  ${isFinal && !stormMode ? 'Mentor: Mästare Marcus (Dojon)' : `Mästare: ${ch.bossName} (${ch.bossHp} HP)`}
+                </div>
                 <p class="text-[11px] text-slate-400 mt-1">${ch.topicLabel}</p>
 
                 <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center gap-1.5 text-[11px] text-amber-200/90">
@@ -3240,20 +3574,25 @@
 
             <div class="px-3.5 pb-3.5">
               ${
-                isUnlocked
-                  ? `<button onclick="enterChapter(${ch.id})"
-                      class="w-full py-2 rounded-xl font-fantasy font-bold text-xs tracking-wide transition cursor-pointer ${
-                        isFinal
-                          ? 'bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white shadow'
-                          : isCompleted
-                            ? 'bg-emerald-700/80 hover:bg-emerald-600 text-white'
-                            : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950'
-                      }">
-                      ${isCompleted ? 'Spela Igen ⚔️' : isFinal ? 'Möt Förrädaren ⚡' : 'Utmana Boss ⚔️'}
+                isFinal && !stormMode
+                  ? `<button onclick="openMentorModal()"
+                      class="w-full py-2 rounded-xl bg-amber-600/25 hover:bg-amber-600/40 border border-amber-400/50 text-amber-200 font-fantasy font-bold text-xs tracking-wide transition cursor-pointer">
+                      💬 Prata med Mentor Marcus
                     </button>`
-                  : `<div class="w-full py-2 rounded-xl bg-slate-900 border border-slate-800 text-center text-xs text-slate-500">
-                      🔒 Besegra Kapitel ${ch.id - 1} först
-                    </div>`
+                  : isUnlocked
+                    ? `<button onclick="enterChapter(${ch.id})"
+                        class="w-full py-2 rounded-xl font-fantasy font-bold text-xs tracking-wide transition cursor-pointer ${
+                          isFinal
+                            ? 'bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white shadow'
+                            : isCompleted
+                              ? 'bg-emerald-700/80 hover:bg-emerald-600 text-white'
+                              : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950'
+                        }">
+                        ${isCompleted ? 'Spela Igen ⚔️' : isFinal ? 'Stoppa Förrädaren ⚡' : 'Utmana Mästaren ⚔️'}
+                      </button>`
+                    : `<div class="w-full py-2 rounded-xl bg-slate-900 border border-slate-800 text-center text-xs text-slate-500">
+                        🔒 Besegra Kapitel ${ch.id - 1} först
+                      </div>`
               }
             </div>
           </div>
@@ -3262,7 +3601,7 @@
     }
 
     // =========================================================================
-    // 9. COMBAT ENGINE & NON-REPEATING QUESTION SELECTOR
+    // 10. COMBAT ENGINE & NON-REPEATING QUESTION SELECTOR
     // =========================================================================
     function enterChapter(chapterId) {
       playSfx('click');
@@ -3272,9 +3611,10 @@
       const hero = getSelectedHero();
       const stats = getComputedHeroStats();
 
-      // Move overworld player to this chapter's position so returning to map places them right there
-      overworld.playerX = chapter.mapX;
-      overworld.playerY = Math.min(0.92, chapter.mapY + 0.045);
+      // Move overworld player to this chapter's position
+      const pos = getEntityMapCoords(chapter);
+      overworld.playerX = pos.x;
+      overworld.playerY = Math.min(0.92, pos.y + 0.045);
       overworld.targetX = null;
       overworld.targetY = null;
 
@@ -3356,7 +3696,7 @@
       document.getElementById('attack-tier-selector').classList.remove('hidden');
       document.getElementById('question-box').classList.add('hidden');
       document.getElementById('feedback-box').classList.add('hidden');
-      document.getElementById('battle-log-pill').textContent = 'Välj nästa attack!';
+      document.getElementById('battle-log-pill').textContent = 'Välj nästa andningsform!';
     }
 
     function selectAttackTier(tier) {
@@ -3372,10 +3712,8 @@
       }
       const usedSet = state.usedQuestionsByPool[poolKey];
 
-      // Filter out already asked questions in this pool
       let availableIndices = topicPool.map((_, i) => i).filter(i => !usedSet.has(i));
       if (availableIndices.length === 0) {
-        // Only reset once ALL unique questions in the pool have been answered
         usedSet.clear();
         availableIndices = topicPool.map((_, i) => i);
       }
@@ -3385,7 +3723,6 @@
       const chosen = topicPool[chosenIdx];
       state.currentQuestion = chosen;
 
-      // Shuffle answer options
       const indexedOptions = chosen.options.map((text, idx) => ({ text, isCorrect: idx === chosen.correct }));
       for (let i = indexedOptions.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -3523,6 +3860,7 @@
 
         updateCombatHpBars();
         updateGlobalHud();
+        saveProgress();
         triggerDamageAnimation('boss', `-${damage} HP!`);
 
         banner.className = 'p-3.5 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-950 mb-3';
@@ -3530,7 +3868,7 @@
         expl.textContent = `Lösning: ${q.explanation}`;
 
         if (state.bossCurrentHp <= 0) {
-          nextBtn.textContent = 'Hämta Kapitlets Belöning 🏆';
+          nextBtn.textContent = 'Hämta Mästarens Belöning 🏆';
         } else {
           nextBtn.textContent = 'Fortsätt Striden →';
         }
@@ -3540,6 +3878,7 @@
         state.heroCurrentHp = Math.max(0, state.heroCurrentHp - bossDmg);
 
         updateCombatHpBars();
+        saveProgress();
         triggerDamageAnimation('hero', `-${bossDmg} HP`);
 
         banner.className = 'p-3.5 rounded-xl border-2 border-rose-700 bg-rose-50 text-rose-950 mb-3';
@@ -3567,10 +3906,16 @@
           state.unlockedGear.push(ch.gear.id);
         }
         updateGlobalHud();
+        saveProgress();
+
+        // Check if this victory just completed all 7 masters and should trigger the Betrayal Storm!
+        const shouldTriggerBetrayal = !ch.isFinalBoss && isSevenMastersDefeated() && !state.betrayalTriggered;
 
         if (isNewGear) {
           playSfx('gear');
-          showGearUnlockModal(ch.gear, ch.isFinalBoss);
+          showGearUnlockModal(ch.gear, ch.isFinalBoss, shouldTriggerBetrayal);
+        } else if (shouldTriggerBetrayal) {
+          triggerWorldBetrayalEvent();
         } else if (ch.isFinalBoss) {
           playSfx('victory');
           renderWorldMap();
@@ -3593,12 +3938,14 @@
     }
 
     // =========================================================================
-    // 10. GEAR UNLOCK POPUP & INVENTORY MODAL
+    // 11. GEAR UNLOCK POPUP & INVENTORY MODAL
     // =========================================================================
     let pendingFinalReceipt = false;
+    let pendingWorldBetrayal = false;
 
-    function showGearUnlockModal(gear, isFinalBoss = false) {
+    function showGearUnlockModal(gear, isFinalBoss = false, triggerBetrayalAfter = false) {
       pendingFinalReceipt = isFinalBoss;
+      pendingWorldBetrayal = triggerBetrayalAfter;
       document.getElementById('unlock-gear-icon').textContent = gear.icon;
       document.getElementById('unlock-gear-name').textContent = gear.name;
       document.getElementById('unlock-gear-bonus').textContent = gear.bonusText;
@@ -3608,6 +3955,11 @@
 
     function closeGearUnlockModal() {
       document.getElementById('gear-unlock-modal').classList.add('hidden');
+      if (pendingWorldBetrayal) {
+        pendingWorldBetrayal = false;
+        triggerWorldBetrayalEvent();
+        return;
+      }
       renderWorldMap();
       switchView('map');
       if (pendingFinalReceipt) {
@@ -3642,7 +3994,7 @@
             <div class="flex-1 min-w-0">
               <div class="flex justify-between items-center gap-1">
                 <h4 class="font-fantasy font-bold text-sm ${unlocked ? 'text-amber-300' : 'text-slate-400'} truncate">
-                  ${unlocked ? ch.gear.name : 'Låst Föremål'}
+                  ${unlocked ? ch.gear.name : 'Låst Andningsteknik'}
                 </h4>
                 <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold shrink-0">
                   ${ch.gear.bonusText}
@@ -3664,7 +4016,7 @@
     }
 
     // =========================================================================
-    // 11. RESULT RECEIPT MODAL (NP-KVITTO Ma3c)
+    // 12. RESULT RECEIPT MODAL (NP-KVITTO Ma3c)
     // =========================================================================
     function openReceiptModal() {
       playSfx('click');
@@ -3699,11 +4051,11 @@
         `;
       }).join('');
 
-      let rank = 'Aspirant vid Borggården';
+      let rank = 'Aspirant vid Körsbärsdojon';
       if (state.completedChapters.includes(8) && state.stats.aCorrect >= 4) {
-        rank = '👑 Stormästare av Basgiath – NP Ma3c Utmärkt A-nivå!';
+        rank = '👑 Solandningens Stormästare – NP Ma3c Utmärkt A-nivå!';
       } else if (state.completedChapters.includes(8)) {
-        rank = '🐉 Fullvärdig Drakryttare av Basgiath – NP Ma3c Avklarad!';
+        rank = '🐉 Världens Räddare & Hashira – NP Ma3c Avklarad!';
       } else if (state.completedChapters.length >= 4) {
         rank = '⚔️ Sigillriddare av Andra Årskursen';
       } else if (state.completedChapters.length >= 1) {
@@ -3719,7 +4071,7 @@
     }
 
     // =========================================================================
-    // 12. ASSET DIAGNOSTICS MODAL
+    // 13. ASSET DIAGNOSTICS MODAL
     // =========================================================================
     function openAssetModal() {
       playSfx('click');
@@ -3739,7 +4091,7 @@
     }
 
     // =========================================================================
-    // 13. HIDDEN TEACHER MODE (PIN: 6767)
+    // 14. HIDDEN TEACHER MODE (PIN: 6767)
     // =========================================================================
     function openTeacherPinModal() {
       document.getElementById('teacher-pin-input').value = '';
@@ -3764,7 +4116,6 @@
     }
 
     function openTeacherDashboard() {
-      // Populate Boss Teleport Buttons
       const bossBtns = document.getElementById('teacher-boss-buttons');
       bossBtns.innerHTML = CHAPTERS.map(ch => `
         <button onclick="teacherTeleportChapter(${ch.id})"
@@ -3773,7 +4124,6 @@
         </button>
       `).join('');
 
-      // Populate Complete Ma3c Question Bank & Solutions
       const qList = document.getElementById('teacher-qbank-list');
       let html = '';
       CHAPTERS.slice(0, 7).forEach(ch => {
@@ -3802,22 +4152,36 @@
       document.getElementById('teacher-dashboard-modal').classList.add('hidden');
     }
 
+    function teacherTriggerBetrayalStorm() {
+      for (let i = 1; i <= 7; i++) {
+        if (!state.completedChapters.includes(i)) state.completedChapters.push(i);
+        const ch = CHAPTERS.find(c => c.id === i);
+        if (ch && !state.unlockedGear.includes(ch.gear.id)) state.unlockedGear.push(ch.gear.id);
+      }
+      updateGlobalHud();
+      closeTeacherDashboard();
+      triggerWorldBetrayalEvent();
+    }
+
     function teacherUnlockAll() {
       CHAPTERS.forEach(ch => {
         if (!state.completedChapters.includes(ch.id)) state.completedChapters.push(ch.id);
         if (!state.unlockedGear.includes(ch.gear.id)) state.unlockedGear.push(ch.gear.id);
       });
+      state.betrayalTriggered = true;
       updateGlobalHud();
+      saveProgress();
       renderWorldMap();
       closeTeacherDashboard();
     }
 
     function teacherTeleportChapter(chapterId) {
-      // Unlock prerequisite chapters so player can fight immediately
       for (let i = 1; i < chapterId; i++) {
         if (!state.completedChapters.includes(i)) state.completedChapters.push(i);
       }
+      if (chapterId === 8) state.betrayalTriggered = true;
       updateGlobalHud();
+      saveProgress();
       closeTeacherDashboard();
       enterChapter(chapterId);
     }
@@ -3826,17 +4190,21 @@
       state.completedChapters = [];
       state.unlockedGear = [];
       state.xp = 0;
+      state.betrayalTriggered = false;
       state.stats = { eCorrect: 0, cCorrect: 0, aCorrect: 0, totalAnswered: 0, totalCorrect: 0 };
       state.usedQuestionsByPool = {};
+      saveProgress();
       updateGlobalHud();
+      updateOverworldStatusHeader();
       renderWorldMap();
       closeTeacherDashboard();
     }
 
     // =========================================================================
-    // 14. INITIALIZATION
+    // 15. INITIALIZATION
     // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
       checkAllAssets();
       renderHeroSelection();
       setupOverworldCanvas();
