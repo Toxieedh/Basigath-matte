@@ -1073,6 +1073,22 @@
         },
         {
           id: 'eldna',
+          name: 'Eldna',
+          title: 'Eldens Dotter',
+          file: 'hero5.png',
+          altFiles: ['eldna.png'],
+          role: 'Drakmagiker',
+          color: '#f97316',
+          hairColor: '#fb923c',
+          accentColor: '#9a3412',
+          baseHp: 110,
+          baseAtk: 15,
+          baseMag: 32,
+          signature: 'Drakflammans Nova',
+          desc: 'Mästerlig elementarmagiker vars A-attacker spränger fiendens försvar.'
+        }
+      ];
+
       const SOFIA_BONUS_NPC = {
         id: 'sofia',
         isSofiaBonus: true,
@@ -1243,7 +1259,7 @@
           mapX: 0.60,
           mapY: 0.47,
           topicKey: 'enhetscirkeln',
-          topicLabel: 'Enhetscirkeln & trigonometriska ekvationer',
+          topicLabel: 'Enhetscirkeln & exakta värden i alla 4 kvadranter',
           seal: { id: 'seal6', name: 'Cirkelns Draksigill', symbol: 'sin/cos', icon: '🔥' },
           gear: {
             id: 'gear6',
@@ -2215,171 +2231,171 @@
               options: [frac('1', '2'), frac(sqrt('3'), '2'), frac(sqrt('2'), '2'), '1'],
               correct: 0,
               hint: 'Tänk på en halv liksidig triangel med vinklarna 30°, 60° och 90°.',
-              explanation: 'sin(30°) = 0,5 = 1/2.'
+              explanation: 'sin(30°) = 1/2 = 0,5.'
             },
             {
               id: 'tri_e2',
-              q: 'Vad är cos(180° − v) uttryckt i cos(v)?',
-              options: ['−cos(v)', 'cos(v)', 'sin(v)', '−sin(v)'],
+              q: 'Vilket tecken har cos(v) respektive sin(v) för en vinkel v i andra kvadranten (90° < v < 180°)?',
+              options: ['cos(v) < 0 och sin(v) > 0', 'cos(v) > 0 och sin(v) > 0', 'cos(v) < 0 och sin(v) < 0', 'cos(v) > 0 och sin(v) < 0'],
               correct: 0,
-              hint: 'I enhetscirkeln är cos(v) x-koordinaten. Spegling i y-axeln byter tecken på x.',
-              explanation: 'cos(180° − v) = −cos(v).'
+              hint: 'På enhetscirkeln är cos(v) punktens x-koordinat och sin(v) punktens y-koordinat.',
+              explanation: 'I andra kvadranten ligger punkten till vänster om y-axeln (x = cos v < 0) och ovanför x-axeln (y = sin v > 0).'
             },
             {
               id: 'tri_e3',
-              q: 'Lös ekvationen sin(v) = 0,5 i intervallet 0° ≤ v ≤ 180°.',
-              options: ['v<sub>1</sub> = 30° och v<sub>2</sub> = 150°', 'Endast v = 30°', 'v<sub>1</sub> = 30° och v<sub>2</sub> = 330°', 'v<sub>1</sub> = 60° och v<sub>2</sub> = 120°'],
+              q: 'Vilket samband gäller alltid för supplementvinkeln (180° − v) i enhetscirkeln?',
+              options: ['sin(180° − v) = sin(v)', 'cos(180° − v) = cos(v)', 'sin(180° − v) = −sin(v)', 'sin(180° − v) = cos(v)'],
               correct: 0,
-              hint: 'Kom ihåg supplementvinkeln: sin(180° − v) = sin(v).',
-              explanation: 'Första vinkeln är 30° och supplementvinkeln är 180° − 30° = 150°.'
+              hint: 'Spegling i y-axeln ger samma höjd (y-koordinat) på enhetscirkeln.',
+              explanation: 'Punkterna för v och 180° − v har samma y-koordinat, alltså gäller sin(180° − v) = sin(v).'
             },
             {
               id: 'tri_e4',
-              q: 'I vilken kvadrant är både sin(v) < 0 och cos(v) < 0?',
+              q: 'I vilken kvadrant är både cos(v) < 0 och sin(v) < 0?',
               options: ['Tredje kvadranten (180° < v < 270°)', 'Andra kvadranten (90° < v < 180°)', 'Fjärde kvadranten (270° < v < 360°)', 'Första kvadranten (0° < v < 90°)'],
               correct: 0,
-              hint: 'sin(v) är y-koordinaten och cos(v) är x-koordinaten på enhetscirkeln.',
-              explanation: 'I tredje kvadranten är både x- och y-koordinaten negativa.'
+              hint: 'cos(v) är x-koordinaten och sin(v) är y-koordinaten på enhetscirkeln.',
+              explanation: 'I tredje kvadranten är både x-koordinaten (cos v) och y-koordinaten (sin v) negativa.'
             },
             {
               id: 'tri_e5',
-              q: 'Vad är det exakta värdet av cos(60°)?',
-              options: [frac('1', '2'), frac(sqrt('3'), '2'), frac(sqrt('2'), '2'), '0'],
+              q: 'Vad är det exakta värdet av cos(30°) och sin(45°)?',
+              options: [`cos(30°) = ${frac(sqrt('3'), '2')} och sin(45°) = ${frac(sqrt('2'), '2')}`, `cos(30°) = ${frac('1', '2')} och sin(45°) = ${frac('1', '2')}`, `cos(30°) = ${frac(sqrt('2'), '2')} och sin(45°) = ${frac(sqrt('3'), '2')}`, 'cos(30°) = 1 och sin(45°) = 0'],
               correct: 0,
-              hint: 'cos(60°) = sin(30°).',
-              explanation: 'cos(60°) = 1/2.'
+              hint: 'Använd standardtrianglarna med vinklarna 30°–60°–90° samt 45°–45°–90°.',
+              explanation: 'De exakta standardvärdena i första kvadranten är cos(30°) = √3/2 och sin(45°) = √2/2.'
             },
             {
               id: 'tri_e6',
-              q: 'Vad är det exakta värdet av tan(45°)?',
-              options: ['1', frac(sqrt('2'), '2'), '0', sqrt('3')],
+              q: 'Vad är det exakta värdet av cos(180°) + sin(270°)?',
+              options: ['−2', '0', '2', '−1'],
               correct: 0,
-              hint: 'Vid 45° är sin(45°) = cos(45°).',
-              explanation: 'tan(45°) = sin(45°) / cos(45°) = 1.'
+              hint: 'Läs av koordinaterna på enhetscirkeln vid 180° (−1, 0) och vid 270° (0, −1).',
+              explanation: 'cos(180°) = −1 och sin(270°) = −1, vilket ger (−1) + (−1) = −2.'
             },
             {
               id: 'tri_e7',
-              q: 'Om sin(v) = 0,6 och 0° < v < 90°, vad är då värdet av cos(v) enligt trigonometriska ettan?',
-              options: ['0,8', '0,4', '0,64', '0,36'],
+              q: 'I fjärde kvadranten (270° < v < 360°) gäller att...',
+              options: ['cos(v) > 0 och sin(v) < 0', 'cos(v) < 0 och sin(v) > 0', 'cos(v) > 0 och sin(v) > 0', 'cos(v) < 0 och sin(v) < 0'],
               correct: 0,
-              hint: 'Använd sin²(v) + cos²(v) = 1.',
-              explanation: 'cos²(v) = 1 − 0,6² = 0,64 ⇒ cos(v) = 0,8.'
+              hint: 'Fjärde kvadranten ligger till höger om y-axeln och nedanför x-axeln.',
+              explanation: 'I fjärde kvadranten är x-koordinaten positiv (cos v > 0) och y-koordinaten negativ (sin v < 0).'
             }
           ],
           C: [
             {
               id: 'tri_c1',
-              q: 'Bestäm det exakta värdet av sin(120°) + cos(150°).',
-              options: ['0', sqrt('3'), '−' + sqrt('3'), '1'],
+              q: 'Bestäm det exakta värdet av cos(120°) + sin(135°).',
+              options: [frac(sqrt('2') + ' − 1', '2'), frac(sqrt('3') + ' − 1', '2'), '0', frac(sqrt('2') + ' + 1', '2')],
               correct: 0,
-              hint: 'sin(120°) = sin(60°) = √3/2 och cos(150°) = −cos(30°) = −√3/2.',
-              explanation: '√3 / 2 + (−√3 / 2) = 0.'
+              hint: '120° ligger i andra kvadranten med referensvinkel 60°, och 135° har referensvinkel 45°.',
+              explanation: 'cos(120°) = −cos(60°) = −1/2 och sin(135°) = sin(45°) = √2/2. Summan blir (√2 − 1) / 2.'
             },
             {
               id: 'tri_c2',
-              q: 'Lös ekvationen cos(v) = −0,5 på intervallet 0° ≤ v ≤ 360°.',
-              options: ['v<sub>1</sub> = 120° och v<sub>2</sub> = 240°', 'v<sub>1</sub> = 60° och v<sub>2</sub> = 300°', 'v<sub>1</sub> = 150° och v<sub>2</sub> = 210°', 'Endast v = 120°'],
+              q: 'Vilka två vinklar v i intervallet 0° ≤ v ≤ 360° uppfyller ekvationen cos(v) = −0,5?',
+              options: ['v<sub>1</sub> = 120° och v<sub>2</sub> = 240°', 'v<sub>1</sub> = 60° och v<sub>2</sub> = 300°', 'v<sub>1</sub> = 150° och v<sub>2</sub> = 210°', 'v<sub>1</sub> = 135° och v<sub>2</sub> = 225°'],
               correct: 0,
-              hint: 'cos(v) är negativt i andra och tredje kvadranten (180° ± 60°).',
-              explanation: 'cos(60°) = 0,5 ⇒ cos(120°) = −0,5 och cos(240°) = −0,5.'
+              hint: 'cos(v) = −0,5 innebär x = −0,5 på enhetscirkeln (andra och tredje kvadranten, 180° ± 60°).',
+              explanation: 'Eftersom cos(60°) = 0,5 ger symmetri kring y-axeln och x-axeln v₁ = 180° − 60° = 120° och v₂ = 180° + 60° = 240°.'
             },
             {
               id: 'tri_c3',
-              q: 'Lös ekvationen sin(2x) = 1 i intervallet 0° ≤ x ≤ 360°.',
-              options: ['x<sub>1</sub> = 45° och x<sub>2</sub> = 225°', 'Endast x = 45°', 'x<sub>1</sub> = 90° och x<sub>2</sub> = 270°', 'x<sub>1</sub> = 45° och x<sub>2</sub> = 135°'],
+              q: 'Bestäm det exakta värdet av sin(240°).',
+              options: ['−' + frac(sqrt('3'), '2'), frac(sqrt('3'), '2'), '−' + frac('1', '2'), '−' + frac(sqrt('2'), '2')],
               correct: 0,
-              hint: 'Ställ upp 2x = 90° + n · 360° och dividera alla termer med 2!',
-              explanation: '2x = 90° + n · 360° ⇒ x = 45° + n · 180°, dvs. 45° och 225°.'
+              hint: '240° = 180° + 60° ligger i tredje kvadranten där sin(v) < 0.',
+              explanation: 'Referensvinkeln är 60° i tredje kvadranten: sin(240°) = −sin(60°) = −√3/2.'
             },
             {
               id: 'tri_c4',
-              q: 'Vad är det exakta värdet av tan(135°)?',
-              options: ['−1', '1', '−' + sqrt('3'), '−' + frac(sqrt('2'), '2')],
+              q: 'Bestäm det exakta värdet av cos(330°) och sin(315°).',
+              options: [`cos(330°) = ${frac(sqrt('3'), '2')} och sin(315°) = −${frac(sqrt('2'), '2')}`, `cos(330°) = −${frac(sqrt('3'), '2')} och sin(315°) = ${frac(sqrt('2'), '2')}`, `cos(330°) = ${frac('1', '2')} och sin(315°) = −${frac(sqrt('2'), '2')}`, `cos(330°) = ${frac(sqrt('3'), '2')} och sin(315°) = −${frac('1', '2')}`],
               correct: 0,
-              hint: '135° ligger i andra kvadranten där sin(135°) = √2/2 och cos(135°) = −√2/2.',
-              explanation: 'tan(135°) = sin(135°) / cos(135°) = −1.'
+              hint: 'Både 330° (360° − 30°) och 315° (360° − 45°) ligger i fjärde kvadranten där cos > 0 och sin < 0.',
+              explanation: 'cos(330°) = cos(30°) = √3/2 och sin(315°) = −sin(45°) = −√2/2.'
             },
             {
               id: 'tri_c5',
-              q: 'Om cos(v) = −5/13 och v ligger i andra kvadranten (90° < v < 180°), vad är då sin(v)?',
-              options: [frac('12', '13'), '−' + frac('12', '13'), frac('8', '13'), frac('5', '12')],
+              q: 'Bestäm det exakta värdet av tan(135°) + tan(225°).',
+              options: ['0', '−2', '2', '−1'],
               correct: 0,
-              hint: 'Använd trigonometriska ettan och tänk på att sin(v) > 0 i andra kvadranten.',
-              explanation: 'sin²(v) = 1 − (−5/13)² = 144/169 ⇒ sin(v) = 12/13.'
+              hint: 'Använd tan(v) = sin(v) / cos(v) i andra kvadranten (135°) och tredje kvadranten (225°).',
+              explanation: 'tan(135°) = (√2/2) / (−√2/2) = −1 och tan(225°) = (−√2/2) / (−√2/2) = +1. Summan är −1 + 1 = 0.'
             },
             {
               id: 'tri_c6',
-              q: `Lös ekvationen 2·cos(x) + ${sqrt('2')} = 0 i intervallet 0° ≤ x ≤ 360°.`,
-              options: ['x<sub>1</sub> = 135° och x<sub>2</sub> = 225°', 'x<sub>1</sub> = 45° och x<sub>2</sub> = 315°', 'x<sub>1</sub> = 120° och x<sub>2</sub> = 240°', 'x<sub>1</sub> = 150° och x<sub>2</sub> = 210°'],
+              q: 'Vilka två vinklar v i intervallet 0° ≤ v ≤ 360° har sin(v) = −' + frac(sqrt('2'), '2') + '?',
+              options: ['v<sub>1</sub> = 225° och v<sub>2</sub> = 315°', 'v<sub>1</sub> = 135° och v<sub>2</sub> = 225°', 'v<sub>1</sub> = 45° och v<sub>2</sub> = 315°', 'v<sub>1</sub> = 210° och v<sub>2</sub> = 330°'],
               correct: 0,
-              hint: 'Lös ut cos(x) = −√2 / 2.',
-              explanation: 'cos(x) = −√2 / 2 ger x = ±135° + n·360°, dvs. 135° och 225°.'
+              hint: 'sin(v) < 0 i tredje och fjärde kvadranten med referensvinkel 45° (180° + 45° och 360° − 45°).',
+              explanation: 'Referensvinkeln är 45°. I kvadrant III och IV får vi 180° + 45° = 225° och 360° − 45° = 315°.'
             },
             {
               id: 'tri_c7',
-              q: `Förenkla uttrycket: ${frac('1 − cos<sup>2</sup>(v)', 'sin(v)')} då sin(v) ≠ 0.`,
-              options: ['sin(v)', 'cos(v)', 'tan(v)', '1'],
+              q: 'Bestäm det exakta värdet av cos(150°) − sin(210°).',
+              options: [frac('1 − ' + sqrt('3'), '2'), frac('−1 − ' + sqrt('3'), '2'), '0', frac(sqrt('3') + ' − 1', '2')],
               correct: 0,
-              hint: 'Använd trigonometriska ettan: 1 − cos²(v) = sin²(v).',
-              explanation: 'sin²(v) / sin(v) = sin(v).'
+              hint: 'cos(150°) = −cos(30°) = −√3/2 och sin(210°) = −sin(30°) = −1/2.',
+              explanation: '−√3/2 − (−1/2) = −√3/2 + 1/2 = (1 − √3) / 2.'
             }
           ],
           A: [
             {
               id: 'tri_a1',
-              q: 'Hur många lösningar har ekvationen sin(3x) = −0,4 i intervallet 0° ≤ x ≤ 360°?',
-              options: ['6 lösningar', '3 lösningar', '2 lösningar', '4 lösningar'],
+              q: 'Beräkna det exakta värdet av uttrycket: cos(120°) · sin(300°) + cos(300°) · sin(150°)',
+              options: [frac(sqrt('3') + ' + 1', '4'), frac(sqrt('3') + ' − 1', '4'), frac('1 − ' + sqrt('3'), '4'), '0'],
               correct: 0,
-              hint: 'Varje varv (360°) ger 2 lösningar för sinus. På 0° ≤ x ≤ 360° löper 3x genom 3 hela varv.',
-              explanation: '3 varv · 2 lösningar per varv = 6 lösningar i intervallet.'
+              hint: 'Bestäm varje faktor separat i respektive kvadrant: cos(120°), sin(300°), cos(300°) och sin(150°).',
+              explanation: 'cos(120°) = −1/2, sin(300°) = −√3/2, cos(300°) = 1/2, sin(150°) = 1/2. (−1/2)(−√3/2) + (1/2)(1/2) = √3/4 + 1/4 = (√3 + 1)/4.'
             },
             {
               id: 'tri_a2',
-              q: 'Lös andragradsekvationen 2·sin<sup>2</sup>(x) − sin(x) − 1 = 0 i intervallet 0° ≤ x ≤ 360°.',
-              options: ['x<sub>1</sub> = 90°, x<sub>2</sub> = 210°, x<sub>3</sub> = 330°', 'x<sub>1</sub> = 30°, x<sub>2</sub> = 150°, x<sub>3</sub> = 270°', 'Endast x = 90°', 'x<sub>1</sub> = 90°, x<sub>2</sub> = 240°, x<sub>3</sub> = 300°'],
+              q: 'Beräkna det exakta värdet av sin<sup>2</sup>(135°) + cos(180°) − cos<sup>2</sup>(240°).',
+              options: ['−' + frac('3', '4'), '−' + frac('1', '2'), frac('1', '4'), '−' + frac('1', '4')],
               correct: 0,
-              hint: 'Substituera t = sin(x) och lös 2t² − t − 1 = 0 ⇒ t₁ = 1 och t₂ = −0,5.',
-              explanation: 'sin(x) = 1 ger x = 90°. sin(x) = −0,5 ger x = 210° och x = 330°.'
+              hint: 'Beräkna sin(135°) = √2/2, cos(180°) = −1 och cos(240°) = −1/2 innan du kvadrerar.',
+              explanation: '(√2/2)² + (−1) − (−1/2)² = 2/4 − 1 − 1/4 = 1/4 − 1 = −3/4.'
             },
             {
               id: 'tri_a3',
-              q: 'Förenkla uttrycket (sin(v) + cos(v))<sup>2</sup> − 1 så långt som möjligt.',
-              options: ['2 · sin(v) · cos(v)', '0', 'sin<sup>2</sup>(v)', '−2 · sin(v) · cos(v)'],
+              q: 'En punkt P på enhetscirkeln motsvarar vinkeln v = 210°. Vilka exakta koordinater (x, y) har punkten P?',
+              options: [`(−${frac(sqrt('3'), '2')}, −${frac('1', '2')})`, `(−${frac('1', '2')}, −${frac(sqrt('3'), '2')})`, `(${frac(sqrt('3'), '2')}, −${frac('1', '2')})`, `(−${frac(sqrt('2'), '2')}, −${frac(sqrt('2'), '2')})`],
               correct: 0,
-              hint: 'Utveckla parentesen med första kvadreringsregeln och använd sin²(v) + cos²(v) = 1.',
-              explanation: 'sin²(v) + 2sin(v)cos(v) + cos²(v) − 1 = 1 + 2sin(v)cos(v) − 1 = 2sin(v)cos(v).'
+              hint: 'På enhetscirkeln är punktens koordinater (cos v, sin v). 210° = 180° + 30° ligger i tredje kvadranten.',
+              explanation: 'x = cos(210°) = −cos(30°) = −√3/2 och y = sin(210°) = −sin(30°) = −1/2.'
             },
             {
               id: 'tri_a4',
-              q: 'Om tan(v) = 2 och 180° < v < 270° (tredje kvadranten), vad är då det exakta värdet av sin(v)?',
-              options: ['−' + frac('2', sqrt('5')), frac('2', sqrt('5')), '−' + frac('1', sqrt('5')), '−' + frac('2', '3')],
+              q: 'Genom symmetri i enhetscirkeln: vilket uttryck är alltid lika med cos(180° + v) + sin(360° − v)?',
+              options: ['−cos(v) − sin(v)', 'cos(v) − sin(v)', '−cos(v) + sin(v)', 'cos(v) + sin(v)'],
               correct: 0,
-              hint: 'sin(v) = 2cos(v). Sätt in i sin²(v) + cos²(v) = 1.',
-              explanation: '5cos²(v) = 1 ⇒ cos(v) = −1/√5 ⇒ sin(v) = −2/√5.'
+              hint: '180° + v motsvarar punkten (−x, −y) och 360° − v motsvarar punkten (x, −y) på enhetscirkeln.',
+              explanation: 'Symmetri i origo ger cos(180° + v) = −cos(v), och spegling i x-axeln ger sin(360° − v) = −sin(v).'
             },
             {
               id: 'tri_a5',
-              q: 'Bestäm det exakta värdet av sin(300°) · cos(210°).',
-              options: [frac('3', '4'), '−' + frac('3', '4'), frac(sqrt('3'), '4'), frac('1', '4')],
+              q: 'Bestäm det exakta värdet av tan(120°) · cos(225°).',
+              options: [frac(sqrt('6'), '2'), '−' + frac(sqrt('6'), '2'), frac(sqrt('3'), '2'), '−' + frac(sqrt('2'), '2')],
               correct: 0,
-              hint: 'sin(300°) = −√3/2 och cos(210°) = −√3/2.',
-              explanation: '(−√3 / 2) · (−√3 / 2) = +3 / 4.'
+              hint: 'tan(120°) = sin(120°)/cos(120°) = −√3 och cos(225°) = −√2/2.',
+              explanation: '(−√3) · (−√2/2) = +√6 / 2.'
             },
             {
               id: 'tri_a6',
-              q: 'Lös ekvationen sin(x) = cos(x) i intervallet 0° ≤ x ≤ 360°.',
-              options: ['x<sub>1</sub> = 45° och x<sub>2</sub> = 225°', 'x<sub>1</sub> = 45° och x<sub>2</sub> = 135°', 'x<sub>1</sub> = 45° och x<sub>2</sub> = 315°', 'Endast x = 45°'],
+              q: 'För en vinkel v i tredje kvadranten gäller att cos(v) = −' + frac('1', '2') + '. Vad är det exakta värdet av sin(v) + tan(v)?',
+              options: [frac(sqrt('3'), '2'), '−' + frac('3' + sqrt('3'), '2'), '−' + frac(sqrt('3'), '2'), frac('3' + sqrt('3'), '2')],
               correct: 0,
-              hint: 'Dividera båda sidor med cos(x) så får du tan(x) = 1.',
-              explanation: 'tan(x) = 1 ger x₁ = 45° och x₂ = 45° + 180° = 225°.'
+              hint: 'I tredje kvadranten ger cos(v) = −1/2 att v = 240°. Bestäm sin(240°) och tan(240°).',
+              explanation: 'v = 240° ger sin(240°) = −√3/2 och tan(240°) = (−√3/2)/(−1/2) = +√3. Summan är −√3/2 + √3 = √3/2.'
             },
             {
               id: 'tri_a7',
-              q: `För vilka vinklar v i intervallet 0° ≤ v ≤ 360° gäller olikheten sin(v) > ${frac(sqrt('3'), '2')}?`,
-              options: ['60° < v < 120°', '30° < v < 150°', '0° < v < 60°', '120° < v < 240°'],
+              q: 'För vilka vinklar v i intervallet 0° ≤ v ≤ 360° gäller samtidigt att cos(v) ≤ −' + frac('1', '2') + ' och sin(v) ≥ 0?',
+              options: ['120° ≤ v ≤ 180°', '120° ≤ v ≤ 240°', '60° ≤ v ≤ 120°', '150° ≤ v ≤ 180°'],
               correct: 0,
-              hint: 'sin(v) = √3 / 2 för v = 60° och v = 120°.',
-              explanation: 'På enhetscirkeln ligger punkterna med y > √3/2 mellan 60° och 120°.'
+              hint: 'sin(v) ≥ 0 begränsar v till övre halvcirkeln (0° ≤ v ≤ 180°). Läs sedan av var x = cos(v) ≤ −1/2.',
+              explanation: 'På övre halvcirkeln är cos(120°) = −1/2 och cos(v) minskar ner till −1 vid v = 180°. Alltså 120° ≤ v ≤ 180°.'
             }
           ]
         },
@@ -2388,18 +2404,18 @@
           E: [
             {
               id: 'geo_e1',
-              q: 'Beräkna arean av en triangel där två sidor är 8 cm och 10 cm och mellanliggande vinkel är 30°.',
-              options: ['20 cm<sup>2</sup>', '40 cm<sup>2</sup>', '34,6 cm<sup>2</sup>', '80 cm<sup>2</sup>'],
+              q: 'Beräkna arean av en triangel där två sidor är 6 cm och 8 cm och mellanliggande vinkel är 30°.',
+              options: ['12 cm<sup>2</sup>', '24 cm<sup>2</sup>', '48 cm<sup>2</sup>', '20,8 cm<sup>2</sup>'],
               correct: 0,
               hint: 'Använd areasatsen: A = ½ · a · b · sin(C).',
-              explanation: 'A = ½ · 8 · 10 · sin(30°) = 40 · 0,5 = 20 cm².'
+              explanation: 'A = ½ · 6 · 8 · sin(30°) = 24 · 0,5 = 12 cm².'
             },
             {
               id: 'geo_e2',
-              q: 'Vilken sats passar bäst för att beräkna den tredje sidan i en triangel när du känner till två sidor och mellanliggande vinkel?',
+              q: 'Vilken sats passar bäst för att beräkna den tredje sidan i en triangel när två sidor och mellanliggande vinkel är kända?',
               options: ['Cosinussatsen', 'Sinussatsen', 'Pythagoras sats (gäller endast rätvinkliga)', 'Areasatsen'],
               correct: 0,
-              hint: 'a² = b² + c² − 2bc · cos(A).',
+              hint: 'c² = a² + b² − 2ab · cos(C).',
               explanation: 'Cosinussatsen används direkt när två sidor och mellanliggande vinkel är kända.'
             },
             {
@@ -2420,15 +2436,15 @@
             },
             {
               id: 'geo_e5',
-              q: 'Vad blir arean av en liksidig triangel med sidan 6 cm?',
+              q: 'Beräkna den exakta arean av en liksidig triangel med sidan 6 cm.',
               options: [`9${sqrt('3')} cm<sup>2</sup>`, '18 cm<sup>2</sup>', `18${sqrt('3')} cm<sup>2</sup>`, '9 cm<sup>2</sup>'],
               correct: 0,
-              hint: 'Alla vinklar i en liksidig triangel är 60°.',
+              hint: 'Alla vinklar i en liksidig triangel är 60° och sin(60°) = √3/2.',
               explanation: 'A = ½ · 6 · 6 · sin(60°) = 18 · (√3 / 2) = 9√3 cm².'
             },
             {
               id: 'geo_e6',
-              q: 'I en triangel gäller att a<sup>2</sup> > b<sup>2</sup> + c<sup>2</sup>. Vad kan vi säga om vinkeln A mitt emot sidan a?',
+              q: 'I en triangel gäller att a<sup>2</sup> > b<sup>2</sup> + c<sup>2</sup>. Vad kan vi dra för slutsats om vinkeln A mitt emot sidan a?',
               options: ['Vinkeln A är trubbig (A > 90°)', 'Vinkeln A är spetsig (A < 90°)', 'Vinkeln A är rät (A = 90°)', 'Triangeln är liksidig'],
               correct: 0,
               hint: 'Jämför med cosinussatsen a² = b² + c² − 2bc·cos(A). För att a² > b² + c² måste cos(A) vara negativt.',
@@ -2436,7 +2452,7 @@
             },
             {
               id: 'geo_e7',
-              q: 'En triangel har arean 24 cm<sup>2</sup>, en sida på 8 cm och en annan sida på 12 cm. Vad är sin(v) för mellanliggande vinkel v?',
+              q: 'En triangel har arean 24 cm<sup>2</sup>, en sida på 8 cm och en annan sida på 12 cm. Vad är sin(v) för den mellanliggande vinkeln v?',
               options: ['0,5', '0,25', '1', '0,866'],
               correct: 0,
               hint: 'Sätt in värdena i areasatsen 24 = ½ · 8 · 12 · sin(v).',
@@ -2446,39 +2462,39 @@
           C: [
             {
               id: 'geo_c1',
-              q: 'I en trubbig triangel är två sidor 7 cm och 10 cm och arean är 17,5 cm<sup>2</sup>. Bestäm den trubbiga mellanliggande vinkeln!',
-              options: ['150°', '30°', '120°', '135°'],
+              q: 'En triangel har sidorna 3 cm, 5 cm och 7 cm. Bestäm den största vinkeln i triangeln!',
+              options: ['120°', '135°', '150°', '60°'],
               correct: 0,
-              hint: 'Areasatsen ger sin(v) = 0,5, vilket har två lösningar: 30° och 150°. Välj den trubbiga!',
-              explanation: '17,5 = ½ · 7 · 10 · sin(v) ⇒ sin(v) = 0,5 ⇒ v = 30° eller 150°. Eftersom vinkeln är trubbig är svaret 150°.'
+              hint: 'Den största vinkeln C ligger mitt emot den längsta sidan (7 cm). Använd cosinussatsen.',
+              explanation: '7² = 3² + 5² − 2·3·5·cos(C) ⇒ 49 = 34 − 30·cos(C) ⇒ cos(C) = −15/30 = −0,5 ⇒ C = 120°.'
             },
             {
               id: 'geo_c2',
-              q: 'En triangel har sidorna 5 cm, 6 cm och 7 cm. Bestäm det exakta värdet av cos(v) där v är den största vinkeln.',
-              options: [frac('1', '5'), frac('5', '7'), '−' + frac('1', '5'), frac('19', '35')],
+              q: 'Beräkna den exakta arean av en triangel där sidorna är 8 cm och 10 cm och den trubbiga mellanliggande vinkeln är 135°.',
+              options: [`20${sqrt('2')} cm<sup>2</sup>`, '40 cm<sup>2</sup>', `40${sqrt('2')} cm<sup>2</sup>`, '20 cm<sup>2</sup>'],
               correct: 0,
-              hint: 'Den största vinkeln ligger alltid mitt emot den längsta sidan (7 cm).',
-              explanation: '7² = 5² + 6² − 2·5·6·cos(v) ⇒ 49 = 61 − 60·cos(v) ⇒ cos(v) = 12/60 = 1/5.'
+              hint: 'Använd areasatsen A = ½ · 8 · 10 · sin(135°) och att sin(135°) = √2/2.',
+              explanation: 'A = ½ · 8 · 10 · (√2 / 2) = 40 · (√2 / 2) = 20√2 cm².'
             },
             {
               id: 'geo_c3',
-              q: 'I triangeln ABC är A = 30°, sidan a = 6 cm och sidan b = 10 cm. Hur många olika trianglar kan konstrueras med dessa mått?',
-              options: ['2 olika trianglar (både spetsig och trubbig vinkel B är möjlig)', '1 enda triangel', '0 trianglar (omöjligt)', 'Oändligt många'],
+              q: 'I en triangel ABC är A = 30°, C = 45° och sidan a = 6 cm. Bestäm sidan c exakt med sinussatsen.',
+              options: [`6${sqrt('2')} cm`, `3${sqrt('2')} cm`, `6${sqrt('3')} cm`, '12 cm'],
               correct: 0,
-              hint: 'Sinussatsen ger sin(B) = 5/6 ≈ 0,833. Kontrollera om B₂ = 180° − B₁ får plats med A = 30°!',
-              explanation: 'B₁ ≈ 56,4° och B₂ ≈ 123,6°. Eftersom 30° + 123,6° = 153,6° < 180° fungerar båda trianglarna!'
+              hint: 'Ställ upp c / sin(45°) = 6 / sin(30°) med sin(45°) = √2/2 och sin(30°) = 1/2.',
+              explanation: 'c = 6 · (√2/2) / (1/2) = 6√2 cm.'
             },
             {
               id: 'geo_c4',
-              q: 'En parallellogram har sidorna 6 cm och 9 cm samt en vinkel på 120°. Beräkna parallellogrammens area.',
+              q: 'En parallellogram har sidorna 6 cm och 9 cm samt en vinkel på 120°. Beräkna parallellogrammens exakta area.',
               options: [`27${sqrt('3')} cm<sup>2</sup>`, '54 cm<sup>2</sup>', '27 cm<sup>2</sup>', `54${sqrt('3')} cm<sup>2</sup>`],
               correct: 0,
-              hint: 'En parallellogram består av två kongruenta trianglar, så A = a · b · sin(v).',
+              hint: 'En parallellogram delas av en diagonal i två kongruenta trianglar, så A = a · b · sin(120°).',
               explanation: 'A = 6 · 9 · sin(120°) = 54 · (√3 / 2) = 27√3 cm².'
             },
             {
               id: 'geo_c5',
-              q: 'I en triangel är sidorna a = 4 cm, b = 7 cm och vinkeln C = 120°. Bestäm sidan c exakt.',
+              q: 'I en triangel är sidorna a = 4 cm, b = 7 cm och mellanliggande vinkel C = 120°. Bestäm sidan c exakt.',
               options: [`${sqrt('93')} cm`, `${sqrt('37')} cm`, `${sqrt('65')} cm`, '9 cm'],
               correct: 0,
               hint: 'Var noga med minustecknet i cos(120°) = −0,5 när du använder cosinussatsen!',
@@ -2486,11 +2502,11 @@
             },
             {
               id: 'geo_c6',
-              q: 'I triangeln ABC är A = 45°, B = 75° och sidan c = 8 cm. Beräkna sidan a exakt.',
-              options: [frac('8' + sqrt('2'), sqrt('3')), `4${sqrt('2')}`, `8${sqrt('3')}`, `4${sqrt('3')}`],
+              q: 'I en trubbig triangel är två sidor 7 cm och 10 cm och arean är 17,5 cm<sup>2</sup>. Bestäm den trubbiga mellanliggande vinkeln!',
+              options: ['150°', '30°', '120°', '135°'],
               correct: 0,
-              hint: 'Räkna ut den tredje vinkeln C först med vinkelsumman 180°!',
-              explanation: 'C = 180° − 45° − 75° = 60°. Sinussatsen ger a = 8 · sin(45°) / sin(60°) = 8√2 / √3.'
+              hint: 'Areasatsen ger sin(v) = 0,5, vilket har två lösningar: 30° och 150°. Välj den trubbiga!',
+              explanation: '17,5 = ½ · 7 · 10 · sin(v) ⇒ sin(v) = 0,5 ⇒ v = 30° eller 150°. Eftersom vinkeln är trubbig är svaret 150°.'
             },
             {
               id: 'geo_c7',
@@ -2504,19 +2520,19 @@
           A: [
             {
               id: 'geo_a1',
-              q: 'I en triangel ABC är sidorna a, b och c sådana att a<sup>2</sup> + b<sup>2</sup> − c<sup>2</sup> = ab. Bestäm vinkeln C.',
-              options: ['C = 60°', 'C = 120°', 'C = 45°', 'C = 30°'],
+              q: 'En triangel har sidorna a = 5 cm, b = 8 cm och c = 7 cm. Beräkna triangelns EXAKTA area genom att kombinera cosinussatsen och areasatsen!',
+              options: [`10${sqrt('3')} cm<sup>2</sup>`, `20${sqrt('3')} cm<sup>2</sup>`, '14 cm<sup>2</sup>', `15${sqrt('3')} cm<sup>2</sup>`],
               correct: 0,
-              hint: 'Jämför sambandet med cosinussatsen c² = a² + b² − 2ab · cos(C).',
-              explanation: 'c² = a² + b² − ab jämfört med cosinussatsen ger 2ab · cos(C) = ab ⇒ cos(C) = 0,5 ⇒ C = 60°.'
+              hint: 'Beräkna först cos(C) för vinkeln mot sidan c = 7 cm med cosinussatsen, och använd sedan areasatsen.',
+              explanation: '7² = 5² + 8² − 2·5·8·cos(C) ⇒ 49 = 89 − 80·cos(C) ⇒ cos(C) = 0,5 ⇒ C = 60°. Area = ½ · 5 · 8 · sin(60°) = 10√3 cm².'
             },
             {
               id: 'geo_a2',
-              q: 'I en fyrhörning ABCD dras diagonalen AC = 10 cm. Vinkeln BAC = 30°, AB = 8 cm, AD = 6 cm och DAC = 90°. Beräkna fyrhörningens area.',
-              options: ['50 cm<sup>2</sup>', '44 cm<sup>2</sup>', '64 cm<sup>2</sup>', '38 cm<sup>2</sup>'],
+              q: 'I triangeln ABC är A = 30°, sidan a = 6 cm och sidan b = 6' + sqrt('2') + ' cm. Vilka två värden kan vinkeln B anta (det tvetydiga fallet)?',
+              options: ['B<sub>1</sub> = 45° och B<sub>2</sub> = 135°', 'B<sub>1</sub> = 60° och B<sub>2</sub> = 120°', 'B<sub>1</sub> = 30° och B<sub>2</sub> = 150°', 'Endast B = 45°'],
               correct: 0,
-              hint: 'Dela upp fyrhörningen i två trianglar längs diagonalen AC.',
-              explanation: 'Area(ABC) = ½ · 8 · 10 · sin(30°) = 20 cm². Area(ADC) = ½ · 6 · 10 · sin(90°) = 30 cm². Summa = 50 cm².'
+              hint: 'Använd sinussatsen sin(B)/b = sin(30°)/6 och utnyttja att sin(180° − v) = sin(v).',
+              explanation: 'sin(B) = (6√2 · 0,5) / 6 = √2/2 ⇒ B₁ = 45° eller B₂ = 180° − 45° = 135°. Båda uppfyller A + B < 180°.'
             },
             {
               id: 'geo_a3',
@@ -2528,23 +2544,23 @@
             },
             {
               id: 'geo_a4',
-              q: 'I en triangel ABC gäller att sin(A) : sin(B) : sin(C) = 3 : 5 : 7. Bestäm den största vinkeln i triangeln!',
-              options: ['120°', '135°', '150°', '105°'],
+              q: 'I en triangel ABC är A = 30°, sidan a = 5 cm och sidan b = 5' + sqrt('3') + ' cm. Bestäm de två möjliga värdena på vinkeln C!',
+              options: ['C<sub>1</sub> = 90° och C<sub>2</sub> = 30°', 'C<sub>1</sub> = 60° och C<sub>2</sub> = 120°', 'C<sub>1</sub> = 105° och C<sub>2</sub> = 45°', 'Endast C = 90°'],
               correct: 0,
-              hint: 'Enligt sinussatsen kan vi sätta a = 3, b = 5 och c = 7.',
-              explanation: '7² = 3² + 5² − 2·3·5·cos(C) ⇒ cos(C) = −15/30 = −0,5 ⇒ C = 120°.'
+              hint: 'Sinussatsen ger sin(B) = √3/2 ⇒ B₁ = 60° eller B₂ = 120°. Använd därefter vinkelsumman 180°!',
+              explanation: 'För B₁ = 60° blir C₁ = 180° − 30° − 60° = 90°. För B₂ = 120° blir C₂ = 180° − 30° − 120° = 30°.'
             },
             {
               id: 'geo_a5',
-              q: 'I triangeln ABC är A = 30° och sidan b = 12 cm. För vilket intervall av längder på sidan a bildas EXAKT TVÅ olika trianglar?',
-              options: ['6 < a < 12', 'a > 12', 'a = 6', '0 < a < 6'],
+              q: 'I en triangel ABC är sidorna a, b och c sådana att a<sup>2</sup> + b<sup>2</sup> − c<sup>2</sup> = ab. Bestäm vinkeln C.',
+              options: ['C = 60°', 'C = 120°', 'C = 45°', 'C = 30°'],
               correct: 0,
-              hint: 'Höjden mot sidan c är h = b · sin(30°) = 6 cm. För två trianglar krävs h < a < b.',
-              explanation: '6 < a < 12 ger exakt två möjliga trianglar.'
+              hint: 'Skriv om sambandet till c² = a² + b² − ab och jämför med cosinussatsen c² = a² + b² − 2ab · cos(C).',
+              explanation: '2ab · cos(C) = ab ⇒ cos(C) = 0,5 ⇒ C = 60°.'
             },
             {
               id: 'geo_a6',
-              q: 'En regelbunden sexhörning (hexagon) har sidan 4 cm. Beräkna sexhörningens totala area.',
+              q: 'En regelbunden sexhörning (hexagon) har sidan 4 cm. Beräkna sexhörningens totala exakta area.',
               options: [`24${sqrt('3')} cm<sup>2</sup>`, `48${sqrt('3')} cm<sup>2</sup>`, `12${sqrt('3')} cm<sup>2</sup>`, '36 cm<sup>2</sup>'],
               correct: 0,
               hint: 'En regelbunden sexhörning består av 6 kongruenta liksidiga trianglar med sidan 4 cm.',
@@ -2552,11 +2568,11 @@
             },
             {
               id: 'geo_a7',
-              q: 'Medianen m<sub>c</sub> dras från hörnet C till mittpunkten på sidan c i en triangel med sidorna a = 6, b = 8 och c = 10. Hur lång är medianen?',
-              options: ['5 cm', '6 cm', '7 cm', '4,8 cm'],
+              q: 'I en fyrhörning ABCD dras diagonalen AC = 10 cm. Vinkeln BAC = 30°, AB = 8 cm, AD = 6 cm och DAC = 150°. Beräkna fyrhörningens area.',
+              options: ['35 cm<sup>2</sup>', '50 cm<sup>2</sup>', '20 cm<sup>2</sup>', '40 cm<sup>2</sup>'],
               correct: 0,
-              hint: 'Observera att 6² + 8² = 100 = 10², vilket betyder att triangeln är rätvinklig i C!',
-              explanation: 'I en rätvinklig triangel är medianen mot hypotenusan alltid hälften så lång som hypotenusan: 10 / 2 = 5 cm.'
+              hint: 'Dela upp fyrhörningen i två trianglar längs diagonalen AC och använd areasatsen på båda.',
+              explanation: 'Area(ABC) = ½ · 8 · 10 · sin(30°) = 20 cm². Area(ADC) = ½ · 6 · 10 · sin(150°) = 15 cm². Summa = 35 cm².'
             }
           ]
         }
@@ -4829,7 +4845,7 @@
           derivering: 'Kap 3 (Gertrud): Deriveringsregler, eˣ & tangenter',
           extrempunkter: 'Kap 4 (Sörling): Extrempunkter, f\'\'(x) & optimering',
           integraler: 'Kap 5 (Andreas): Primitiva funktioner & integraler',
-          enhetscirkeln: 'Kap 6 (Oscar): Enhetscirkeln & trig. ekvationer',
+          enhetscirkeln: 'Kap 6 (Oscar): Enhetscirkeln & exakta värden i alla 4 kvadranter',
           triangelsatser: 'Kap 7 (Felicia): Area-, sinus- & cosinussatsen'
         };
 
