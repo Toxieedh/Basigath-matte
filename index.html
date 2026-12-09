@@ -430,12 +430,12 @@
                   </div>
                   <div class="font-fantasy text-base sm:text-lg font-bold text-amber-300">Mötes- & Stridspanel</div>
                   <p class="text-xs sm:text-sm text-slate-300 mt-0.5 max-w-xl">
-                    Gå fram till någon av de sju mästarna (eller Mästare Marcus vid dojon) för att samtala och utmana dem om deras <strong>Draksigill</strong>.
+                    Gå fram till någon av de sju mästarna (eller besök havssirenen <strong>Sofia</strong> på klippan i sydväst) för att samtala och utmana dem.
                   </p>
                 </div>
               </div>
               <div class="text-xs text-slate-300 bg-slate-900/95 px-3.5 py-2.5 rounded-xl border border-amber-500/25 shrink-0">
-                💡 Klicka direkt på en mästare på kartan för att gå dit
+                💡 Klicka direkt på en mästare eller Sofia på kartan för att gå dit
               </div>
             </div>
 
@@ -452,11 +452,11 @@
                     </span>
                   </div>
 
-                  <div class="font-fantasy text-sm sm:text-base font-black text-amber-400 px-1">
+                  <div id="meeting-vs-badge" class="font-fantasy text-sm sm:text-base font-black text-amber-400 px-1">
                     VS
                   </div>
 
-                  <!-- Master / Boss Portrait Card (148px–160px tall) -->
+                  <!-- Master / Boss / Sofia Portrait Card (148px–160px tall) -->
                   <div class="flex flex-col items-center">
                     <div id="meeting-boss-avatar" class="w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-amber-400 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_20px_rgba(251,191,36,0.28)]"></div>
                     <span id="meeting-boss-short-label" class="mt-1 px-2 py-0.5 rounded bg-amber-950/90 border border-amber-500/50 text-[10px] font-bold text-amber-300 uppercase tracking-wider">
@@ -481,14 +481,19 @@
                   <p id="meeting-topic-desc" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
                     Område: Rationella uttryck, polynom & faktorsatsen
                   </p>
+                  <p id="meeting-sofia-reply" class="hidden mt-2 px-3 py-2 rounded-xl bg-teal-950/80 border border-teal-400/40 text-xs sm:text-sm text-teal-100 italic"></p>
                 </div>
               </div>
 
-              <!-- Right: Challenge / Talk Action Button -->
-              <div class="flex items-center justify-center lg:justify-end w-full lg:w-auto shrink-0">
+              <!-- Right: Challenge / Talk Action Buttons -->
+              <div id="meeting-actions-wrap" class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center justify-center lg:justify-end gap-2 w-full lg:w-auto shrink-0">
                 <button id="meeting-action-btn" type="button" onclick="window.GrillsgiathApp && window.GrillsgiathApp.interactNearby()"
                   class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105">
                   UTMANA I STRID (E) ⚔️
+                </button>
+                <button id="meeting-secondary-btn" type="button" onclick="window.GrillsgiathApp && window.GrillsgiathApp.interactSecondary()"
+                  class="hidden w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-teal-400/40 text-teal-100 font-semibold text-xs tracking-wide shadow cursor-pointer transition">
+                  Prefiero practicar con calma (Normalt läge)
                 </button>
               </div>
             </div>
@@ -612,7 +617,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
               <div>
                 <h3 class="font-fantasy text-lg font-black text-amber-950">Välj Din Stridsform (Matematik 3c)</h3>
-                <p class="text-xs text-amber-900/80">Varje fråga väljs utan upprepning ur mästarens unika frågebank!</p>
+                <p id="combat-tier-subtitle" class="text-xs text-amber-900/80">Varje fråga väljs utan upprepning ur mästarens unika frågebank!</p>
               </div>
               <span id="battle-status-pill" class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-900/15 text-amber-950 border border-amber-800/30">
                 Din tur att anfalla!
@@ -626,7 +631,7 @@
                   <span class="font-fantasy font-bold text-emerald-900 text-sm sm:text-base">⚔️ Första Formen: Snabbt Hugg</span>
                   <span class="px-2 py-0.5 rounded bg-emerald-700 text-white text-xs font-bold">E-nivå</span>
                 </div>
-                <p class="text-xs text-slate-700 mb-2">Procedurhantering och grundläggande Ma3c-begrepp (+15 MP).</p>
+                <p id="tier-e-desc" class="text-xs text-slate-700 mb-2">Procedurhantering och grundläggande Ma3c-begrepp (+15 MP).</p>
                 <div id="tier-e-dmg" class="text-xs font-bold text-emerald-800">Skada: ~35 HP</div>
               </button>
 
@@ -636,7 +641,7 @@
                   <span class="font-fantasy font-bold text-sky-950 text-sm sm:text-base">🌊 Andra Formen: Stormflöde</span>
                   <span class="px-2 py-0.5 rounded bg-sky-700 text-white text-xs font-bold">C-nivå</span>
                 </div>
-                <p class="text-xs text-slate-700 mb-2">Flerstegsanalys, metodval och samband (+25 MP).</p>
+                <p id="tier-c-desc" class="text-xs text-slate-700 mb-2">Flerstegsanalys, metodval och samband (+25 MP).</p>
                 <div id="tier-c-dmg" class="text-xs font-bold text-sky-900">Skada: ~50 HP</div>
               </button>
 
@@ -941,10 +946,16 @@
 
       <div id="teacher-achievement-status" class="mb-3 p-2.5 rounded-xl bg-slate-950 border border-amber-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
         <span class="text-amber-200 font-semibold">🏆 Status Hemliga Utmärkelsen (A-Mästaren): <strong id="teacher-pure-a-text" class="text-amber-400">0 / 8</strong></span>
-        <button id="btn-teacher-grant-pure-a" type="button"
-          class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs cursor-pointer">
-          ⭐ Lås upp A-Mästaren (8/8)
-        </button>
+        <div class="flex flex-wrap gap-2">
+          <button id="btn-teacher-toggle-strict-a" type="button"
+            class="px-3 py-1 rounded-lg bg-teal-700 hover:bg-teal-600 text-white font-bold text-xs cursor-pointer">
+            🧜‍♀️ Växla Sofias A-Utmaning
+          </button>
+          <button id="btn-teacher-grant-pure-a" type="button"
+            class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs cursor-pointer">
+            ⭐ Lås upp A-Mästaren (8/8)
+          </button>
+        </div>
       </div>
 
       <div class="mb-3">
@@ -1062,27 +1073,27 @@
         },
         {
           id: 'eldna',
-          name: 'Eldna',
-          title: 'Flammornas Arvinge',
-          file: 'hero5.png',
-          altFiles: ['eldna.png'],
-          role: 'Pyromantiker',
-          color: '#f97316',
-          hairColor: '#ea580c',
-          accentColor: '#9a3412',
-          baseHp: 110,
-          baseAtk: 15,
-          baseMag: 32,
-          signature: 'Drakeldens Inferno',
-          desc: 'Hennes flammande hår kanaliserar drakeld som bränner igenom alla försvar.'
-        }
-      ];
+      const SOFIA_BONUS_NPC = {
+        id: 'sofia',
+        isSofiaBonus: true,
+        name: 'Sofia',
+        fullTitle: 'Sofia – Serena del Mar',
+        file: 'sofia.png',
+        color: '#2dd4bf',
+        mapX: 0.11,
+        mapY: 0.85,
+        badgeText: '🧜‍♀️ Serena del Mar • Bonusutmaning',
+        pillText: '🌊 Reto Supremo (Nivel A)',
+        promptText: '”¡Saludos, aspirante de Grillsgiath! El mar no forja navegantes en aguas tranquilas; solo la disciplina y la práctica constante conducen a la verdadera excelencia. ¿Te atreves a afrontar todas las pruebas únicamente en el nivel más difícil (Nivel A) para demostrar tu valía?”',
+        acceptReply: '”Muy bien. Demuestra tu temple. Que la constancia guíe cada uno de tus cálculos en el nivel más alto.”',
+        declineReply: '”Comprendo. Recuerda que la práctica diaria convierte lo difícil en natural. Vuelve cuando estés listo para el desafío supremo.”'
+      };
 
       const MARCUS_WISDOM_QUOTES = [
         '”Koncentrationen är nyckeln till både drakflygning och derivatan. Andas lugnt, kontrollera definitionsmängden och låt varje steg flöda naturligt!”',
         '”Kom ihåg mitt gyllene råd i Matematik 3c: Deriverar du en sträcka får du hastighet – integrerar du hastigheten får du tillbaka sträckan!”',
         '”De gamla rullarna i biblioteket viskar om en hemlig krona för den ryttare som vågar möta varje prövning på dess allra brantaste stig...”',
-        '”Du bestämmer själv din väg över Grillsgiath! Utmana de sju mästarna i precis den ordning du vill – när alla sju Draksigill är samlade väntar den yttersta prövningen!”',
+        '”Har du hälsat på Sofia nere på klippan i havet? Hon talar endast spanska och ställer hårda krav på den som vill pröva sig på A-nivå!”',
         '”Fastnar du på en C- eller A-uppgift? Öppna formelbladet och rita en skiss över kurvan eller enhetscirkeln. En tydlig figur är halva lösningen!”'
       ];
 
@@ -2590,6 +2601,8 @@
         outerTheme: 'stjarnkarta',
         completedChapters: [],
         pureABosses: {},
+        strictAMode: false,
+        sofiaLastReply: '',
         unlockedGear: [],
         xp: 0,
         betrayalTriggered: false,
@@ -2628,6 +2641,7 @@
             outerTheme: state.outerTheme,
             completedChapters: state.completedChapters,
             pureABosses: state.pureABosses,
+            strictAMode: state.strictAMode,
             unlockedGear: state.unlockedGear,
             xp: state.xp,
             betrayalTriggered: state.betrayalTriggered,
@@ -2668,6 +2682,9 @@
             });
             state.pureABosses = cleanPureA;
           }
+          if (typeof parsed.strictAMode === 'boolean') {
+            state.strictAMode = parsed.strictAMode;
+          }
           if (Array.isArray(parsed.unlockedGear)) {
             state.unlockedGear = parsed.unlockedGear.filter(g => typeof g === 'string');
           }
@@ -2696,6 +2713,8 @@
       function resetAllProgressData() {
         state.completedChapters = [];
         state.pureABosses = {};
+        state.strictAMode = false;
+        state.sofiaLastReply = '';
         state.unlockedGear = [];
         state.xp = 0;
         state.betrayalTriggered = false;
@@ -3112,6 +3131,35 @@
       }
 
       function createCharacterSvgDataUri(name, primaryColor, isBoss = false) {
+        if (name === 'Sofia') {
+          const sofiaSvg = `
+            <svg xmlns="http://www.w3.org/2000/svg" width="140" height="170" viewBox="0 0 140 170">
+              <defs>
+                <linearGradient id="seaBg" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0f293a"/>
+                  <stop offset="100%" stop-color="#06121c"/>
+                </linearGradient>
+                <linearGradient id="cloak" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#134e4a"/>
+                  <stop offset="100%" stop-color="#0f766e"/>
+                </linearGradient>
+              </defs>
+              <rect x="6" y="6" width="128" height="158" rx="18" fill="url(#seaBg)" stroke="#2dd4bf" stroke-width="4"/>
+              <path d="M22 148 Q70 132 118 148 L124 160 L16 160 Z" fill="#334155"/>
+              <path d="M36 144 Q42 84 70 80 Q98 84 104 144 Z" fill="url(#cloak)" stroke="#99f6e4" stroke-width="2"/>
+              <path d="M54 80 L70 92 L86 80 L82 72 L58 72 Z" fill="#115e59" stroke="#cbd5e1" stroke-width="1.5"/>
+              <circle cx="70" cy="88" r="5" fill="#f8fafc" stroke="#0f766e" stroke-width="1.5"/>
+              <circle cx="70" cy="52" r="20" fill="#fde68a" stroke="#0f172a" stroke-width="2.5"/>
+              <path d="M48 52 Q50 24 70 24 Q90 24 92 52 Q86 38 70 38 Q54 38 48 52 Z" fill="#1e1b18"/>
+              <circle cx="88" cy="36" r="4" fill="#f1f5f9"/>
+              <rect x="46" y="106" width="48" height="22" rx="4" fill="#78350f" stroke="#d97706" stroke-width="2"/>
+              <rect x="16" y="134" width="108" height="22" rx="8" fill="#042f2e" stroke="#2dd4bf" stroke-width="2"/>
+              <text x="70" y="149" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="#ccfbf1">🧜‍♀️ Sofia</text>
+            </svg>
+          `.trim();
+          return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sofiaSvg);
+        }
+
         const heroMeta = HEROES.find(h => h.name === name);
         const hairColor = heroMeta ? heroMeta.hairColor : (isBoss ? '#312e81' : '#fde047');
         const accent = heroMeta ? heroMeta.accentColor : '#0f172a';
@@ -3171,6 +3219,7 @@
           ...heroFiles,
           ...CHAPTERS.map(c => c.bossFile),
           ...CHAPTERS.map(c => c.arenaFile),
+          SOFIA_BONUS_NPC.file,
           'worldmap.png',
           'bg_stjarnkarta.jpg',
           'bg_krigsbord.png',
@@ -3225,6 +3274,9 @@
       };
 
       function getEntityMapCoords(ch) {
+        if (ch.isSofiaBonus) {
+          return { x: ch.mapX, y: ch.mapY };
+        }
         if (ch.isFinalBoss && !isWorldInStormMode()) {
           return { x: ch.mentorMapX, y: ch.mentorMapY };
         }
@@ -3241,11 +3293,12 @@
           const clickX = (e.clientX - rect.left) / rect.width;
           const clickY = (e.clientY - rect.top) / rect.height;
 
-          for (const ch of CHAPTERS) {
-            const pos = getEntityMapCoords(ch);
+          const allMapEntities = [...CHAPTERS, SOFIA_BONUS_NPC];
+          for (const ent of allMapEntities) {
+            const pos = getEntityMapCoords(ent);
             if (Math.hypot(clickX - pos.x, clickY - pos.y) < 0.065) {
               overworld.targetX = pos.x;
-              overworld.targetY = Math.min(0.92, pos.y + 0.045);
+              overworld.targetY = ent.isSofiaBonus ? Math.max(0.15, pos.y - 0.04) : Math.min(0.92, pos.y + 0.045);
               return;
             }
           }
@@ -3326,12 +3379,14 @@
         if (!title || !desc) return;
 
         if (stormMode) {
-          title.innerHTML = '⚡ STORM OVER GRILLSGIATH ⚡';
+          title.innerHTML = state.strictAMode ? '⚡ STORM OVER GRILLSGIATH (⭐ A-LÄGE) ⚡' : '⚡ STORM OVER GRILLSGIATH ⚡';
           title.className = 'font-fantasy font-bold text-rose-400';
           desc.innerHTML = 'Gå till <strong>Stormtemplet</strong> på bergets topp och stoppa Mästare Marcus!';
         } else {
           const count = getDefeatedMastersCount();
-          title.innerHTML = `🐉 Grillsgiaths Övärld (${count}/7 Draksigill)`;
+          title.innerHTML = state.strictAMode
+            ? `🐉 Grillsgiaths Övärld (${count}/7 • ⭐ A-Utmaning)`
+            : `🐉 Grillsgiaths Övärld (${count}/7 Draksigill)`;
           title.className = 'font-fantasy font-bold text-amber-300';
           desc.innerHTML = 'Styr med <strong>WASD / Piltangenter</strong> eller <strong>klicka</strong> på kartan.';
         }
@@ -3446,16 +3501,20 @@
 
         let closest = null;
         let minDist = 0.085;
-        for (const ch of CHAPTERS) {
-          const pos = getEntityMapCoords(ch);
+        const allMapEntities = [...CHAPTERS, SOFIA_BONUS_NPC];
+        for (const ent of allMapEntities) {
+          const pos = getEntityMapCoords(ent);
           const d = Math.hypot(overworld.playerX - pos.x, overworld.playerY - pos.y);
           if (d < minDist) {
             minDist = d;
-            closest = ch;
+            closest = ent;
           }
         }
 
         if (closest !== overworld.nearbyEntity) {
+          if (!closest || !closest.isSofiaBonus) {
+            state.sofiaLastReply = '';
+          }
           overworld.nearbyEntity = closest;
           updateExternalMeetingPanel(closest);
         }
@@ -3493,9 +3552,50 @@
           heroLabelEl.textContent = hero.name;
         }
 
+        const vsBadgeEl = document.getElementById('meeting-vs-badge');
         const bossAvatarEl = document.getElementById('meeting-boss-avatar');
         const bossShortLabelEl = document.getElementById('meeting-boss-short-label');
         const btn = document.getElementById('meeting-action-btn');
+        const secBtn = document.getElementById('meeting-secondary-btn');
+        const sofiaReplyEl = document.getElementById('meeting-sofia-reply');
+
+        if (vsBadgeEl) vsBadgeEl.textContent = ch.isSofiaBonus ? '💬' : 'VS';
+        if (secBtn) secBtn.classList.add('hidden');
+        if (sofiaReplyEl) sofiaReplyEl.classList.add('hidden');
+
+        // BONUS CHARACTER: SOFIA (SERENA DEL MAR)
+        if (ch.isSofiaBonus) {
+          panel.className = 'bg-gradient-to-r from-slate-950 via-teal-950/50 to-slate-950 backdrop-blur-md border-2 border-teal-400 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all';
+          if (bossAvatarEl) {
+            bossAvatarEl.className = 'w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-teal-950 to-slate-950 border-2 border-teal-300 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_24px_rgba(45,212,191,0.35)]';
+            bossAvatarEl.innerHTML = renderCharacterVisual(ch.file, ch.name, ch.color, 'h-full w-auto object-contain character-shadow', true);
+          }
+          if (bossShortLabelEl) bossShortLabelEl.textContent = 'Sofia';
+          document.getElementById('meeting-chapter-badge').textContent = state.strictAMode
+            ? '🧜‍♀️ Serena del Mar • ⭐ Enbart A-nivå aktivt'
+            : ch.badgeText;
+          document.getElementById('meeting-seal-badge').textContent = ch.pillText;
+          document.getElementById('meeting-boss-name').textContent = ch.fullTitle;
+          document.getElementById('meeting-topic-desc').textContent = ch.promptText;
+
+          if (sofiaReplyEl && state.sofiaLastReply) {
+            sofiaReplyEl.textContent = state.sofiaLastReply;
+            sofiaReplyEl.classList.remove('hidden');
+          }
+
+          btn.className = 'w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-teal-400 via-emerald-400 to-amber-300 hover:from-teal-300 hover:to-amber-200 text-slate-950 font-fantasy font-black text-xs sm:text-sm tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105';
+          btn.textContent = state.strictAMode
+            ? '⭐ Reto Nivel A Activo (Enbart A-nivå)'
+            : '¡Sí, acepto el reto! (Enbart A-uppgifter)';
+
+          if (secBtn) {
+            secBtn.classList.remove('hidden');
+            secBtn.textContent = state.strictAMode
+              ? 'Volver al modo normal (Återgå till normalt läge)'
+              : 'Prefiero practicar con calma (Normalt läge)';
+          }
+          return;
+        }
 
         if (ch.isFinalBoss && !isWorldInStormMode()) {
           const count = getDefeatedMastersCount();
@@ -3516,7 +3616,7 @@
 
         const isDone = state.completedChapters.includes(ch.id);
         const isPureA = state.pureABosses[String(ch.id)] === true;
-        const secretRevealed = getPureABossCount() > 0;
+        const secretRevealed = getPureABossCount() > 0 || state.strictAMode;
 
         panel.className = ch.isFinalBoss
           ? 'bg-rose-950/85 backdrop-blur-md border-2 border-rose-500 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all'
@@ -3547,9 +3647,33 @@
           : ch.isFinalBoss ? 'STOPPA FÖRRÄDAREN (E) ⚡' : 'UTMANA I STRID (E) ⚔️';
       }
 
+      function acceptSofiaChallenge() {
+        playSfx('victory');
+        state.strictAMode = true;
+        state.sofiaLastReply = SOFIA_BONUS_NPC.acceptReply;
+        saveProgress();
+        updateGlobalHud();
+        updateOverworldStatusHeader();
+        updateExternalMeetingPanel(SOFIA_BONUS_NPC);
+      }
+
+      function declineSofiaChallenge() {
+        playSfx('click');
+        state.strictAMode = false;
+        state.sofiaLastReply = SOFIA_BONUS_NPC.declineReply;
+        saveProgress();
+        updateGlobalHud();
+        updateOverworldStatusHeader();
+        updateExternalMeetingPanel(SOFIA_BONUS_NPC);
+      }
+
       function interactNearbyEntity() {
         if (!overworld.nearbyEntity) return;
         const ch = overworld.nearbyEntity;
+        if (ch.isSofiaBonus) {
+          acceptSofiaChallenge();
+          return;
+        }
         if (ch.isFinalBoss && !isWorldInStormMode()) {
           openMentorModal();
           return;
@@ -3644,294 +3768,67 @@
           ctx.restore();
         });
 
-        CHAPTERS.forEach(ch => {
-          const pos = getEntityMapCoords(ch);
-          const bx = pos.x * w;
-          const by = pos.y * h;
-          const isMentorMode = ch.isFinalBoss && !stormMode;
-          const isDone = state.completedChapters.includes(ch.id);
-          const isPureA = state.pureABosses[String(ch.id)] === true;
-          const isNearby = overworld.nearbyEntity && overworld.nearbyEntity.id === ch.id;
+        // Draw Bonus Character: Sofia on her sea rock in the southwest ocean
+        {
+          const sx = SOFIA_BONUS_NPC.mapX * w;
+          const sy = SOFIA_BONUS_NPC.mapY * h;
+          const isSofiaNearby = overworld.nearbyEntity && overworld.nearbyEntity.id === 'sofia';
+          const sofiaBob = Math.sin(now * 0.0035) * 2.5;
 
+          // Sea rock beneath Sofia
           ctx.save();
-          ctx.globalAlpha = 1;
           ctx.beginPath();
-          ctx.ellipse(bx, by + 17, isNearby ? 33 : 25, isNearby ? 15 : 11, 0, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(6, 8, 14, 0.88)';
+          ctx.ellipse(sx, sy + 18, isSofiaNearby ? 36 : 29, isSofiaNearby ? 15 : 12, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#1e293b';
           ctx.fill();
-          ctx.strokeStyle = isMentorMode ? '#fde047' : isDone ? '#34d399' : ch.isFinalBoss ? '#fb7185' : '#f59e0b';
-          ctx.lineWidth = isNearby ? 3.5 : 2.5;
+          ctx.strokeStyle = isSofiaNearby ? '#2dd4bf' : '#38bdf8';
+          ctx.lineWidth = isSofiaNearby ? 3 : 2;
           ctx.stroke();
           ctx.restore();
 
-          const bossImg = loadedImages[ch.bossFile];
-          const bob = Math.sin(now * 0.004 + ch.id) * 2.5;
-          if (bossImg) {
-            const spriteH = ch.isFinalBoss ? 78 : 66;
-            const aspect = bossImg.width / bossImg.height || 0.75;
+          const sofiaImg = loadedImages[SOFIA_BONUS_NPC.file];
+          if (sofiaImg) {
+            const spriteH = 66;
+            const aspect = sofiaImg.width / sofiaImg.height || 0.85;
             const spriteW = spriteH * aspect;
             ctx.save();
-            ctx.globalAlpha = 1;
             ctx.imageSmoothingEnabled = false;
             ctx.shadowColor = 'rgba(0, 0, 0, 0.92)';
             ctx.shadowBlur = 6;
             ctx.shadowOffsetY = 3;
             ctx.drawImage(
-              bossImg,
-              Math.round(bx - spriteW / 2),
-              Math.round(by - spriteH + 16 + bob),
+              sofiaImg,
+              Math.round(sx - spriteW / 2),
+              Math.round(sy - spriteH + 15 + sofiaBob),
               Math.round(spriteW),
               Math.round(spriteH)
             );
             ctx.restore();
           } else {
-            drawCrispMapToken(ctx, bx, by - 14 + bob, ch.bossName.slice(0, 2).toUpperCase(), isMentorMode ? '#d97706' : ch.bossColor, isMentorMode ? '#fef08a' : '#ffffff');
+            drawCrispMapToken(ctx, sx, sy - 14 + sofiaBob, 'SO', '#0f766e', '#ccfbf1');
           }
 
-          const label = isMentorMode
-            ? `💬 Mästare Marcus (${getDefeatedMastersCount()}/7)`
-            : `${isPureA ? '⭐ ' : isDone ? '✓ ' : ch.isFinalBoss ? '⚡ ' : ''}${ch.bossName}`;
+          const sofiaTag = state.strictAMode ? '🧜‍♀️ Sofia (⭐ Nivel A)' : '🧜‍♀️ Sofia (Español)';
           ctx.save();
-          ctx.globalAlpha = 1;
-          ctx.font = 'bold 11px Inter, sans-serif';
-          const textW = ctx.measureText(label).width + 14;
-          const pillY = Math.round(by - (ch.isFinalBoss ? 72 : 60));
-          ctx.fillStyle = '#090b12';
+          ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
+          const sTextW = ctx.measureText(sofiaTag).width + 14;
+          const sPillY = Math.round(sy - 60);
+          ctx.fillStyle = '#042f2e';
           ctx.beginPath();
           if (ctx.roundRect) {
-            ctx.roundRect(Math.round(bx - textW / 2), pillY, Math.round(textW), 18, 6);
+            ctx.roundRect(Math.round(sx - sTextW / 2), sPillY, Math.round(sTextW), 18, 6);
           } else {
-            ctx.rect(Math.round(bx - textW / 2), pillY, Math.round(textW), 18);
+            ctx.rect(Math.round(sx - sTextW / 2), sPillY, Math.round(sTextW), 18);
           }
           ctx.fill();
-          ctx.strokeStyle = isMentorMode ? '#facc15' : isDone ? '#10b981' : ch.isFinalBoss ? '#f43f5e' : '#f59e0b';
+          ctx.strokeStyle = '#2dd4bf';
           ctx.lineWidth = 1.5;
           ctx.stroke();
-
-          ctx.fillStyle = isMentorMode ? '#fef08a' : isDone ? '#6ee7b7' : ch.isFinalBoss ? '#fda4af' : '#fef3c7';
+          ctx.fillStyle = '#99f6e4';
           ctx.textAlign = 'center';
-          ctx.fillText(label, Math.round(bx), pillY + 13);
+          ctx.fillText(sofiaTag, Math.round(sx), sPillY + 13);
           ctx.restore();
-        });
-
-        const hero = getSelectedHero();
-        const px = overworld.playerX * w;
-        const py = overworld.playerY * h;
-        const walkBob = Math.abs(Math.sin(overworld.walkCycle)) * 4;
-
-        ctx.save();
-        ctx.globalAlpha = 1;
-        ctx.beginPath();
-        ctx.ellipse(px, py + 17, 22, 9, 0, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(6, 8, 14, 0.88)';
-        ctx.fill();
-        ctx.strokeStyle = '#34d399';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.restore();
-
-        const heroImg = loadedImages[hero.file];
-        if (heroImg) {
-          const spriteH = 74;
-          const aspect = heroImg.width / heroImg.height || 0.75;
-          const spriteW = spriteH * aspect;
-          ctx.save();
-          ctx.globalAlpha = 1;
-          ctx.imageSmoothingEnabled = false;
-          ctx.shadowColor = 'rgba(0, 0, 0, 0.92)';
-          ctx.shadowBlur = 6;
-          ctx.shadowOffsetY = 3;
-          ctx.translate(Math.round(px), Math.round(py + 16 - walkBob));
-          if (overworld.facingLeft) ctx.scale(-1, 1);
-          ctx.drawImage(
-            heroImg,
-            Math.round(-spriteW / 2),
-            Math.round(-spriteH),
-            Math.round(spriteW),
-            Math.round(spriteH)
-          );
-          ctx.restore();
-        } else {
-          drawCrispMapToken(ctx, px, py - 14 - walkBob, hero.name.slice(0, 2).toUpperCase(), hero.color, '#090b12');
         }
-
-        ctx.save();
-        ctx.globalAlpha = 1;
-        ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
-        const pTag = `🐉 ${hero.name}`;
-        const pW = ctx.measureText(pTag).width + 12;
-        const pTagY = Math.round(py - 70 - walkBob);
-        ctx.fillStyle = '#064e3b';
-        ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(Math.round(px - pW / 2), pTagY, Math.round(pW), 17, 6);
-        } else {
-          ctx.rect(Math.round(px - pW / 2), pTagY, Math.round(pW), 17);
-        }
-        ctx.fill();
-        ctx.strokeStyle = '#34d399';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-        ctx.fillStyle = '#a7f3d0';
-        ctx.textAlign = 'center';
-        ctx.fillText(pTag, Math.round(px), pTagY + 12);
-        ctx.restore();
-
-        if (overworld.worldFlashAlpha > 0) {
-          ctx.save();
-          ctx.fillStyle = `rgba(186, 230, 253, ${overworld.worldFlashAlpha})`;
-          ctx.fillRect(0, 0, w, h);
-          ctx.restore();
-          overworld.worldFlashAlpha = Math.max(0, overworld.worldFlashAlpha - 0.035);
-        }
-
-        for (let i = overworld.worldLightningBolts.length - 1; i >= 0; i--) {
-          const bolt = overworld.worldLightningBolts[i];
-          ctx.save();
-          ctx.beginPath();
-          ctx.moveTo(bolt.segments[0].x, bolt.segments[0].y);
-          for (let j = 1; j < bolt.segments.length; j++) {
-            ctx.lineTo(bolt.segments[j].x, bolt.segments[j].y);
-          }
-          ctx.strokeStyle = `rgba(56, 189, 248, ${bolt.alpha * 0.85})`;
-          ctx.lineWidth = bolt.width * 4;
-          ctx.shadowColor = '#38bdf8';
-          ctx.shadowBlur = 20;
-          ctx.stroke();
-
-          ctx.strokeStyle = `rgba(255, 255, 255, ${bolt.alpha})`;
-          ctx.lineWidth = bolt.width;
-          ctx.stroke();
-
-          if (bolt.branch) {
-            ctx.beginPath();
-            ctx.moveTo(bolt.branch[0].x, bolt.branch[0].y);
-            for (let j = 1; j < bolt.branch.length; j++) {
-              ctx.lineTo(bolt.branch[j].x, bolt.branch[j].y);
-            }
-            ctx.lineWidth = bolt.width * 0.6;
-            ctx.stroke();
-          }
-          ctx.restore();
-
-          bolt.alpha -= 0.055;
-          if (bolt.alpha <= 0) overworld.worldLightningBolts.splice(i, 1);
-        }
-      }
-
-      function drawCrispMapToken(ctx, x, y, initials, bgColor, textColor) {
-        ctx.save();
-        ctx.globalAlpha = 1;
-        ctx.beginPath();
-        ctx.arc(Math.round(x), Math.round(y), 20, 0, Math.PI * 2);
-        ctx.fillStyle = bgColor;
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#090b12';
-        ctx.stroke();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = '#fde047';
-        ctx.stroke();
-
-        ctx.fillStyle = textColor;
-        ctx.font = '900 12px Cinzel, serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(initials, Math.round(x), Math.round(y + 4));
-        ctx.restore();
-      }
-
-      function drawAnimatedUkiyoeWaves(ctx, w, h, now, stormMode) {
-        const waveSpeed = stormMode ? 0.0048 : 0.002;
-        const waveAmp = stormMode ? 9 : 4.5;
-        ctx.save();
-        ctx.strokeStyle = stormMode ? 'rgba(186, 230, 253, 0.36)' : 'rgba(224, 242, 254, 0.24)';
-        ctx.lineWidth = stormMode ? 2.4 : 1.6;
-
-        const waveSpots = [
-          [0.08, 0.18], [0.16, 0.12], [0.88, 0.16], [0.92, 0.55],
-          [0.07, 0.52], [0.11, 0.88], [0.86, 0.86], [0.74, 0.92],
-          [0.28, 0.93], [0.93, 0.72]
-        ];
-
-        waveSpots.forEach(([sx, sy], idx) => {
-          const ox = Math.sin(now * waveSpeed + idx * 1.3) * waveAmp * 1.6;
-          const oy = Math.cos(now * waveSpeed + idx) * waveAmp;
-          const cx = sx * w + ox;
-          const cy = sy * h + oy;
-
-          ctx.beginPath();
-          ctx.moveTo(cx - 22, cy);
-          ctx.quadraticCurveTo(cx - 10, cy - 6 - (stormMode ? 3 : 0), cx, cy);
-          ctx.quadraticCurveTo(cx + 10, cy - 6 - (stormMode ? 3 : 0), cx + 22, cy);
-          ctx.stroke();
-        });
-        ctx.restore();
-      }
-
-      function drawProceduralIslandMap(ctx, w, h, stormMode) {
-        const seaGrad = ctx.createLinearGradient(0, 0, 0, h);
-        seaGrad.addColorStop(0, stormMode ? '#0b1324' : '#162836');
-        seaGrad.addColorStop(0.5, stormMode ? '#162238' : '#254356');
-        seaGrad.addColorStop(1, '#0f1b26');
-        ctx.fillStyle = seaGrad;
-        ctx.fillRect(0, 0, w, h);
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.moveTo(w * 0.10, h * 0.78);
-        ctx.quadraticCurveTo(w * 0.08, h * 0.42, w * 0.22, h * 0.28);
-        ctx.quadraticCurveTo(w * 0.42, h * 0.12, w * 0.52, h * 0.12);
-        ctx.quadraticCurveTo(w * 0.78, h * 0.16, w * 0.88, h * 0.34);
-        ctx.quadraticCurveTo(w * 0.92, h * 0.65, w * 0.84, h * 0.84);
-        ctx.quadraticCurveTo(w * 0.52, h * 0.93, w * 0.10, h * 0.78);
-        ctx.closePath();
-
-        ctx.lineWidth = 10;
-        ctx.strokeStyle = '#0f172a';
-        ctx.stroke();
-
-        const landGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, 40, w * 0.5, h * 0.5, w * 0.5);
-        landGrad.addColorStop(0, '#4d6b47');
-        landGrad.addColorStop(0.65, '#375238');
-        landGrad.addColorStop(1, '#263a2a');
-        ctx.fillStyle = landGrad;
-        ctx.fill();
-        ctx.restore();
-
-        ctx.fillStyle = 'rgba(168, 85, 247, 0.42)';
-        ctx.beginPath();
-        ctx.ellipse(w * 0.21, h * 0.72, 68, 42, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#451a03';
-        ctx.beginPath();
-        ctx.moveTo(w * 0.52, h * 0.52);
-        ctx.lineTo(w * 0.60, h * 0.35);
-        ctx.lineTo(w * 0.68, h * 0.52);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#334155';
-        ctx.beginPath();
-        ctx.moveTo(w * 0.41, h * 0.25);
-        ctx.lineTo(w * 0.50, h * 0.11);
-        ctx.lineTo(w * 0.59, h * 0.25);
-        ctx.closePath();
-        ctx.fill();
-      }
-
-      // =========================================================================
-      // 8. UI RENDERING (DRAKSIGILL RACK, HERO CARDS, CHAPTER CARDS, MENTOR)
-      // =========================================================================
-      function getSelectedHero() {
-        return HEROES.find(h => h.id === state.selectedHeroId) || HEROES[0];
-      }
-
-      function getComputedHeroStats() {
-        const hero = getSelectedHero();
-        let bonusAtk = 0;
-        let bonusMag = 0;
-        let bonusHp = 0;
 
         CHAPTERS.forEach(ch => {
           if (state.unlockedGear.includes(ch.gear.id)) {
@@ -3963,7 +3860,7 @@
         if (gearEl) gearEl.textContent = String(state.unlockedGear.length);
         if (sideSeals) sideSeals.textContent = `${count}/7`;
 
-        // Secret Achievement Sidebar Logic: Vague hint at 0/8, revealed at 1+/8
+        // Secret Achievement Sidebar Logic: Vague hint at 0/8 (unless Sofia's A-challenge is active), revealed at 1+/8
         const headerEl = document.getElementById('achievement-sidebar-header');
         const sidePureA = document.getElementById('sidebar-pure-a-counter');
         const hintBox = document.getElementById('achievement-secret-hint-box');
@@ -3972,7 +3869,7 @@
         const barPureA = document.getElementById('achievement-pure-a-bar');
         const titlePureA = document.getElementById('achievement-pure-a-title');
 
-        if (pureACount === 0) {
+        if (pureACount === 0 && !state.strictAMode) {
           if (headerEl) {
             headerEl.textContent = '✦ Dold Runa';
             headerEl.className = 'font-fantasy text-xs font-bold uppercase tracking-wider text-slate-400';
@@ -3985,7 +3882,7 @@
           if (revealedBox) revealedBox.classList.add('hidden');
         } else {
           if (headerEl) {
-            headerEl.textContent = '🏆 Hemlig Utmärkelse';
+            headerEl.textContent = state.strictAMode ? '⭐ Sofias A-Utmaning' : '🏆 Hemlig Utmärkelse';
             headerEl.className = 'font-fantasy text-xs font-bold uppercase tracking-wider text-amber-400';
           }
           if (sidePureA) {
@@ -4449,10 +4346,44 @@
         document.getElementById('attack-tier-selector').classList.remove('hidden');
         document.getElementById('question-box').classList.add('hidden');
         document.getElementById('feedback-box').classList.add('hidden');
-        document.getElementById('battle-status-pill').textContent = 'Välj nästa stridsform!';
+
+        const btnE = document.getElementById('btn-tier-e');
+        const btnC = document.getElementById('btn-tier-c');
+        const descE = document.getElementById('tier-e-desc');
+        const descC = document.getElementById('tier-c-desc');
+        const subEl = document.getElementById('combat-tier-subtitle');
+
+        if (state.strictAMode) {
+          if (btnE) {
+            btnE.disabled = true;
+            btnE.className = 'p-3.5 rounded-xl bg-slate-200/75 border-2 border-slate-400/60 text-left opacity-60 cursor-not-allowed';
+          }
+          if (btnC) {
+            btnC.disabled = true;
+            btnC.className = 'p-3.5 rounded-xl bg-slate-200/75 border-2 border-slate-400/60 text-left opacity-60 cursor-not-allowed';
+          }
+          if (descE) descE.textContent = '🔒 Låst av Sofias spanska utmaning (Enbart Nivel A).';
+          if (descC) descC.textContent = '🔒 Låst av Sofias spanska utmaning (Enbart Nivel A).';
+          if (subEl) subEl.textContent = '🧜‍♀️ Sofias A-Utmaning är aktiv: Endast A-nivå är tillgänglig!';
+          document.getElementById('battle-status-pill').textContent = '⭐ Endast A-nivå (Sofias reto)!';
+        } else {
+          if (btnE) {
+            btnE.disabled = false;
+            btnE.className = 'p-3.5 rounded-xl bg-white/85 hover:bg-white border-2 border-emerald-700/60 hover:border-emerald-600 text-left transition shadow-sm hover:shadow-md cursor-pointer';
+          }
+          if (btnC) {
+            btnC.disabled = false;
+            btnC.className = 'p-3.5 rounded-xl bg-white/85 hover:bg-white border-2 border-sky-700/60 hover:border-sky-600 text-left transition shadow-sm hover:shadow-md cursor-pointer';
+          }
+          if (descE) descE.textContent = 'Procedurhantering och grundläggande Ma3c-begrepp (+15 MP).';
+          if (descC) descC.textContent = 'Flerstegsanalys, metodval och samband (+25 MP).';
+          if (subEl) subEl.textContent = 'Varje fråga väljs utan upprepning ur mästarens unika frågebank!';
+          document.getElementById('battle-status-pill').textContent = 'Välj nästa stridsform!';
+        }
       }
 
       function selectAttackTier(tier) {
+        if (state.strictAMode && tier !== 'A') return;
         playSfx('click');
         state.currentTier = tier;
 
@@ -4957,6 +4888,11 @@
         interactNearby() {
           interactNearbyEntity();
         },
+        interactSecondary() {
+          if (overworld.nearbyEntity && overworld.nearbyEntity.isSofiaBonus) {
+            declineSofiaChallenge();
+          }
+        },
         openMentor() {
           openMentorModal();
         },
@@ -5079,6 +5015,18 @@
           playSfx('victory');
           showSecretAchievementModal(true, 8);
         });
+
+        const toggleStrictBtn = document.getElementById('btn-teacher-toggle-strict-a');
+        if (toggleStrictBtn) {
+          toggleStrictBtn.addEventListener('click', () => {
+            state.strictAMode = !state.strictAMode;
+            saveProgress();
+            updateGlobalHud();
+            updateOverworldStatusHeader();
+            updateExternalMeetingPanel(overworld.nearbyEntity);
+            document.getElementById('teacher-dashboard-modal').classList.add('hidden');
+          });
+        }
 
         document.getElementById('btn-teacher-reset').addEventListener('click', () => {
           resetAllProgressData();
