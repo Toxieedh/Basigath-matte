@@ -3478,42 +3478,6 @@
 
         overworld.staticCacheKey = key;
       }
-          };
-          img.src = getImageSrc(file);
-        });
-      }
-
-      // =========================================================================
-      // 7. 2D OVERWORLD ENGINE (SOLID SPRITES, NO LINES, EXTERNAL MEETING PANEL)
-      // =========================================================================
-      const overworld = {
-        animId: null,
-        playerX: 0.51,
-        playerY: 0.85,
-        targetX: null,
-        targetY: null,
-        facingLeft: false,
-        walkCycle: 0,
-        keys: {},
-        dpad: { up: false, down: false, left: false, right: false },
-        nearbyEntity: null,
-        wisteriaPetals: Array.from({ length: 28 }, () => ({
-          x: 0.08 + Math.random() * 0.25,
-          y: 0.56 + Math.random() * 0.26,
-          r: 1.8 + Math.random() * 2.2,
-          speed: 0.0005 + Math.random() * 0.0007,
-          phase: Math.random() * Math.PI * 2
-        })),
-        sakuraPetals: Array.from({ length: 30 }, () => ({
-          x: 0.45 + Math.random() * 0.26,
-          y: 0.65 + Math.random() * 0.28,
-          r: 2 + Math.random() * 2.4,
-          speed: 0.0006 + Math.random() * 0.0009,
-          phase: Math.random() * Math.PI * 2
-        })),
-        stormBolts: [],
-        lastRenderedMeetingId: null
-      };
 
       function getActiveOverworldEntities() {
         const storm = isWorldInStormMode();
@@ -4003,8 +3967,6 @@
         ctx.restore();
       }
 
-      function drawOverworldScene(ctx, w, h) {
-        const now = Date.now();
       function drawOverworldScene(ctx, w, h, dpr = 1) {
         const now = Date.now();
         const storm = isWorldInStormMode();
