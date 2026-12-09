@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basgiath: De Sju Sigillen & Mästarens Svek – Matematik 1c Fortsättning</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #06080d;
+      color: #e2e8f0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+    .fantasy-font {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+    .gold-border {
+      border: 2px solid #b48a1e;
+      box-shadow: 0 0 24px rgba(180, 138, 30, 0.22), inset 0 0 18px rgba(0, 0, 0, 0.65);
+    }
+    .aq-btn {
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+    .aq-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+    .aq-btn:active {
+      transform: translateY(1px);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .sprite-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #070a12;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #b48a1e;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== TOPP-HUD ==================== -->
+  <header class="sticky top-0 z-30 bg-gradient-to-b from-slate-950 via-slate-900/95 to-slate-950/95 border-b-2 border-amber-600/80 shadow-2xl px-3 py-2">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Logotyp & Titel -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-800 border-2 border-amber-200 flex items-center justify-center text-xl shadow-lg">
+          🐉
+        </div>
+        <div>
+          <h1 class="fantasy-font text-sm sm:text-base font-black text-amber-300 leading-tight">
+            Basgiath: De Sju Sigillen &amp; Mästarens Svek
+          </h1>
+          <p id="hud-subtitle" class="text-[11px] text-slate-400">
+            Matematik 1c Fortsättning (Gy25) • E–A
+          </p>
+        </div>
+      </div>
+
+      <!-- Status & Verktygsknappar -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- HP-mätare -->
+        <div class="bg-slate-900/90 border border-slate-700 rounded-xl px-2.5 py-1.5 flex items-center gap-2 text-xs font-bold">
+          <span class="text-rose-400">HP</span>
+          <div class="w-16 sm:w-20 h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-950">
+            <div id="hud-hp-bar" class="h-full bg-gradient-to-r from-rose-600 to-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+          </div>
+          <span id="hud-hp-text" class="font-mono text-slate-200">100/100</span>
+        </div>
+
+        <!-- Nivå & Sigill -->
+        <div class="bg-slate-900/90 border border-slate-700 rounded-xl px-2.5 py-1.5 flex items-center gap-2 text-xs font-bold">
+          <span id="hud-level" class="text-amber-300">Nivå 1</span>
+          <span class="text-slate-600">|</span>
+          <span id="hud-sigils" class="font-mono text-sky-400">Sigill: 0/7</span>
+        </div>
+
+        <button type="button" onclick="openHeroSwitchModal()" class="aq-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs font-semibold px-2.5 py-1.5 rounded-xl">
+          🎭 Hjälte
+        </button>
+        <button type="button" onclick="openMapModal()" class="aq-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-xs font-semibold px-2.5 py-1.5 rounded-xl">
+          🗺️ Karta
+        </button>
+        <button type="button" onclick="openModal('formula-modal')" class="aq-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sky-300 text-xs font-semibold px-2.5 py-1.5 rounded-xl">
+          📖 Formelblad
+        </button>
+        <button type="button" onclick="openImageLoaderModal()" class="aq-btn bg-slate-800 hover:bg-slate-700 border border-amber-500/60 text-amber-200 text-xs font-semibold px-2.5 py-1.5 rounded-xl" title="Ladda in dina lokala PNG-filer direkt i webbläsaren">
+          🖼️ Bilder (<span id="loaded-sprites-count">0</span>/13)
+        </button>
+        <button type="button" onclick="openModal('teacher-modal')" class="aq-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-semibold px-2.5 py-1.5 rounded-xl">
+          🔑 Lärare
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HUVUDYTA ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-2 sm:px-4 py-3 flex flex-col">
+    <div class="relative rounded-2xl overflow-hidden gold-border bg-slate-950 shadow-2xl">
+      <!-- Huvudcanvas (2.5D Värld & AdventureQuest Stridsarena) -->
+      <canvas id="gameCanvas" width="1040" height="585"></canvas>
+
+      <!-- ==================== STARTSKÄRM & HJÄLTEVÄLJARE ==================== -->
+      <div id="start-screen" class="absolute inset-0 z-20 bg-gradient-to-b from-slate-950/95 via-slate-900/95 to-slate-950/98 overflow-y-auto p-4 sm:p-6 flex flex-col items-center justify-between">
+        <div class="text-center max-w-4xl mx-auto">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider mb-2">
+            ⚔️ Komplett 2D Fantasy-RPG för Matematik 1c Fortsättning (Gy25)
+          </div>
+          <h2 class="fantasy-font text-2xl sm:text-4xl font-black text-amber-300 drop-shadow-lg">
+            Välj Din Kadett i Basgiath
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+            Mästare <strong class="text-amber-300">Marcus</strong> kallar samman akademicirkelns främsta kadetter: <em>"Erövra de sju sigillen från våra sju väktare genom att bemästra hela Matematik 1c Fortsättning – och stig sedan upp till Toppaltaret för ert slutliga prov!"</em>
+          </p>
+        </div>
+
+        <!-- 5 Valbara hjältar -->
+        <div id="hero-select-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 w-full max-w-6xl my-4"></div>
+
+        <!-- Startknapp & Bildstatus -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 pb-2">
+          <button type="button" onclick="startAdventure()" class="aq-btn bg-gradient-to-b from-amber-300 via-amber-400 to-amber-600 border-2 border-amber-100 text-slate-950 font-black text-sm sm:text-base px-8 py-3 rounded-xl shadow-xl">
+            ⚔️ Starta Äventyret med <span id="selected-hero-label">Stella</span>
+          </button>
+          <button type="button" onclick="openImageLoaderModal()" class="aq-btn bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold px-4 py-3 rounded-xl">
+            🖼️ Testa lokala PNG-bilder utan GitHub
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== DIALOGRUTA PÅ VÄRLDSKARTAN ==================== -->
+      <div id="world-dialog" class="hidden absolute left-3 right-3 bottom-3 z-15 bg-gradient-to-b from-slate-900/95 to-slate-950/98 border-2 border-amber-500 rounded-2xl p-3.5 sm:p-4 shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
+        <div id="dialog-portrait-wrap" class="w-16 h-20 sm:w-20 sm:h-24 rounded-xl bg-slate-800/90 border border-amber-400/50 flex-shrink-0 overflow-hidden flex items-center justify-center"></div>
+        <div class="flex-1 min-w-0">
+          <div id="dialog-tag" class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Karaktär</div>
+          <h3 id="dialog-title" class="fantasy-font text-base sm:text-lg font-bold text-amber-300">Titel</h3>
+          <p id="dialog-body" class="text-xs sm:text-sm text-slate-200 mt-1 leading-relaxed"></p>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-center flex-shrink-0">
+          <button type="button" id="dialog-action-btn" class="hidden aq-btn bg-gradient-to-b from-amber-300 to-amber-600 border border-amber-100 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg">
+            ⚔️ Gå in i Strid
+          </button>
+          <button type="button" onclick="closeWorldDialog()" class="aq-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl">
+            Stäng
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== ADVENTUREQUEST STRIDSPANEL ==================== -->
+      <div id="battle-panel" class="hidden absolute left-3 right-3 bottom-3 z-16 bg-gradient-to-b from-slate-900/95 to-slate-950/98 border-2 border-amber-500 rounded-2xl p-3 sm:p-4 shadow-2xl">
+        <!-- Fas 1: Välj attacknivå -->
+        <div id="battle-menu">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2 mb-2.5">
+            <div>
+              <div id="battle-zone-label" class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Zon 1 • Rationella uttryck</div>
+              <div id="battle-versus-label" class="fantasy-font text-sm sm:text-base font-black text-amber-300">Stella vs Carina</div>
+            </div>
+            <div id="battle-feedback" class="text-xs sm:text-sm text-amber-100 bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-1.5 max-w-2xl">
+              Välj betygsnivå på din attack! Högre nivå ger kraftigare magisk skada.
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+            <button type="button" onclick="chooseAttackTier('E')" class="aq-btn bg-gradient-to-b from-emerald-400 to-emerald-700 border-2 border-emerald-200 text-slate-950 rounded-xl p-2.5 text-left shadow-md">
+              <div class="font-black text-xs sm:text-sm">🗡️ Grundhugg (Nivå E)</div>
+              <div class="text-[11px] font-semibold opacity-90">25 Skada • Basbegrepp</div>
+            </button>
+            <button type="button" onclick="chooseAttackTier('C')" class="aq-btn bg-gradient-to-b from-sky-400 to-sky-700 border-2 border-sky-200 text-slate-950 rounded-xl p-2.5 text-left shadow-md">
+              <div class="font-black text-xs sm:text-sm">⚡ Runbesvärjelse (Nivå C)</div>
+              <div class="text-[11px] font-semibold opacity-90">45 Skada • Metod &amp; Resonemang</div>
+            </button>
+            <button type="button" onclick="chooseAttackTier('A')" class="aq-btn bg-gradient-to-b from-rose-500 to-rose-800 border-2 border-rose-200 text-white rounded-xl p-2.5 text-left shadow-md">
+              <div class="font-black text-xs sm:text-sm">🔥 Drakens Vrede (Nivå A)</div>
+              <div class="text-[11px] font-semibold opacity-95">75 Skada • Komplex problemlösning</div>
+            </button>
+            <div class="flex flex-col gap-1.5">
+              <button type="button" onclick="chooseAttackTier('HEAL')" class="aq-btn bg-slate-800 hover:bg-slate-700 border border-emerald-500/70 text-emerald-300 font-bold text-xs px-3 py-1.5 rounded-xl text-left">
+                🧪 Läkedryck (+35 HP • E-fråga)
+              </button>
+              <button type="button" onclick="retreatFromBattle()" class="aq-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-semibold text-xs px-3 py-1.5 rounded-xl text-left">
+                🏃 Retirera till kartan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fas 2: Mattefråga -->
+        <div id="battle-question" class="hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2 mb-2">
+            <span id="bq-badge" class="text-xs font-black px-3 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/40">
+              Nivå C • 45 Skada
+            </span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="openModal('formula-modal')" class="aq-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sky-300 text-xs font-semibold px-3 py-1 rounded-lg">
+                📖 Formelblad
+              </button>
+              <button type="button" onclick="backToBattleMenu()" class="aq-btn bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-semibold px-3 py-1 rounded-lg">
+                ← Byt attack
+              </button>
+            </div>
+          </div>
+          <div id="bq-prompt" class="text-xs sm:text-sm font-bold text-white leading-relaxed mb-2.5"></div>
+          <div id="bq-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== STYRKONTROLLER UNDER SPELPLANEN ==================== -->
+    <div class="mt-2.5 bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span>🎮 <strong>Rörelse:</strong> Piltangenter / WASD eller <strong>klicka på kartan</strong></span>
+        <span>⚔️ <strong>Interagera:</strong> Gå fram till en väktare, kista eller Mästare Marcus (eller tryck <strong>Mellanslag</strong>)</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" class="bg-slate-800 hover:bg-slate-700 active:bg-amber-600 border border-slate-600 text-white font-bold px-3.5 py-2 rounded-xl"
+          onmousedown="setDpad('left',true)" onmouseup="setDpad('left',false)" onmouseleave="setDpad('left',false)"
+          ontouchstart="setDpad('left',true)" ontouchend="setDpad('left',false)">◀</button>
+        <button type="button" class="bg-slate-800 hover:bg-slate-700 active:bg-amber-600 border border-slate-600 text-white font-bold px-3.5 py-2 rounded-xl"
+          onmousedown="setDpad('up',true)" onmouseup="setDpad('up',false)" onmouseleave="setDpad('up',false)"
+          ontouchstart="setDpad('up',true)" ontouchend="setDpad('up',false)">▲</button>
+        <button type="button" class="bg-slate-800 hover:bg-slate-700 active:bg-amber-600 border border-slate-600 text-white font-bold px-3.5 py-2 rounded-xl"
+          onmousedown="setDpad('down',true)" onmouseup="setDpad('down',false)" onmouseleave="setDpad('down',false)"
+          ontouchstart="setDpad('down',true)" ontouchend="setDpad('down',false)">▼</button>
+        <button type="button" class="bg-slate-800 hover:bg-slate-700 active:bg-amber-600 border border-slate-600 text-white font-bold px-3.5 py-2 rounded-xl"
+          onmousedown="setDpad('right',true)" onmouseup="setDpad('right',false)" onmouseleave="setDpad('right',false)"
+          ontouchstart="setDpad('right',true)" ontouchend="setDpad('right',false)">▶</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL: BYT HJÄLTE ==================== -->
+  <div id="hero-switch-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto p-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <h3 class="fantasy-font text-lg font-bold text-amber-300">🎭 Välj Spelbar Hjälte</h3>
+        <button type="button" onclick="closeModal('hero-switch-modal')" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-xl">✕ Stäng</button>
+      </div>
+      <div id="modal-hero-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VÄRLDSKARTA & SNABBRESA ==================== -->
+  <div id="map-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <div>
+          <h3 class="fantasy-font text-lg font-bold text-amber-300">🗺️ Basgiaths Provinser – Karta &amp; Snabbresa</h3>
+          <p class="text-xs text-slate-400">Besegra alla 7 väktare för att låsa upp slutstriden mot Mästare Marcus på Toppaltaret.</p>
+        </div>
+        <button type="button" onclick="closeModal('map-modal')" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-xl">✕ Stäng</button>
+      </div>
+      <div id="map-zones-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FORMELBLAD (MA1C FORTSÄTTNING) ==================== -->
+  <div id="formula-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <h3 class="fantasy-font text-lg font-bold text-amber-300">📖 Formelblad – Matematik 1c Fortsättning (Gy25)</h3>
+        <button type="button" onclick="closeModal('formula-modal')" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-xl">✕ Stäng</button>
+      </div>
+      <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-bold text-amber-300 mb-1">1. Algebra, Kvadreringsregler &amp; Rationella uttryck (Carina)</div>
+          <p class="text-slate-300">• (a + b)² = a² + 2ab + b² &nbsp;|&nbsp; (a − b)² = a² − 2ab + b² &nbsp;|&nbsp; (a + b)(a − b) = a² − b²</p>
+          <p class="text-slate-300">• pq-formeln: x² + px + q = 0 ⇒ x = −p/2 ± √((p/2)² − q)</p>
+          <p class="text-slate-300">• Rationella uttryck är odefinierade när nämnaren = 0. Endast hela faktorer får förkortas.</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-bold text-sky-300 mb-1">2. Gränsvärden, Derivata &amp; Deriveringsregler (Bengan &amp; Gertrud)</div>
+          <p class="text-slate-300">• Derivatans definition: f'(a) = lim<sub>h→0</sub> (f(a + h) − f(a)) / h</p>
+          <p class="text-slate-300">• D(xⁿ) = n·xⁿ⁻¹ &nbsp;|&nbsp; D(eᵏˣ) = k·eᵏˣ &nbsp;|&nbsp; D(aˣ) = aˣ · ln a &nbsp;|&nbsp; D(1/x) = −1/x² &nbsp;|&nbsp; D(√x) = 1/(2√x)</p>
+          <p class="text-slate-300">• Tangentens ekvation i punkten (a, f(a)): y − f(a) = f'(a)·(x − a)</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-bold text-amber-400 mb-1">3. Extrempunkter, Teckenschema &amp; Andraderivatan (Sörling)</div>
+          <p class="text-slate-300">• Extrempunkt kräver f'(a) = 0 (eller ändpunkt/odifferentierbar punkt).</p>
+          <p class="text-slate-300">• f'(a) = 0 och f''(a) &lt; 0 ⇒ Lokalt maximum &nbsp;|&nbsp; f'(a) = 0 och f''(a) &gt; 0 ⇒ Lokalt minimum</p>
+          <p class="text-slate-300">• Om f'(a) = 0 och derivatan har samma tecken före och efter a ⇒ Terrasspunkt.</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-bold text-emerald-300 mb-1">4. Primitiva funktioner &amp; Integraler (Andreas &amp; Oscar)</div>
+          <p class="text-slate-300">• Primitiv till xⁿ (n ≠ −1): F(x) = xⁿ⁺¹/(n + 1) + C &nbsp;|&nbsp; Primitiv till eᵏˣ: F(x) = eᵏˣ/k + C</p>
+          <p class="text-slate-300">• Integralkalkylens fundamentalsats: ∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)</p>
+          <p class="text-slate-300">• Area mellan kurvor: A = ∫<sub>a</sub><sup>b</sup> (överfunktion − underfunktion) dx</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+          <div class="font-bold text-rose-300 mb-1">5. Trigonometri &amp; Enhetscirkeln (Felicia)</div>
+          <p class="text-slate-300">• Areasatsen: T = ½·a·b·sin C &nbsp;|&nbsp; Sinussatsen: sin A / a = sin B / b &nbsp;|&nbsp; Cosinussatsen: a² = b² + c² − 2bc·cos A</p>
+          <p class="text-slate-300">• Enhetscirkeln: sin(180° − v) = sin v &nbsp;|&nbsp; cos(180° − v) = −cos v &nbsp;|&nbsp; cos(360° − v) = cos v</p>
+          <p class="text-slate-300">• Exakta värden: sin 30° = cos 60° = 1/2; &nbsp;sin 45° = cos 45° = √2/2; &nbsp;sin 60° = cos 30° = √3/2</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BILDUPPLADDNING / GITHUB-STATUS ==================== -->
+  <div id="image-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <div>
+          <h3 class="fantasy-font text-lg font-bold text-amber-300">🖼️ Karaktärsbilder (GitHub Pages &amp; Lokal Uppladdning)</h3>
+          <p class="text-xs text-slate-300 mt-0.5">
+            På <strong>GitHub Pages</strong> laddas alla 13 PNG-filer automatiskt från rotmappen. Här i webbläsaren kan du även markera och ladda in dina sparade PNG-filer direkt!
+          </p>
+        </div>
+        <button type="button" onclick="closeModal('image-modal')" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-xl">✕ Stäng</button>
+      </div>
+
+      <div class="bg-slate-950 border border-amber-500/40 rounded-xl p-3.5 mb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="text-xs text-slate-300">
+          <strong class="text-amber-300">Snabbval:</strong> Markera alla dina sparade bildfiler samtidigt (<code class="text-sky-300">stella.png</code>, <code class="text-sky-300">nils.png</code>, ..., <code class="text-sky-300">marcus.png</code>) så matchar spelet filnamnen automatiskt!
+        </div>
+        <label class="aq-btn cursor-pointer bg-gradient-to-b from-amber-300 to-amber-600 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow-md flex-shrink-0">
+          📂 Välj PNG-filer från datorn
+          <input type="file" accept="image/*" multiple class="hidden" onchange="handleBulkImageUpload(event)" />
+        </label>
+      </div>
+
+      <div id="image-status-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LÄRARLÄGE (PIN 180) ==================== -->
+  <div id="teacher-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <h3 class="fantasy-font text-lg font-bold text-amber-300">🔑 Lärarläge – Facit &amp; Snabbkontroll (PIN: 180)</h3>
+        <button type="button" onclick="closeModal('teacher-modal')" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold px-3 py-1.5 rounded-xl">✕ Stäng</button>
+      </div>
+      <div id="teacher-auth">
+        <p class="text-xs sm:text-sm text-slate-300 mb-3">Ange lärarkoden (<strong class="text-amber-300">180</strong>) för att visa komplett facit för alla 48 uppgifter samt snabbtesta slutstriden mot Mästare Marcus:</p>
+        <div class="flex items-center gap-2 max-w-xs">
+          <input type="password" id="teacher-pin-input" placeholder="180" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white font-mono w-full focus:outline-none focus:border-amber-400" />
+          <button type="button" onclick="verifyTeacherPin()" class="aq-btn bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl">Lås upp</button>
+        </div>
+        <p id="teacher-pin-error" class="hidden text-xs text-rose-400 mt-2">Fel PIN-kod. Ange 180.</p>
+      </div>
+
+      <div id="teacher-content" class="hidden">
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" onclick="teacherUnlockSevenSeals()" class="aq-btn bg-amber-400 text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl">
+            🏆 Lås upp alla 7 Sigill (Aktivera Mästare Marcus svek)
+          </button>
+          <button type="button" onclick="teacherHealFull()" class="aq-btn bg-emerald-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl">
+            💚 Återställ 100 HP
+          </button>
+          <button type="button" onclick="resetSaveProgress()" class="aq-btn bg-rose-900/80 border border-rose-500 text-rose-100 font-bold text-xs px-3.5 py-2 rounded-xl">
+            🔄 Nollställ sparad framgång
+          </button>
+        </div>
+        <div id="teacher-answer-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SPELMOTOR (JAVASCRIPT) ==================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const WORLD_W = 1920;
+      const WORLD_H = 1280;
+
+      // ==================== 1. KARAKTÄRS- & SPRITEDEFINITIONER (13 PNG-FILER) ====================
+      const HEROES = {
+        stella: {
+          id: "stella",
+          file: "stella.png",
+          name: "Stella",
+          title: "Den tuffe",
+          badge: "🗡️",
+          accent: "#38bdf8",
+          glow: "rgba(56, 189, 248, 0.45)",
+          ultimate: "Stormklingans Dom",
+          desc: "Tuff blond krigare med stridsfläta, isblå mantel och runristat bredsvärd."
+        },
+        nils: {
+          id: "nils",
+          file: "nils.png",
+          name: "Nils",
+          title: "Den arkaniske",
+          badge: "✨",
+          accent: "#34d399",
+          glow: "rgba(52, 211, 153, 0.45)",
+          ultimate: "Smaragdstavens Flod",
+          desc: "Axellångt sandfärgat vågigt hår, kristallstav och grön arkan energi."
+        },
+        felix: {
+          id: "felix",
+          file: "felix.png",
+          name: "Felix",
+          title: "Den orubblige",
+          badge: "🪓",
+          accent: "#fbbf24",
+          glow: "rgba(251, 191, 36, 0.45)",
+          ultimate: "Titans Runyxa",
+          desc: "Lång & muskulös kämpe med mittbena, tung plåtrustning och stor runyxa."
+        },
+        viggo: {
+          id: "viggo",
+          file: "viggo.png",
+          name: "Viggo",
+          title: "Den fyndige",
+          badge: "🏹",
+          accent: "#a78bfa",
+          glow: "rgba(167, 139, 250, 0.45)",
+          ultimate: "Skuggpilens Precision",
+          desc: "Rufsigt kastanjebrunt hår, snedställt leende, pilbåge och dubbla rundolkar."
+        },
+        eldna: {
+          id: "eldna",
+          file: "eldna.png",
+          name: "Eldna",
+          title: "Eldväverskan",
+          badge: "🔥",
+          accent: "#f97316",
+          glow: "rgba(249, 115, 22, 0.5)",
+          ultimate: "Fenixflammans Vrede",
+          desc: "Levande flammande eldhår, obsidianrustning och brinnande runsvärd."
+        }
+      };
+
+      const BOSS_DEFS = [
+        {
+          id: 1,
+          key: "carina",
+          file: "carina.png",
+          name: "Carina",
+          role: "Sigill I • Borggårdens Besvärjerska",
+          chapter: 1,
+          zoneName: "1. Borggården",
+          topic: "Rationella uttryck & Polynomdivision",
+          x: 360,
+          y: 290,
+          maxHp: 100,
+          hp: 100,
+          color: "#a855f7",
+          intro: "Carina höjer sin lila kristallstav: 'Endast hela faktorer får förkortas på min borggård! Bevisa att du kan hantera definitionsmängder och polynomdivision för att vinna Sigill I.'"
+        },
+        {
+          id: 2,
+          key: "bengan",
+          file: "bengan.png",
+          name: "Bengan",
+          role: "Sigill II • Arkivets Krigsveteran",
+          chapter: 2,
+          zoneName: "2. Arkivet",
+          topic: "Gränsvärden & Derivatans definition",
+          x: 840,
+          y: 250,
+          maxHp: 110,
+          hp: 110,
+          color: "#f59e0b",
+          intro: "Bengan slår sin spikklubba i skölden: 'Låt h gå mot noll utan att darra! Visa att du behärskar ändringskvoter och derivatans h-definition för att ta Sigill II.'"
+        },
+        {
+          id: 3,
+          key: "gertrud",
+          file: "gertrud.png",
+          name: "Gertrud",
+          role: "Sigill III • Örtträdgårdens Uråldriga Druid",
+          chapter: 3,
+          zoneName: "3. Örtträdgården",
+          topic: "Deriveringsregler & Tangentens ekvation",
+          x: 1320,
+          y: 260,
+          maxHp: 120,
+          hp: 120,
+          color: "#22c55e",
+          intro: "Gertrud lyfter sin glödande lykta: 'Varje växt växer med sin egen förändringshastighet. Derivera potenser, eᵏˣ och rötter – och bestäm tangentens lutning för Sigill III!'"
+        },
+        {
+          id: 4,
+          key: "sorling",
+          file: "sorling.png",
+          name: "Sörling",
+          role: "Sigill IV • Träningsringens Svarte Riddare",
+          chapter: 4,
+          zoneName: "4. Träningsringen",
+          topic: "Extrempunkter, Teckenschema & Grafer",
+          x: 1640,
+          y: 590,
+          maxHp: 130,
+          hp: 130,
+          color: "#38bdf8",
+          intro: "Sörling drar sitt runsvärd: 'En krigare måste skilja lokala toppar från terrasspunkter! Använd andraderivatan och teckenschemat för att erövra Sigill IV.'"
+        },
+        {
+          id: 5,
+          key: "andreas",
+          file: "andreas.png",
+          name: "Andreas",
+          role: "Sigill V • Skuggvalvets Lönnmördare",
+          chapter: 5,
+          zoneName: "5. Skuggvalvet",
+          topic: "Primitiva funktioner & Villkor F(a) = b",
+          x: 1360,
+          y: 980,
+          maxHp: 140,
+          hp: 140,
+          color: "#94a3b8",
+          intro: "Andreas glider fram ur skuggorna med dubbla dolkar: 'Kan du gå baklänges från derivatan till den primitiva funktionen och bestämma konstanten C? Visa det för Sigill V!'"
+        },
+        {
+          id: 6,
+          key: "oscar",
+          file: "oscar.png",
+          name: "Oscar",
+          role: "Sigill VI • Drakbergets Åskjätte",
+          chapter: 6,
+          zoneName: "6. Drakberget",
+          topic: "Bestämda integraler & Areaberäkning",
+          x: 840,
+          y: 1010,
+          maxHp: 155,
+          hp: 155,
+          color: "#0ea5e9",
+          intro: "Blixtar sprakar kring Oscars runhammare: 'Beräkna den exakta arean under och mellan kurvorna med bestämda integraler om du vill förtjäna Sigill VI!'"
+        },
+        {
+          id: 7,
+          key: "felicia",
+          file: "felicia.png",
+          name: "Felicia",
+          role: "Sigill VII • Stormkrönets Bågskytt",
+          chapter: 7,
+          zoneName: "7. Stormkrönet",
+          topic: "Trigonometri & Enhetscirkeln",
+          x: 340,
+          y: 960,
+          maxHp: 165,
+          hp: 165,
+          color: "#f97316",
+          intro: "Felicia spänner sin blixtrande drakbensbåge, hennes orangea hår fladdrar i stormen: 'Mina pilar följer enhetscirkeln och triangelsatserna. Akta dig för sinussatsens två fall i kampen om Sigill VII!'"
+        },
+        {
+          id: 8,
+          key: "marcus",
+          file: "marcus.png",
+          name: "Mästare Marcus",
+          role: "SLUTBOSS • Mästarens Svek vid Toppaltaret",
+          chapter: 8,
+          zoneName: "8. Toppaltaret",
+          topic: "Slutprov: Hela Matematik 1c Fortsättning (E–A)",
+          x: 960,
+          y: 620,
+          maxHp: 210,
+          hp: 210,
+          color: "#eab308",
+          isFinalBoss: true,
+          intro: "Mästare Marcus vänder sig om i sin guld- och purpurrustning, medan runsvärdet flammar upp: 'Ni gjorde grovjobbet åt mig, kadetter! Med alla sju sigillen samlade tar jag nu Basgiaths kraft för mig själv – om ni inte kan besegra er egen mästare i hela Matematik 1c Fortsättning!'"
+        }
+      ];
+
+      const ZONES = [
+        { id: 1, name: "1. Borggården", topic: "Rationella uttryck & Polynomdivision", x: 90, y: 90, w: 460, h: 370, color: "#a855f7", spawnX: 200, spawnY: 310 },
+        { id: 2, name: "2. Arkivet", topic: "Gränsvärden & Derivatans definition", x: 610, y: 80, w: 460, h: 350, color: "#f59e0b", spawnX: 700, spawnY: 270 },
+        { id: 3, name: "3. Örtträdgården", topic: "Deriveringsregler & Tangent", x: 1130, y: 90, w: 460, h: 360, color: "#22c55e", spawnX: 1200, spawnY: 280 },
+        { id: 4, name: "4. Träningsringen", topic: "Extrempunkter & Teckenschema", x: 1410, y: 480, w: 440, h: 340, color: "#38bdf8", spawnX: 1490, spawnY: 620 },
+        { id: 5, name: "5. Skuggvalvet", topic: "Primitiva funktioner & Villkor", x: 1150, y: 850, w: 460, h: 350, color: "#94a3b8", spawnX: 1230, spawnY: 1010 },
+        { id: 6, name: "6. Drakberget", topic: "Bestämda integraler & Area", x: 610, y: 860, w: 470, h: 350, color: "#0ea5e9", spawnX: 700, spawnY: 1020 },
+        { id: 7, name: "7. Stormkrönet", topic: "Trigonometri & Enhetscirkeln", x: 100, y: 830, w: 450, h: 360, color: "#f97316", spawnX: 200, spawnY: 980 },
+        { id: 8, name: "8. Toppaltaret (Mästare Marcus)", topic: "Mästarens Svek • Hela Ma1c Fortsättning", x: 690, y: 470, w: 540, h: 330, color: "#eab308", spawnX: 780, spawnY: 650 }
+      ];
+
+      const CHESTS = [
+        { id: "ch1", x: 165, y: 405, opened: false, title: "Runkista: Konjugat- & Kvadreringsregler", text: "Du fann en runrulle i Borggården! Minnestips: a² − b² = (a + b)(a − b). Förkorta aldrig enskilda termer! (+25 HP & +45 XP)" },
+        { id: "ch2", x: 1015, y: 155, opened: false, title: "Runkista: Derivatans Definition", text: "Du fann en arkivrulle! Minnestips: f'(a) = lim(h→0) (f(a+h) − f(a)) / h ger tangentens lutning i x = a. (+25 HP & +45 XP)" },
+        { id: "ch3", x: 1525, y: 165, opened: false, title: "Runkista: Exponentialderivata", text: "Du fann en alkemistkista! Minnestips: D(eᵏˣ) = k·eᵏˣ och D(aˣ) = aˣ·ln a. (+25 HP & +45 XP)" },
+        { id: "ch4", x: 1785, y: 745, opened: false, title: "Runkista: Andraderivatans Tecken", text: "Du fann en rustningskista! Minnestips: f'(a)=0 och f''(a)<0 ⇒ Lokalt maximum. f''(a)>0 ⇒ Lokalt minimum. (+25 HP & +45 XP)" },
+        { id: "ch5", x: 1545, y: 1135, opened: false, title: "Runkista: Integralkonstanten C", text: "Du fann en skuggkista! Minnestips: Glöm aldrig + C vid obestämda integraler; bestäm C med villkoret F(a) = b. (+25 HP & +45 XP)" },
+        { id: "ch6", x: 1015, y: 1145, opened: false, title: "Runkista: Area Mellan Kurvor", text: "Du fann en drakskatt! Minnestips: Area = ∫ₐᵇ (överfunktion − underfunktion) dx. (+25 HP & +45 XP)" },
+        { id: "ch7", x: 160, y: 1125, opened: false, title: "Runkista: Enhetscirkeln & Två Fall", text: "Du fann en stormkista! Minnestips: sin(180° − v) = sin v. Kontrollera alltid om 180° − B₁ ryms i triangeln! (+25 HP & +45 XP)" }
+      ];
+
+      // ==================== 2. SPRITE-LADDARE (MED STÖD FÖR GITHUB PAGES & LOKAL UPLOAD) ====================
+      const SPRITES = {};
+      const SPRITE_STATUS = {};
+
+      const ALL_CHARACTER_FILES = [
+        { key: "stella", file: "stella.png", label: "Stella (Hjälte)", color: "#38bdf8" },
+        { key: "nils", file: "nils.png", label: "Nils (Hjälte)", color: "#34d399" },
+        { key: "felix", file: "felix.png", label: "Felix (Hjälte)", color: "#fbbf24" },
+        { key: "viggo", file: "viggo.png", label: "Viggo (Hjälte)", color: "#a78bfa" },
+        { key: "eldna", file: "eldna.png", label: "Eldna (Hjälte)", color: "#f97316" },
+        { key: "carina", file: "carina.png", label: "Carina (Boss 1)", color: "#a855f7" },
+        { key: "bengan", file: "bengan.png", label: "Bengan (Boss 2)", color: "#f59e0b" },
+        { key: "gertrud", file: "gertrud.png", label: "Gertrud (Boss 3)", color: "#22c55e" },
+        { key: "sorling", file: "sorling.png", label: "Sörling (Boss 4)", color: "#38bdf8" },
+        { key: "andreas", file: "andreas.png", label: "Andreas (Boss 5)", color: "#94a3b8" },
+        { key: "oscar", file: "oscar.png", label: "Oscar (Boss 6)", color: "#0ea5e9" },
+        { key: "felicia", file: "felicia.png", label: "Felicia (Boss 7)", color: "#f97316" },
+        { key: "marcus", file: "marcus.png", label: "Mästare Marcus (Slutboss)", color: "#eab308" }
+      ];
+
+      function updateSpriteCounter() {
+        const loaded = Object.values(SPRITE_STATUS).filter(Boolean).length;
+        const el = document.getElementById("loaded-sprites-count");
+        if (el) el.textContent = String(loaded);
+      }
+
+      function registerSpriteImage(key, srcUrl) {
+        const img = new Image();
+        img.onload = function () {
+          SPRITES[key] = img;
+          SPRITE_STATUS[key] = true;
+          updateSpriteCounter();
+          renderHeroCards("hero-select-grid", true);
+          renderHeroCards("modal-hero-grid", false);
+          renderImageStatusGrid();
+        };
+        img.onerror = function () {
+          SPRITE_STATUS[key] = false;
+          updateSpriteCounter();
+        };
+        img.src = srcUrl;
+      }
+
+      function preloadRootSprites() {
+        ALL_CHARACTER_FILES.forEach((item) => {
+          SPRITE_STATUS[item.key] = false;
+          registerSpriteImage(item.key, item.file);
+        });
+      }
+
+      window.handleBulkImageUpload = function (event) {
+        const files = Array.from(event.target.files || []);
+        files.forEach((file) => {
+          const clean = file.name.toLowerCase().replace(/å/g, "a").replace(/ä/g, "a").replace(/ö/g, "o");
+          const match = ALL_CHARACTER_FILES.find((item) => clean.includes(item.key));
+          if (match) {
+            const url = URL.createObjectURL(file);
+            registerSpriteImage(match.key, url);
+          }
+        });
+      };
+
+      function renderImageStatusGrid() {
+        const grid = document.getElementById("image-status-grid");
+        if (!grid) return;
+        grid.innerHTML = "";
+        ALL_CHARACTER_FILES.forEach((item) => {
+          const isLoaded = !!SPRITE_STATUS[item.key];
+          const card = document.createElement("div");
+          card.className = "bg-slate-950 border " + (isLoaded ? "border-emerald-500/70" : "border-slate-800") + " rounded-xl p-2.5 flex flex-col items-center text-center";
+          const thumbHtml = isLoaded && SPRITES[item.key]
+            ? `<img src="${SPRITES[item.key].src}" alt="${item.label}" class="w-16 h-20 object-contain mb-1.5" />`
+            : `<div class="w-16 h-20 rounded-lg bg-slate-900 border border-dashed border-slate-700 flex items-center justify-center text-xs text-slate-500 mb-1.5">Ej laddad</div>`;
+          card.innerHTML = `
+            ${thumbHtml}
+            <div class="text-xs font-bold text-slate-200">${item.label}</div>
+            <div class="text-[10px] font-mono text-amber-300">${item.file}</div>
+            <div class="text-[10px] mt-0.5 font-semibold ${isLoaded ? "text-emerald-400" : "text-slate-500"}">
+              ${isLoaded ? "✓ Redo i spelet" : "Väntar på fil"}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      // ==================== 3. KOMPLETT FRÅGEBANK (48 UPPGIFTER • MA1C FORTSÄTTNING) ====================
+      const QUESTION_BANK = {
+        1: {
+          title: "Kap 1 (Carina) • Rationella uttryck & Polynomdivision",
+          E: [
+            {
+              prompt: "För vilket värde på x är det rationella uttrycket (2x + 5) / (x − 6) inte definierat?",
+              options: ["x = 6", "x = −2,5", "x = 0", "x = −6"],
+              correct: 0,
+              explain: "Nämnaren blir noll då x − 6 = 0, alltså för x = 6."
+            },
+            {
+              prompt: "Förenkla uttrycket (x² − 36) / (x + 6) så långt som möjligt (för x ≠ −6).",
+              options: ["x − 6", "x + 6", "x² − 6", "x − 36"],
+              correct: 0,
+              explain: "Konjugatregeln ger (x + 6)(x − 6) / (x + 6) = x − 6."
+            }
+          ],
+          C: [
+            {
+              prompt: "Förenkla (x² − 16) / (x² − 8x + 16) så långt som möjligt.",
+              options: ["(x + 4) / (x − 4)", "(x − 4) / (x + 4)", "−1 / (−8x)", "1 / (x − 4)"],
+              correct: 0,
+              explain: "Täljaren: (x+4)(x−4). Nämnaren: (x−4)². Förkorta (x−4) ⇒ (x+4)/(x−4)."
+            },
+            {
+              prompt: "Skriv 4/(x − 1) − 2/(x + 1) på ett gemensamt bråkstreck och förenkla.",
+              options: ["(2x + 6) / (x² − 1)", "2 / (x² − 1)", "(2x − 6) / (x² − 1)", "(6x + 2) / (x² − 1)"],
+              correct: 0,
+              explain: "MGN är (x−1)(x+1) = x²−1. Täljaren: 4(x+1) − 2(x−1) = 4x + 4 − 2x + 2 = 2x + 6."
+            }
+          ],
+          A: [
+            {
+              prompt: "Utför polynomdivisionen (x³ − 2x² − 5x + 6) / (x − 3). Vilken kvot erhålls?",
+              options: ["x² + x − 2", "x² − 5x + 10", "x² + x + 2", "x² − x − 2"],
+              correct: 0,
+              explain: "(x − 3)(x² + x − 2) = x³ + x² − 2x − 3x² − 3x + 6 = x³ − 2x² − 5x + 6."
+            },
+            {
+              prompt: "Lös ekvationen 3x/(x − 4) + 2 = 12/(x − 4). Vilken slutsats gäller?",
+              options: [
+                "x = 4 är en falsk rot ⇒ Ekvationen saknar lösning",
+                "x = 4 är den enda giltiga lösningen",
+                "x = 4 och x = −1 är giltiga lösningar",
+                "x = 2 är en giltig lösning"
+              ],
+              correct: 0,
+              explain: "Multiplikation med (x−4) ger 3x + 2x − 8 = 12 ⇒ 5x = 20 ⇒ x = 4, vilket ger 0 i nämnaren (falsk rot)."
+            }
+          ]
+        },
+        2: {
+          title: "Kap 2 (Bengan) • Gränsvärden & Derivatans definition",
+          E: [
+            {
+              prompt: "Beräkna gränsvärdet lim(x→3) (2x² − 5).",
+              options: ["13", "31", "7", "18"],
+              correct: 0,
+              explain: "Sätt in x = 3 direkt i polynomet: 2·3² − 5 = 18 − 5 = 13."
+            },
+            {
+              prompt: "Bestäm medeländringskvoten för f(x) = x² på intervallet 1 ≤ x ≤ 4.",
+              options: ["5", "15", "3", "8"],
+              correct: 0,
+              explain: "(f(4) − f(1)) / (4 − 1) = (16 − 1) / 3 = 15 / 3 = 5."
+            }
+          ],
+          C: [
+            {
+              prompt: "Beräkna gränsvärdet lim(h→0) ((4 + h)² − 16) / h exakt.",
+              options: ["8", "4", "16", "0"],
+              correct: 0,
+              explain: "((16 + 8h + h²) − 16)/h = (8h + h²)/h = 8 + h → 8 då h → 0."
+            },
+            {
+              prompt: "Beräkna lim(x→5) (x² − 25) / (x − 5).",
+              options: ["10", "5", "0", "Odefinierat"],
+              correct: 0,
+              explain: "Faktorisera täljaren: (x+5)(x−5)/(x−5) = x + 5 → 5 + 5 = 10 då x → 5."
+            }
+          ],
+          A: [
+            {
+              prompt: "Vilket uttryck motsvarar gränsvärdet lim(h→0) (e^(2 + h) − e²) / h?",
+              options: ["Derivatan av f(x) = eˣ i punkten x = 2, dvs e²", "2·e²", "0", "e² / 2"],
+              correct: 0,
+              explain: "Enligt derivatans definition är lim(h→0) (f(a+h)−f(a))/h = f'(a) med f(x) = eˣ och a = 2 ⇒ f'(2) = e²."
+            },
+            {
+              prompt: "Bestäm konstanten k så att gränsvärdet lim(x→3) (x² + kx − 15) / (x − 3) existerar och blir 8.",
+              options: ["k = 2", "k = −2", "k = 5", "k = 8"],
+              correct: 0,
+              explain: "Täljaren måste vara 0 vid x = 3: 9 + 3k − 15 = 0 ⇒ 3k = 6 ⇒ k = 2. Då blir (x+5)(x−3)/(x−3) → 8."
+            }
+          ]
+        },
+        3: {
+          title: "Kap 3 (Gertrud) • Deriveringsregler & Tangent",
+          E: [
+            {
+              prompt: "Bestäm derivatan f'(x) om f(x) = 4x³ − 5x² + 7x − 9.",
+              options: ["12x² − 10x + 7", "12x² − 10x − 9", "4x² − 5x + 7", "12x³ − 10x² + 7x"],
+              correct: 0,
+              explain: "Derivera termvis: 4·3x² − 5·2x + 7 = 12x² − 10x + 7."
+            },
+            {
+              prompt: "Bestäm g'(x) om g(x) = 5 · e⁴ˣ.",
+              options: ["20 · e⁴ˣ", "5 · e⁴ˣ", "1,25 · e⁴ˣ", "20x · e⁴ˣ⁻¹"],
+              correct: 0,
+              explain: "Regeln D(eᵏˣ) = k·eᵏˣ ger g'(x) = 5 · 4 · e⁴ˣ = 20·e⁴ˣ."
+            }
+          ],
+          C: [
+            {
+              prompt: "Bestäm tangentens ekvation till kurvan y = x² − 3x + 4 i punkten där x = 2.",
+              options: ["y = x", "y = x + 2", "y = 4x − 6", "y = x − 2"],
+              correct: 0,
+              explain: "Punkt: y(2) = 4 − 6 + 4 = 2 ⇒ (2, 2). Lutning: y'(2) = 2(2) − 3 = 1. y − 2 = 1(x − 2) ⇒ y = x."
+            },
+            {
+              prompt: "Mängden bakterier ges av N(t) = 500 · 2ᵗ (t i timmar). Vilken är tillväxthastigheten N'(t)?",
+              options: ["500 · 2ᵗ · ln 2", "500 · t · 2ᵗ⁻¹", "1000 · 2ᵗ", "500 · 2ᵗ"],
+              correct: 0,
+              explain: "Deriveringsregeln för exponentialfunktioner med bas a ger D(aᵗ) = aᵗ · ln a."
+            }
+          ],
+          A: [
+            {
+              prompt: "För f(x) = 4/x + 6√x, beräkna det exakta värdet av f'(4).",
+              options: ["5/4", "7/4", "−1/4", "3/2"],
+              correct: 0,
+              explain: "f'(x) = −4/x² + 3/√x ⇒ f'(4) = −4/16 + 3/2 = −1/4 + 6/4 = 5/4."
+            },
+            {
+              prompt: "För vilket x-värde har kurvan y = e³ˣ − 6x en tangent med lutningen k = 3?",
+              options: ["x = (ln 3) / 3", "x = ln 3", "x = (ln 9) / 3", "x = 0"],
+              correct: 0,
+              explain: "y'(x) = 3e³ˣ − 6 = 3 ⇒ 3e³ˣ = 9 ⇒ e³ˣ = 3 ⇒ 3x = ln 3 ⇒ x = (ln 3)/3."
+            }
+          ]
+        },
+        4: {
+          title: "Kap 4 (Sörling) • Extrempunkter, Teckenschema & Grafer",
+          E: [
+            {
+              prompt: "Bestäm koordinaterna för minimipunkten till f(x) = x² − 8x + 19.",
+              options: ["(4, 3)", "(−4, 67)", "(4, 19)", "(8, 19)"],
+              correct: 0,
+              explain: "f'(x) = 2x − 8 = 0 ⇒ x = 4. f(4) = 16 − 32 + 19 = 3 ⇒ (4, 3)."
+            },
+            {
+              prompt: "Om f'(2) = 0 och andraderivatan f''(2) = −7, vilken karaktär har punkten vid x = 2?",
+              options: ["Lokalt maximum", "Lokalt minimum", "Terrasspunkt", "Lodrät asymptot"],
+              correct: 0,
+              explain: "När f'(2) = 0 och f''(2) < 0 är kurvan konkav nedåt ⇒ lokalt maximum."
+            }
+          ],
+          C: [
+            {
+              prompt: "Bestäm det största värdet funktionen f(x) = x³ − 3x på intervallet −2 ≤ x ≤ 2 antar.",
+              options: ["2", "−2", "0", "4"],
+              correct: 0,
+              explain: "f'(x) = 3x² − 3 = 0 ⇒ x = −1 (f(−1) = 2) och x = 1 (f(1) = −2). Ändpunkter: f(−2) = −2, f(2) = 2. Max = 2."
+            },
+            {
+              prompt: "Derivatan f'(x) har teckenväxlingen (+) före x = 3, (0) i x = 3 och (+) efter x = 3. Vad finns i x = 3?",
+              options: ["Terrasspunkt", "Lokalt maximum", "Lokalt minimum", "Nollställe"],
+              correct: 0,
+              explain: "Eftersom derivatan är 0 i x = 3 och har samma tecken (+ 0 +) på båda sidor är det en terrasspunkt."
+            }
+          ],
+          A: [
+            {
+              prompt: "Tredjegradsfunktionen f(x) = x³ + bx² + cx + d har en terrasspunkt i (1, 4). Bestäm b och c.",
+              options: ["b = −3 och c = 3", "b = 3 och c = 3", "b = −3 och c = −3", "b = −6 och c = 12"],
+              correct: 0,
+              explain: "I terrasspunkten gäller f''(1) = 6 + 2b = 0 ⇒ b = −3 och f'(1) = 3 + 2(−3) + c = 0 ⇒ c = 3."
+            },
+            {
+              prompt: "För vilka värden på konstanten a saknar f(x) = x³ + ax² + 12x extrempunkter?",
+              options: ["−6 < a < 6", "a > 6", "a < −6", "Endast a = 0"],
+              correct: 0,
+              explain: "f'(x) = 3x² + 2ax + 12 = 0 saknar två skilda rötter då diskriminanten (2a)² − 4·3·12 < 0 ⇒ 4a² < 144 ⇒ −6 < a < 6."
+            }
+          ]
+        },
+        5: {
+          title: "Kap 5 (Andreas) • Primitiva funktioner & Villkor",
+          E: [
+            {
+              prompt: "Vilken är en primitiv funktion F(x) till f(x) = 9x² − 6x + 4?",
+              options: ["F(x) = 3x³ − 3x² + 4x + C", "F(x) = 18x − 6 + C", "F(x) = 9x³ − 6x² + 4x + C", "F(x) = 3x³ − 6x² + 4 + C"],
+              correct: 0,
+              explain: "Integrera termvis: 9x³/3 − 6x²/2 + 4x + C = 3x³ − 3x² + 4x + C."
+            },
+            {
+              prompt: "Bestäm en primitiv funktion till f(x) = 8 · e²ˣ.",
+              options: ["F(x) = 4 · e²ˣ + C", "F(x) = 16 · e²ˣ + C", "F(x) = 8 · e²ˣ + C", "F(x) = 4 · e³ˣ + C"],
+              correct: 0,
+              explain: "F(x) = 8 · e²ˣ / 2 + C = 4·e²ˣ + C."
+            }
+          ],
+          C: [
+            {
+              prompt: "Bestäm den primitiva funktion F(x) till f(x) = 4x + 3 som uppfyller F(2) = 15. Vad blir F(0)?",
+              options: ["1", "15", "7", "−1"],
+              correct: 0,
+              explain: "F(x) = 2x² + 3x + C. F(2) = 8 + 6 + C = 15 ⇒ C = 1 ⇒ F(0) = 1."
+            },
+            {
+              prompt: "Bestäm en primitiv funktion till f(x) = 6 / x² (för x ≠ 0).",
+              options: ["F(x) = −6 / x + C", "F(x) = 6 / x + C", "F(x) = −12 / x³ + C", "F(x) = 3 / x + C"],
+              correct: 0,
+              explain: "Skriv om 6/x² = 6x⁻². Primitiv: 6x⁻¹ / (−1) + C = −6/x + C."
+            }
+          ],
+          A: [
+            {
+              prompt: "En kurvas lutning ges av f'(x) = 6x² − 2/√x och kurvan går genom (1, 5). Bestäm f(4).",
+              options: ["127", "128", "131", "63"],
+              correct: 0,
+              explain: "f(x) = 2x³ − 4√x + C. f(1) = 2 − 4 + C = 5 ⇒ C = 7. f(4) = 2(64) − 4(2) + 7 = 128 − 8 + 7 = 127."
+            },
+            {
+              prompt: "Accelerationen för en vagn är a(t) = 6t m/s². Vid t = 0 är hastigheten v(0) = 2 m/s och sträckan s(0) = 0. Bestäm s(2).",
+              options: ["12 m", "16 m", "8 m", "24 m"],
+              correct: 0,
+              explain: "v(t) = 3t² + 2 ⇒ s(t) = t³ + 2t + 0 ⇒ s(2) = 8 + 4 = 12 m."
+            }
+          ]
+        },
+        6: {
+          title: "Kap 6 (Oscar) • Bestämda integraler & Area",
+          E: [
+            {
+              prompt: "Beräkna den bestämda integralen ∫₀³ 2x dx.",
+              options: ["9", "6", "18", "3"],
+              correct: 0,
+              explain: "[x²]₀³ = 3² − 0² = 9."
+            },
+            {
+              prompt: "Beräkna ∫₁² 3x² dx.",
+              options: ["7", "8", "9", "6"],
+              correct: 0,
+              explain: "[x³]₁² = 2³ − 1³ = 8 − 1 = 7."
+            }
+          ],
+          C: [
+            {
+              prompt: "Beräkna integralen ∫₀² (6e³ˣ) dx exakt.",
+              options: ["2e⁶ − 2", "2e⁶", "6e⁶ − 6", "2e⁶ + 2"],
+              correct: 0,
+              explain: "[2e³ˣ]₀² = 2e⁶ − 2e⁰ = 2e⁶ − 2."
+            },
+            {
+              prompt: "Beräkna arean under kurvan y = 9 − x² i första kvadranten (0 ≤ x ≤ 3).",
+              options: ["18 a.e.", "27 a.e.", "9 a.e.", "13,5 a.e."],
+              correct: 0,
+              explain: "∫₀³ (9 − x²) dx = [9x − x³/3]₀³ = 27 − 9 = 18 a.e."
+            }
+          ],
+          A: [
+            {
+              prompt: "Beräkna arean av området som begränsas av parabeln y = 6x − x² och linjen y = 2x.",
+              options: ["32/3 a.e.", "16/3 a.e.", "8 a.e.", "64/3 a.e."],
+              correct: 0,
+              explain: "Skärning: 6x − x² = 2x ⇒ x = 0 och x = 4. Area = ∫₀⁴ (4x − x²) dx = [2x² − x³/3]₀⁴ = 32 − 64/3 = 32/3 a.e."
+            },
+            {
+              prompt: "Bestäm konstanten a > 0 så att ∫₀ᵃ (3x² + 2x) dx = 36.",
+              options: ["a = 3", "a = 4", "a = 2", "a = 6"],
+              correct: 0,
+              explain: "[x³ + x²]₀ᵃ = a³ + a² = 36. Prövning med a = 3: 27 + 9 = 36!"
+            }
+          ]
+        },
+        7: {
+          title: "Kap 7 (Felicia) • Trigonometri & Enhetscirkeln",
+          E: [
+            {
+              prompt: "I en triangel är a = 10 cm, b = 6 cm och vinkeln C = 30°. Beräkna triangelns area.",
+              options: ["15 cm²", "30 cm²", "60 cm²", "26 cm²"],
+              correct: 0,
+              explain: "Areasatsen: T = ½ · 10 · 6 · sin 30° = 30 · 0,5 = 15 cm²."
+            },
+            {
+              prompt: "Lös ekvationen sin v = 0,5 på intervallet 0° ≤ v ≤ 180°.",
+              options: ["v = 30° och v = 150°", "Endast v = 30°", "v = 60° och v = 120°", "v = 30° och v = 330°"],
+              correct: 0,
+              explain: "sin 30° = 0,5 och supplementvinkeln 180° − 30° = 150° ger samma sinusvärde."
+            }
+          ],
+          C: [
+            {
+              prompt: "Lös ekvationen cos v = −0,5 på hela varvet 0° ≤ v ≤ 360°.",
+              options: ["v = 120° och v = 240°", "v = 60° och v = 300°", "v = 150° och v = 210°", "v = 120° och v = 300°"],
+              correct: 0,
+              explain: "cos 60° = 0,5. Negativt cosinus ligger i Kv II (180°−60° = 120°) och Kv III (180°+60° = 240°)."
+            },
+            {
+              prompt: "I en triangel är sidorna a = 3 cm, b = 5 cm och vinkeln C = 120°. Beräkna sidan c.",
+              options: ["7 cm", "√19 cm", "√34 cm", "8 cm"],
+              correct: 0,
+              explain: "Cosinussatsen: c² = 9 + 25 − 2·3·5·cos 120° = 34 − 30·(−0,5) = 49 ⇒ c = 7 cm."
+            }
+          ],
+          A: [
+            {
+              prompt: "I en triangel är a = 8, b = 10 och vinkeln A = 40°. Vilka två vinklar B är möjliga (1 decimal)?",
+              options: [
+                "B₁ ≈ 53,5° och B₂ ≈ 126,5°",
+                "Endast B ≈ 53,5°",
+                "B₁ ≈ 30,9° och B₂ ≈ 149,1°",
+                "B₁ ≈ 64,2° och B₂ ≈ 115,8°"
+              ],
+              correct: 0,
+              explain: "Sinussatsen: sin B = 10·sin 40° / 8 ≈ 0,8035 ⇒ B₁ ≈ 53,5° och B₂ = 180° − 53,5° = 126,5° (A + B₂ = 166,5° < 180°)."
+            },
+            {
+              prompt: "Lös ekvationen sin(2x − 10°) = √3 / 2 på intervallet 0° ≤ x ≤ 180°.",
+              options: ["x = 35° och x = 65°", "x = 35° och x = 125°", "x = 20° och x = 50°", "Endast x = 35°"],
+              correct: 0,
+              explain: "2x − 10° = 60° ⇒ x = 35°, eller 2x − 10° = 120° ⇒ x = 65°."
+            }
+          ]
+        },
+        8: {
+          title: "Slutstrid (Mästare Marcus) • Hela Matematik 1c Fortsättning",
+          E: [
+            {
+              prompt: "Mästare Marcus prövar din grund: Beräkna derivatan f'(2) då f(x) = x³ − 3x + 5.",
+              options: ["9", "7", "12", "11"],
+              correct: 0,
+              explain: "f'(x) = 3x² − 3 ⇒ f'(2) = 3·4 − 3 = 9."
+            },
+            {
+              prompt: "Beräkna integralen ∫₀² (3x² + 2) dx.",
+              options: ["12", "8", "14", "10"],
+              correct: 0,
+              explain: "[x³ + 2x]₀² = (8 + 4) − 0 = 12."
+            }
+          ],
+          C: [
+            {
+              prompt: "Förenkla (x² − 4) / (x² + 4x + 4) och beräkna gränsvärdet då x → −2.",
+              options: ["Uttrycket saknar ändligt gränsvärde (går mot ±∞)", "Gränsvärdet blir 0", "Gränsvärdet blir −1", "Gränsvärdet blir 1"],
+              correct: 0,
+              explain: "(x+2)(x−2)/(x+2)² = (x−2)/(x+2). Då x → −2 går täljaren mot −4 och nämnaren mot 0 ⇒ inget ändligt gränsvärde."
+            },
+            {
+              prompt: "En triangel har sidorna 5 cm, 7 cm och 8 cm. Bestäm vinkeln mitt emot sidan 7 cm.",
+              options: ["60°", "45°", "120°", "90°"],
+              correct: 0,
+              explain: "Cosinussatsen: 7² = 5² + 8² − 2·5·8·cos B ⇒ 49 = 89 − 80·cos B ⇒ cos B = 0,5 ⇒ B = 60°."
+            }
+          ],
+          A: [
+            {
+              prompt: "Mästare Marcus ultimata utmaning: Bestäm a > 0 så att arean mellan y = a·x − x² och x-axeln blir exakt 36 a.e.",
+              options: ["a = 6", "a = 3", "a = 9", "a = 4"],
+              correct: 0,
+              explain: "Nollställen: x = 0 och x = a. ∫₀ᵃ (ax − x²) dx = [ax²/2 − x³/3]₀ᵃ = a³/6 = 36 ⇒ a³ = 216 ⇒ a = 6."
+            },
+            {
+              prompt: "Funktionen f(x) = e²ˣ − 8x + k har sitt minsta värde lika med 5. Bestäm det exakta värdet på konstanten k.",
+              options: ["k = 1 + 4·ln 4", "k = 5 + 4·ln 4", "k = 1 + 8·ln 2", "k = 3 + 2·ln 4"],
+              correct: 0,
+              explain: "f'(x) = 2e²ˣ − 8 = 0 ⇒ e²ˣ = 4 ⇒ x = (ln 4)/2. Minvärde: f((ln 4)/2) = 4 − 4·ln 4 + k = 5 ⇒ k = 1 + 4·ln 4."
+            }
+          ]
+        }
+      };
+
+      // ==================== 4. SPELTILLSTÅND & SPARNING ====================
+      const STORAGE_KEY = "basgiath_ma1c_github_v1";
+
+      const game = {
+        started: false,
+        mode: "overworld", // "overworld" | "battle"
+        selectedHero: "stella",
+        player: {
+          x: 200,
+          y: 310,
+          targetX: null,
+          targetY: null,
+          speed: 4.0,
+          facing: 1,
+          walkPhase: 0,
+          hp: 100,
+          maxHp: 100,
+          xp: 0,
+          level: 1
+        },
+        defeatedBosses: {},
+        openedChests: {},
+        betrayalSeen: false,
+        keys: { up: false, down: false, left: false, right: false },
+        dpad: { up: false, down: false, left: false, right: false },
+        interactCooldown: 0,
+        battle: {
+          boss: null,
+          action: null,
+          question: null,
+          qCursor: {},
+          playerLunge: 0,
+          bossLunge: 0,
+          playerFlash: 0,
+          bossFlash: 0,
+          hitStop: 0,
+          shake: 0,
+          screenFlash: 0,
+          fxType: null,
+          fxTimer: 0,
+          particles: [],
+          floatingTexts: []
+        },
+        time: 0
+      };
+
+      function saveProgress() {
+        try {
+          const payload = {
+            selectedHero: game.selectedHero,
+            level: game.player.level,
+            xp: game.player.xp,
+            maxHp: game.player.maxHp,
+            defeatedBosses: game.defeatedBosses,
+            openedChests: game.openedChests,
+            betrayalSeen: game.betrayalSeen
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignorera om localStorage blockeras
+        }
+      }
+
+      function loadProgress() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data.selectedHero && HEROES[data.selectedHero]) game.selectedHero = data.selectedHero;
+          if (typeof data.level === "number") game.player.level = data.level;
+          if (typeof data.xp === "number") game.player.xp = data.xp;
+          if (typeof data.maxHp === "number") {
+            game.player.maxHp = data.maxHp;
+            game.player.hp = data.maxHp;
+          }
+          if (data.defeatedBosses) game.defeatedBosses = data.defeatedBosses;
+          if (data.openedChests) {
+            game.openedChests = data.openedChests;
+            CHESTS.forEach((c) => {
+              if (game.openedChests[c.id]) c.opened = true;
+            });
+          }
+          if (data.betrayalSeen) game.betrayalSeen = true;
+        } catch (err) {
+          // Ignorera korrupt sparning
+        }
+      }
+
+      window.resetSaveProgress = function () {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {}
+        game.player.level = 1;
+        game.player.xp = 0;
+        game.player.maxHp = 100;
+        game.player.hp = 100;
+        game.defeatedBosses = {};
+        game.openedChests = {};
+        game.betrayalSeen = false;
+        CHESTS.forEach((c) => { c.opened = false; });
+        updateHud();
+        closeModal("teacher-modal");
+      };
+
+      // ==================== 5. HJÄLTEVÄLJARE & HUD ====================
+      function getSevenSealsCount() {
+        let count = 0;
+        for (let id = 1; id <= 7; id++) {
+          if (game.defeatedBosses[id]) count++;
+        }
+        return count;
+      }
+
+      function renderHeroCards(containerId, isStartScreen) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+
+        Object.values(HEROES).forEach((hero) => {
+          const isSelected = game.selectedHero === hero.id;
+          const card = document.createElement("div");
+          card.className =
+            "cursor-pointer rounded-2xl p-2.5 border-2 transition-all flex flex-col items-center text-center " +
+            (isSelected
+              ? "bg-gradient-to-b from-slate-800 to-slate-900 border-amber-400 shadow-lg shadow-amber-500/20 scale-[1.02]"
+              : "bg-slate-900/85 border-slate-700 hover:border-slate-500");
+
+          const img = SPRITES[hero.id];
+          const artHtml = img && SPRITE_STATUS[hero.id]
+            ? `<img src="${img.src}" alt="${hero.name}" class="w-28 h-32 sm:w-32 sm:h-36 object-contain sprite-float drop-shadow-[0_8px_12px_rgba(0,0,0,0.85)]" />`
+            : `<div class="w-28 h-32 sm:w-32 sm:h-36 rounded-xl bg-slate-950/90 border border-slate-700 flex flex-col items-center justify-center p-2">
+                 <div class="text-3xl mb-1">${hero.badge}</div>
+                 <div class="text-[10px] font-mono text-amber-300">${hero.file}</div>
+               </div>`;
+
+          card.innerHTML = `
+            <div class="w-full h-36 sm:h-40 rounded-xl bg-radial from-slate-800 to-slate-950 border border-slate-800 flex items-center justify-center mb-2 overflow-hidden">
+              ${artHtml}
+            </div>
+            <div class="fantasy-font font-black text-sm sm:text-base text-amber-300">${hero.badge} ${hero.name}</div>
+            <div class="text-[11px] font-bold text-sky-400 mb-1">${hero.title}</div>
+            <p class="text-[11px] text-slate-300 leading-snug">${hero.desc}</p>
+          `;
+
+          card.onclick = function () {
+            game.selectedHero = hero.id;
+            saveProgress();
+            updateHud();
+            renderHeroCards("hero-select-grid", true);
+            renderHeroCards("modal-hero-grid", false);
+            if (!isStartScreen) {
+              closeModal("hero-switch-modal");
+            }
+          };
+
+          container.appendChild(card);
+        });
+      }
+
+      function updateHud() {
+        const hero = HEROES[game.selectedHero];
+        const label = document.getElementById("selected-hero-label");
+        if (label) label.textContent = `${hero.name} (${hero.title})`;
+
+        const sub = document.getElementById("hud-subtitle");
+        if (sub) sub.textContent = `Kadett: ${hero.name} – ${hero.title} • Matematik 1c Fortsättning (Gy25)`;
+
+        const pct = Math.max(0, Math.min(100, (game.player.hp / game.player.maxHp) * 100));
+        document.getElementById("hud-hp-bar").style.width = pct + "%";
+        document.getElementById("hud-hp-text").textContent = `${game.player.hp}/${game.player.maxHp}`;
+        document.getElementById("hud-level").textContent = `Nivå ${game.player.level}`;
+
+        const sigils = getSevenSealsCount();
+        const marcusDone = !!game.defeatedBosses[8];
+        document.getElementById("hud-sigils").textContent = marcusDone
+          ? "🏆 Mästare!"
+          : `Sigill: ${sigils}/7`;
+      }
+
+      function gainXp(amount) {
+        game.player.xp += amount;
+        while (game.player.xp >= game.player.level * 100) {
+          game.player.xp -= game.player.level * 100;
+          game.player.level++;
+          game.player.maxHp += 15;
+          game.player.hp = game.player.maxHp;
+        }
+        saveProgress();
+      }
+
+      window.startAdventure = function () {
+        game.started = true;
+        document.getElementById("start-screen").classList.add("hidden");
+        updateHud();
+
+        const hero = HEROES[game.selectedHero];
+        showWorldDialog(
+          "marcus",
+          "Mästare Marcus • Akademicirkelns Ledare",
+          "Välkommen till Basgiath, " + hero.name + "!",
+          "Sju uråldriga sigill vaktas av mina sju mästare runt om i Basgiath – från Carina på Borggården till Felicia på Stormkrönet. Erövra alla sju sigill i Matematik 1c Fortsättning och återvänd sedan till mig på Toppaltaret i världens mitt!",
+          null
+        );
+      };
+
+      // ==================== 6. MODALER & DIALOGER ====================
+      window.openModal = function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("hidden");
+      };
+
+      window.closeModal = function (id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
+      };
+
+      window.openHeroSwitchModal = function () {
+        renderHeroCards("modal-hero-grid", false);
+        openModal("hero-switch-modal");
+      };
+
+      window.openImageLoaderModal = function () {
+        renderImageStatusGrid();
+        openModal("image-modal");
+      };
+
+      window.openMapModal = function () {
+        const grid = document.getElementById("map-zones-grid");
+        grid.innerHTML = "";
+        const sevenDone = getSevenSealsCount() === 7;
+
+        BOSS_DEFS.forEach((boss, idx) => {
+          const z = ZONES[idx];
+          const defeated = !!game.defeatedBosses[boss.id];
+          const locked = boss.isFinalBoss && !sevenDone;
+
+          const card = document.createElement("div");
+          card.className = "bg-slate-950 border " + (defeated ? "border-emerald-500/60" : locked ? "border-slate-800 opacity-75" : "border-slate-700") + " rounded-xl p-3 flex items-center justify-between gap-3";
+
+          const portrait = SPRITES[boss.key] && SPRITE_STATUS[boss.key]
+            ? `<img src="${SPRITES[boss.key].src}" alt="${boss.name}" class="w-12 h-14 object-contain flex-shrink-0" />`
+            : `<div class="w-12 h-14 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-lg flex-shrink-0">${boss.isFinalBoss ? "👑" : "⚔️"}</div>`;
+
+          card.innerHTML = `
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${portrait}
+              <div class="min-w-0">
+                <div class="fantasy-font font-bold text-xs sm:text-sm text-amber-300 truncate">${z.name}</div>
+                <div class="text-[11px] text-slate-300 truncate">${boss.topic}</div>
+                <div class="text-[11px] font-bold mt-0.5 ${defeated ? "text-emerald-400" : locked ? "text-amber-400" : "text-rose-300"}">
+                  ${defeated ? "✓ " + boss.name + " besegrad" : locked ? "🔒 Kräver alla 7 sigill" : "Väktare: " + boss.name}
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5 flex-shrink-0">
+              <button type="button" onclick="teleportToZone(${z.id})" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-[11px] font-bold px-2.5 py-1.5 rounded-lg">
+                Gå dit
+              </button>
+              <button type="button" ${locked ? "disabled" : ""} onclick="jumpDirectlyToBoss(${boss.id})" class="${locked ? "bg-slate-800 text-slate-500 cursor-not-allowed" : "bg-amber-400 hover:bg-amber-300 text-slate-950"} text-[11px] font-black px-2.5 py-1.5 rounded-lg">
+                ${locked ? "Låst" : "⚔️ Strid"}
+              </button>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        openModal("map-modal");
+      };
+
+      window.teleportToZone = function (zoneId) {
+        const z = ZONES.find((item) => item.id === zoneId);
+        if (!z) return;
+        if (!game.started) {
+          game.started = true;
+          document.getElementById("start-screen").classList.add("hidden");
+        }
+        game.mode = "overworld";
+        document.getElementById("battle-panel").classList.add("hidden");
+        game.player.x = z.spawnX;
+        game.player.y = z.spawnY;
+        game.player.targetX = null;
+        game.interactCooldown = 35;
+        closeModal("map-modal");
+      };
+
+      window.jumpDirectlyToBoss = function (bossId) {
+        const boss = BOSS_DEFS.find((b) => b.id === bossId);
+        if (!boss) return;
+        if (boss.isFinalBoss && getSevenSealsCount() < 7) return;
+        if (!game.started) {
+          game.started = true;
+          document.getElementById("start-screen").classList.add("hidden");
+        }
+        closeModal("map-modal");
+        startBattle(boss);
+      };
+
+      function showWorldDialog(spriteKey, tag, title, body, onAction, actionLabel) {
+        const wrap = document.getElementById("dialog-portrait-wrap");
+        if (SPRITES[spriteKey] && SPRITE_STATUS[spriteKey]) {
+          wrap.innerHTML = `<img src="${SPRITES[spriteKey].src}" alt="${title}" class="w-full h-full object-contain" />`;
+        } else {
+          wrap.innerHTML = `<span class="text-2xl">🐉</span>`;
+        }
+
+        document.getElementById("dialog-tag").textContent = tag;
+        document.getElementById("dialog-title").textContent = title;
+        document.getElementById("dialog-body").textContent = body;
+
+        const btn = document.getElementById("dialog-action-btn");
+        if (onAction) {
+          btn.textContent = actionLabel || "⚔️ Starta Strid";
+          btn.classList.remove("hidden");
+          btn.onclick = function () {
+            closeWorldDialog();
+            onAction();
+          };
+        } else {
+          btn.classList.add("hidden");
+        }
+
+        document.getElementById("world-dialog").classList.remove("hidden");
+      }
+
+      window.closeWorldDialog = function () {
+        document.getElementById("world-dialog").classList.add("hidden");
+      };
+
+      // ==================== 7. RÖRELSE & INTERAKTION PÅ VÄRLDSKARTAN ====================
+      window.addEventListener("keydown", function (e) {
+        if (["ArrowUp", "KeyW"].includes(e.code)) game.keys.up = true;
+        if (["ArrowDown", "KeyS"].includes(e.code)) game.keys.down = true;
+        if (["ArrowLeft", "KeyA"].includes(e.code)) game.keys.left = true;
+        if (["ArrowRight", "KeyD"].includes(e.code)) game.keys.right = true;
+        if (["Space", "KeyE"].includes(e.code) && game.started && game.mode === "overworld") {
+          triggerNearbyInteraction();
+        }
+      });
+
+      window.addEventListener("keyup", function (e) {
+        if (["ArrowUp", "KeyW"].includes(e.code)) game.keys.up = false;
+        if (["ArrowDown", "KeyS"].includes(e.code)) game.keys.down = false;
+        if (["ArrowLeft", "KeyA"].includes(e.code)) game.keys.left = false;
+        if (["ArrowRight", "KeyD"].includes(e.code)) game.keys.right = false;
+      });
+
+      window.setDpad = function (dir, active) {
+        game.dpad[dir] = active;
+      };
+
+      canvas.addEventListener("click", function (e) {
+        if (!game.started || game.mode !== "overworld") return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const cx = (e.clientX - rect.left) * scaleX;
+        const cy = (e.clientY - rect.top) * scaleY;
+        const cam = getCamera();
+        game.player.targetX = Math.max(55, Math.min(WORLD_W - 55, cx + cam.x));
+        game.player.targetY = Math.max(65, Math.min(WORLD_H - 55, cy + cam.y));
+      });
+
+      function getCamera() {
+        return {
+          x: Math.max(0, Math.min(WORLD_W - canvas.width, game.player.x - canvas.width / 2)),
+          y: Math.max(0, Math.min(WORLD_H - canvas.height, game.player.y - canvas.height / 2 + 15))
+        };
+      }
+
+      function updateOverworld() {
+        if (game.interactCooldown > 0) game.interactCooldown--;
+
+        let dx = 0;
+        let dy = 0;
+        if (game.keys.up || game.dpad.up) dy -= 1;
+        if (game.keys.down || game.dpad.down) dy += 1;
+        if (game.keys.left || game.dpad.left) dx -= 1;
+        if (game.keys.right || game.dpad.right) dx += 1;
+
+        if (dx !== 0 || dy !== 0) {
+          game.player.targetX = null;
+          game.player.targetY = null;
+          const len = Math.hypot(dx, dy);
+          dx = (dx / len) * game.player.speed;
+          dy = (dy / len) * game.player.speed;
+          game.player.x = Math.max(55, Math.min(WORLD_W - 55, game.player.x + dx));
+          game.player.y = Math.max(65, Math.min(WORLD_H - 55, game.player.y + dy));
+          if (dx < 0) game.player.facing = -1;
+          if (dx > 0) game.player.facing = 1;
+          game.player.walkPhase += 0.25;
+        } else if (game.player.targetX !== null) {
+          const tx = game.player.targetX - game.player.x;
+          const ty = game.player.targetY - game.player.y;
+          const dist = Math.hypot(tx, ty);
+          if (dist > 6) {
+            game.player.x += (tx / dist) * game.player.speed;
+            game.player.y += (ty / dist) * game.player.speed;
+            if (tx < -1) game.player.facing = -1;
+            if (tx > 1) game.player.facing = 1;
+            game.player.walkPhase += 0.25;
+          } else {
+            game.player.targetX = null;
+            game.player.targetY = null;
+          }
+        }
+
+        if (game.interactCooldown === 0) {
+          // Kontrollera kistor
+          for (const chest of CHESTS) {
+            if (!chest.opened && Math.hypot(game.player.x - chest.x, game.player.y - chest.y) < 48) {
+              chest.opened = true;
+              game.openedChests[chest.id] = true;
+              game.player.targetX = null;
+              game.player.hp = Math.min(game.player.maxHp, game.player.hp + 25);
+              gainXp(45);
+              updateHud();
+              showWorldDialog(game.selectedHero, "Skatt & Kunskapsrulle", chest.title, chest.text, null);
+              game.interactCooldown = 45;
+              return;
+            }
+          }
+
+          // Kontrollera bossar & Mästare Marcus
+          for (const boss of BOSS_DEFS) {
+            if (Math.hypot(game.player.x - boss.x, game.player.y - boss.y) < 62) {
+              game.player.targetX = null;
+              handleBossApproach(boss);
+              game.interactCooldown = 50;
+              return;
+            }
+          }
+        }
+      }
+
+      function triggerNearbyInteraction() {
+        for (const boss of BOSS_DEFS) {
+          if (Math.hypot(game.player.x - boss.x, game.player.y - boss.y) < 95) {
+            handleBossApproach(boss);
+            return;
+          }
+        }
+      }
+
+      function handleBossApproach(boss) {
+        if (boss.isFinalBoss) {
+          const sigils = getSevenSealsCount();
+          if (sigils < 7) {
+            showWorldDialog(
+              "marcus",
+              "Toppaltaret • Mästare Marcus",
+              `Du har samlat ${sigils} av 7 Sigill`,
+              `Mästare Marcus nickar uppmuntrande: "Starkt jobbat hittills, ${HEROES[game.selectedHero].name}, men Toppaltarets kraft öppnas först när du besegrat alla sju väktare (Carina, Bengan, Gertrud, Sörling, Andreas, Oscar och Felicia)."`,
+              null
+            );
+            return;
+          }
+          // Svekets avslöjande!
+          game.betrayalSeen = true;
+          saveProgress();
+          showWorldDialog(
+            "marcus",
+            "⚠️ SVEKET VID TOPPALTARET!",
+            "Mästare Marcus avslöjar sin sanna plan!",
+            boss.intro,
+            function () { startBattle(boss); },
+            "⚔️ Stoppa Mästare Marcus!"
+          );
+          return;
+        }
+
+        const alreadyWon = !!game.defeatedBosses[boss.id];
+        showWorldDialog(
+          boss.key,
+          boss.role + (alreadyWon ? " (Sigill erövrat)" : ""),
+          `${boss.name} • ${boss.topic}`,
+          boss.intro,
+          function () { startBattle(boss); },
+          alreadyWon ? "⚔️ Utmana igen (Öva)" : "⚔️ Utmana på Duell"
+        );
+      }
+
+      // ==================== 8. ADVENTUREQUEST STRIDSSYSTEM ====================
+      function startBattle(boss) {
+        closeWorldDialog();
+        boss.hp = boss.maxHp;
+        game.mode = "battle";
+        game.battle.boss = boss;
+        game.battle.action = null;
+        game.battle.question = null;
+        game.battle.playerLunge = 0;
+        game.battle.bossLunge = 0;
+        game.battle.playerFlash = 0;
+        game.battle.bossFlash = 0;
+        game.battle.hitStop = 0;
+        game.battle.shake = 0;
+        game.battle.screenFlash = 0;
+        game.battle.fxTimer = 0;
+        game.battle.particles = [];
+        game.battle.floatingTexts = [];
+
+        const hero = HEROES[game.selectedHero];
+        const qSet = QUESTION_BANK[boss.chapter];
+
+        document.getElementById("battle-zone-label").textContent = qSet.title;
+        document.getElementById("battle-versus-label").textContent = `${hero.name} (${hero.title}) vs ${boss.name}`;
+        document.getElementById("battle-feedback").textContent =
+          `Välj ${hero.name}s attack! Nivå E = 25 skada, Nivå C = 45 skada, Nivå A = 75 skada.`;
+
+        document.getElementById("battle-menu").classList.remove("hidden");
+        document.getElementById("battle-question").classList.add("hidden");
+        document.getElementById("battle-panel").classList.remove("hidden");
+      }
+
+      window.chooseAttackTier = function (action) {
+        const boss = game.battle.boss;
+        const ch = boss.chapter;
+        const tier = action === "HEAL" ? "E" : action;
+        const key = `${ch}_${tier}`;
+        const list = QUESTION_BANK[ch][tier];
+        const idx = (game.battle.qCursor[key] || 0) % list.length;
+        game.battle.qCursor[key] = idx + 1;
+
+        const q = list[idx];
+        game.battle.action = action;
+        game.battle.question = q;
+
+        // Blanda svarsalternativ
+        const mixed = q.options.map((text, i) => ({ text, isCorrect: i === q.correct }));
+        for (let i = mixed.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = mixed[i];
+          mixed[i] = mixed[j];
+          mixed[j] = tmp;
+        }
+
+        const badge = document.getElementById("bq-badge");
+        if (action === "HEAL") {
+          badge.textContent = "🧪 Läkedryck (+35 HP) • Nivå E";
+          badge.className = "text-xs font-black px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/40";
+        } else {
+          const dmgText = action === "E" ? "25 Skada" : action === "C" ? "45 Skada" : "75 Skada";
+          badge.textContent = `Nivå ${action} • ${dmgText}`;
+          badge.className =
+            action === "A"
+              ? "text-xs font-black px-3 py-1 rounded-lg bg-rose-500/25 text-rose-300 border border-rose-400/40"
+              : action === "C"
+              ? "text-xs font-black px-3 py-1 rounded-lg bg-sky-500/25 text-sky-300 border border-sky-400/40"
+              : "text-xs font-black px-3 py-1 rounded-lg bg-emerald-500/25 text-emerald-300 border border-emerald-400/40";
+        }
+
+        document.getElementById("bq-prompt").textContent = q.prompt;
+        const optWrap = document.getElementById("bq-options");
+        optWrap.innerHTML = "";
+
+        mixed.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className =
+            "aq-btn bg-slate-800/95 hover:bg-slate-700 border border-slate-600 hover:border-amber-400 text-slate-100 rounded-xl px-3.5 py-2.5 text-left text-xs sm:text-sm font-semibold";
+          btn.textContent = `${["A", "B", "C", "D"][i]}) ${opt.text}`;
+          btn.onclick = function () {
+            submitBattleAnswer(opt.isCorrect);
+          };
+          optWrap.appendChild(btn);
+        });
+
+        document.getElementById("battle-menu").classList.add("hidden");
+        document.getElementById("battle-question").classList.remove("hidden");
+      };
+
+      window.backToBattleMenu = function () {
+        document.getElementById("battle-question").classList.add("hidden");
+        document.getElementById("battle-menu").classList.remove("hidden");
+      };
+
+      function spawnBattleParticles(x, y, color, count, speedMult) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const spd = (2.0 + Math.random() * 5.2) * speedMult;
+          game.battle.particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * spd,
+            vy: Math.sin(angle) * spd - 1.5,
+            size: 3 + Math.random() * 5,
+            color,
+            life: 32 + Math.floor(Math.random() * 22),
+            maxLife: 54
+          });
+        }
+      }
+
+      function spawnFloatingNumber(text, x, y, color) {
+        game.battle.floatingTexts.push({
+          text,
+          x,
+          y,
+          vx: (Math.random() - 0.5) * 2.0,
+          vy: -3.5,
+          color,
+          life: 75
+        });
+      }
+
+      function submitBattleAnswer(isCorrect) {
+        const boss = game.battle.boss;
+        const action = game.battle.action;
+        const q = game.battle.question;
+        const hero = HEROES[game.selectedHero];
+
+        document.getElementById("battle-question").classList.add("hidden");
+        document.getElementById("battle-menu").classList.remove("hidden");
+
+        if (isCorrect) {
+          if (action === "HEAL") {
+            game.player.hp = Math.min(game.player.maxHp, game.player.hp + 35);
+            game.battle.fxType = "heal";
+            game.battle.fxTimer = 32;
+            spawnBattleParticles(270, 290, "#34d399", 30, 1.0);
+            spawnFloatingNumber("+35 HP!", 270, 175, "#34d399");
+            updateHud();
+            document.getElementById("battle-feedback").innerHTML =
+              `<strong class="text-emerald-300">Läkedrycken verkar (+35 HP)!</strong> ${q.explain}`;
+            return;
+          }
+
+          const dmg = action === "E" ? 25 : action === "C" ? 45 : 75;
+          const fx = action === "E" ? "slash" : action === "C" ? "lightning" : "ultimate";
+
+          boss.hp = Math.max(0, boss.hp - dmg);
+          game.battle.playerLunge = 32;
+          game.battle.bossFlash = 14;
+          game.battle.hitStop = action === "A" ? 6 : action === "C" ? 4 : 2;
+          game.battle.screenFlash = action === "A" ? 10 : action === "C" ? 6 : 0;
+          game.battle.shake = action === "A" ? 22 : action === "C" ? 13 : 7;
+          game.battle.fxType = fx;
+          game.battle.fxTimer = 36;
+
+          spawnBattleParticles(760, 260, hero.accent, action === "A" ? 50 : 28, action === "A" ? 1.5 : 1.05);
+          spawnFloatingNumber(`-${dmg} HP (${action})`, 760, 145, "#fde047");
+
+          const atkName = action === "A" ? hero.ultimate : `Nivå ${action}-attack`;
+          document.getElementById("battle-feedback").innerHTML =
+            `<strong class="text-emerald-300">${atkName} träffar (−${dmg} HP)!</strong> ${q.explain}`;
+
+          if (boss.hp <= 0) {
+            finishBattleVictory(boss);
+          }
+        } else {
+          const bossDmg = boss.isFinalBoss ? 22 : 17;
+          game.player.hp = Math.max(10, game.player.hp - bossDmg);
+          game.battle.bossLunge = 32;
+          game.battle.playerFlash = 14;
+          game.battle.hitStop = 3;
+          game.battle.shake = 14;
+          game.battle.fxType = "bossHit";
+          game.battle.fxTimer = 30;
+          updateHud();
+
+          spawnBattleParticles(270, 270, boss.color, 28, 1.1);
+          spawnFloatingNumber(`-${bossDmg} HP`, 270, 175, "#fb7185");
+          document.getElementById("battle-feedback").innerHTML =
+            `<strong class="text-rose-300">${boss.name} kontrar (−${bossDmg} HP)!</strong> Förklaring: ${q.explain}`;
+        }
+      }
+
+      window.retreatFromBattle = function () {
+        game.mode = "overworld";
+        game.interactCooldown = 55;
+        document.getElementById("battle-panel").classList.add("hidden");
+      };
+
+      function finishBattleVictory(boss) {
+        const firstWin = !game.defeatedBosses[boss.id];
+        game.defeatedBosses[boss.id] = true;
+        gainXp(firstWin ? 120 : 40);
+        game.player.hp = game.player.maxHp;
+        saveProgress();
+        updateHud();
+
+        setTimeout(function () {
+          game.mode = "overworld";
+          game.interactCooldown = 65;
+          document.getElementById("battle-panel").classList.add("hidden");
+
+          const heroName = HEROES[game.selectedHero].name;
+          if (boss.isFinalBoss) {
+            showWorldDialog(
+              game.selectedHero,
+              "🏆 SEGER ÖVER MÄSTARE MARCUS • HELA MA1C FORTSÄTTNING KLAR!",
+              `Triumf för ${heroName}! Basgiath är räddat!`,
+              `Mästare Marcus faller på knä vid Toppaltaret: "Otroligt... du bemästrade varenda sats, derivata och integral i hela Matematik 1c Fortsättning!" Du har erövrat alla 7 sigill och besegrat förrädaren.`,
+              null
+            );
+          } else {
+            const count = getSevenSealsCount();
+            if (count === 7) {
+              showWorldDialog(
+                "marcus",
+                "⚡ ALLA 7 SIGILL ERÖVRADE!",
+                "Toppaltaret har öppnats i världens mitt!",
+                `Du har besegrat ${boss.name} och samlat samtliga 7 sigill! Gå nu till Mästare Marcus på Toppaltaret i mitten av kartan... men håll ditt vapen redo!`,
+                null
+              );
+            } else {
+              showWorldDialog(
+                game.selectedHero,
+                `✨ Sigill Erövrat (${count}/7)`,
+                `${heroName} besegrade ${boss.name}!`,
+                `Du erövrade ${boss.role} och återställdes till full HP (${game.player.maxHp}/${game.player.maxHp}). Fortsätt till nästa provins eller öppna Kartan uppe till höger!`,
+                null
+              );
+            }
+          }
+        }, 1450);
+      }
+
+      // ==================== 9. RITA 2.5D VÄRLDSKARTA ====================
+      function drawOverworld() {
+        const cam = getCamera();
+        ctx.save();
+        ctx.translate(-cam.x, -cam.y);
+
+        // Djup mörk fantasy-bakgrund
+        const bgGrad = ctx.createLinearGradient(0, 0, WORLD_W, WORLD_H);
+        bgGrad.addColorStop(0, "#0b131e");
+        bgGrad.addColorStop(0.5, "#0d181a");
+        bgGrad.addColorStop(1, "#110f1d");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+        // Subtilt rutmönster i terrängen
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.05)";
+        ctx.lineWidth = 1;
+        for (let gx = 0; gx < WORLD_W; gx += 64) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, WORLD_H); ctx.stroke();
+        }
+        for (let gy = 0; gy < WORLD_H; gy += 64) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(WORLD_W, gy); ctx.stroke();
+        }
+
+        // Stenstigar & broar som binder samman de 7 zonerna + Toppaltaret
+        const roads = [
+          [530, 270, 630, 270],
+          [1050, 270, 1150, 270],
+          [1480, 430, 1550, 500],
+          [1550, 800, 1480, 870],
+          [1170, 1020, 1060, 1020],
+          [630, 1020, 530, 1020],
+          [320, 850, 320, 440],
+          // Vägar in till Toppaltaret (Zon 8)
+          [530, 430, 710, 530],
+          [1390, 860, 1210, 760]
+        ];
+        for (const [x1, y1, x2, y2] of roads) {
+          ctx.strokeStyle = "rgba(0,0,0,0.65)";
+          ctx.lineWidth = 42;
+          ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(x1 + 4, y1 + 6); ctx.lineTo(x2 + 4, y2 + 6); ctx.stroke();
+
+          ctx.strokeStyle = "#334155";
+          ctx.lineWidth = 34;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+          ctx.strokeStyle = "#d4af37";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([12, 10]);
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Rita de 8 provinserna
+        const sevenDone = getSevenSealsCount() === 7;
+        for (const z of ZONES) {
+          const isHighAltar = z.id === 8;
+          ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+          roundRect(ctx, z.x + 8, z.y + 12, z.w, z.h, 22, true, false);
+
+          const zGrad = ctx.createLinearGradient(z.x, z.y, z.x, z.y + z.h);
+          zGrad.addColorStop(0, isHighAltar && sevenDone ? "#2b1910" : "#141b2b");
+          zGrad.addColorStop(1, "#0b0f19");
+          ctx.fillStyle = zGrad;
+          ctx.strokeStyle = isHighAltar && sevenDone ? "#fbbf24" : z.color;
+          ctx.lineWidth = isHighAltar ? 3.5 : 2.5;
+          roundRect(ctx, z.x, z.y, z.w, z.h, 22, true, true);
+
+          // Roterande magisk sigillcirkel vid altaret
+          const boss = BOSS_DEFS[z.id - 1];
+          ctx.save();
+          ctx.translate(boss.x, boss.y + 18);
+          ctx.rotate(game.time * 0.008);
+          ctx.strokeStyle = z.color + "55";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath();
+          for (let k = 0; k < 6; k++) {
+            const ang = (k * Math.PI) / 3;
+            ctx.moveTo(Math.cos(ang) * 44, Math.sin(ang) * 44);
+            ctx.lineTo(Math.cos(ang) * 62, Math.sin(ang) * 62);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          // Skylt i zonens hörn
+          ctx.fillStyle = "rgba(8, 11, 18, 0.92)";
+          ctx.strokeStyle = z.color;
+          ctx.lineWidth = 1.6;
+          roundRect(ctx, z.x + 14, z.y + 14, 305, 46, 10, true, true);
+          ctx.fillStyle = z.color;
+          ctx.font = "bold 13px Cinzel, Georgia, serif";
+          ctx.textAlign = "left";
+          ctx.fillText(z.name, z.x + 24, z.y + 33);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.font = "11px Inter, sans-serif";
+          ctx.fillText(z.topic, z.x + 24, z.y + 49);
+        }
+
+        // Klick-markör
+        if (game.player.targetX !== null) {
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(game.player.targetX, game.player.targetY, 12 + Math.sin(game.time * 0.16) * 3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Rita Runkistor
+        for (const c of CHESTS) {
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.fillStyle = "rgba(0,0,0,0.55)";
+          ctx.beginPath(); ctx.ellipse(0, 14, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = c.opened ? "#334155" : "#78350f";
+          ctx.strokeStyle = c.opened ? "#64748b" : "#fde047";
+          ctx.lineWidth = 2;
+          roundRect(ctx, -16, -12, 32, 24, 5, true, true);
+          ctx.fillStyle = c.opened ? "#94a3b8" : "#fde047";
+          ctx.font = "bold 10px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(c.opened ? "Öppnad" : "📜 Rulle", 0, -18);
+          ctx.restore();
+        }
+
+        // Rita alla 7 Bossar + Mästare Marcus på kartan med deras PNG-sprites!
+        for (const boss of BOSS_DEFS) {
+          const defeated = !!game.defeatedBosses[boss.id];
+          const bob = Math.sin(game.time * 0.07 + boss.id) * 4;
+          drawCharacterOnMap(
+            boss.key,
+            boss.x,
+            boss.y + bob,
+            boss.isFinalBoss ? 115 : 104,
+            -1,
+            defeated ? "#10b981" : boss.color,
+            defeated ? `✓ ${boss.name}` : (boss.isFinalBoss ? `👑 ${boss.name}` : `⚔️ ${boss.name}`)
+          );
+        }
+
+        // Rita Spelarens valda hjälte med sin PNG-sprite!
+        const p = game.player;
+        const walkBob = (p.targetX !== null || game.keys.up || game.keys.down || game.keys.left || game.keys.right || game.dpad.up || game.dpad.down || game.dpad.left || game.dpad.right)
+          ? Math.abs(Math.sin(p.walkPhase)) * 6
+          : Math.sin(game.time * 0.08) * 3;
+        const hero = HEROES[game.selectedHero];
+
+        drawCharacterOnMap(
+          hero.id,
+          p.x,
+          p.y - walkBob,
+          106,
+          p.facing,
+          hero.accent,
+          `${hero.badge} ${hero.name}`
+        );
+
+        ctx.restore();
+        drawMiniMap();
+      }
+
+      function drawCharacterOnMap(spriteKey, x, y, targetHeight, facing, ringColor, labelText) {
+        ctx.save();
+        ctx.translate(x, y);
+
+        // Skugga & glödande aura under fötterna
+        ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
+        ctx.beginPath();
+        ctx.ellipse(0, targetHeight * 0.42, 28, 8.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = ringColor;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(0, targetHeight * 0.42, 32, 10, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const img = SPRITES[spriteKey];
+        if (img && SPRITE_STATUS[spriteKey]) {
+          const aspect = img.width / img.height;
+          const drawH = targetHeight;
+          const drawW = drawH * aspect;
+          ctx.save();
+          ctx.scale(facing, 1);
+          ctx.drawImage(img, -drawW / 2, -drawH * 0.56, drawW, drawH);
+          ctx.restore();
+        } else {
+          // Snygg reserv-silhuett om PNG-filen ännu inte laddats
+          ctx.fillStyle = "#1e293b";
+          ctx.strokeStyle = ringColor;
+          ctx.lineWidth = 2.5;
+          roundRect(ctx, -18, -32, 36, 62, 12, true, true);
+          ctx.fillStyle = ringColor;
+          ctx.font = "bold 11px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(spriteKey + ".png", 0, 4);
+        }
+
+        // Namnskylt över karaktären
+        ctx.font = "bold 11px Inter, sans-serif";
+        const textW = ctx.measureText(labelText).width + 14;
+        ctx.fillStyle = "rgba(6, 9, 16, 0.88)";
+        ctx.strokeStyle = ringColor;
+        ctx.lineWidth = 1.3;
+        roundRect(ctx, -textW / 2, -targetHeight * 0.68 - 14, textW, 18, 6, true, true);
+        ctx.fillStyle = "#f8fafc";
+        ctx.textAlign = "center";
+        ctx.fillText(labelText, 0, -targetHeight * 0.68 - 1);
+
+        ctx.restore();
+      }
+
+      function drawMiniMap() {
+        const mw = 176;
+        const mh = 116;
+        const mx = canvas.width - mw - 14;
+        const my = 14;
+
+        ctx.save();
+        ctx.fillStyle = "rgba(7, 10, 18, 0.9)";
+        ctx.strokeStyle = "#b48a1e";
+        ctx.lineWidth = 1.8;
+        roundRect(ctx, mx, my, mw, mh, 10, true, true);
+
+        const sx = mw / WORLD_W;
+        const sy = mh / WORLD_H;
+        for (const z of ZONES) {
+          ctx.fillStyle = z.color + "33";
+          ctx.fillRect(mx + z.x * sx, my + z.y * sy, z.w * sx, z.h * sy);
+        }
+        for (const b of BOSS_DEFS) {
+          ctx.fillStyle = game.defeatedBosses[b.id] ? "#10b981" : b.isFinalBoss ? "#fbbf24" : "#f43f5e";
+          ctx.beginPath();
+          ctx.arc(mx + b.x * sx, my + b.y * sy, b.isFinalBoss ? 4.4 : 3.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(mx + game.player.x * sx, my + game.player.y * sy, 4.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // ==================== 10. RITA ADVENTUREQUEST FULLSKÄRMS-STRIDSARENA ====================
+      function drawBattleArena() {
+        const b = game.battle;
+        const boss = b.boss;
+        const hero = HEROES[game.selectedHero];
+
+        ctx.save();
+        const frozen = b.hitStop > 0;
+        if (frozen) b.hitStop--;
+
+        if (b.shake > 0) {
+          ctx.translate((Math.random() - 0.5) * b.shake, (Math.random() - 0.5) * b.shake);
+          if (!frozen) {
+            b.shake *= 0.86;
+            if (b.shake < 0.5) b.shake = 0;
+          }
+        }
+
+        // Atmosfärisk himmel & ljussättning per kapitel
+        const palettes = {
+          1: ["#0e071c", "#3b0764", "#150d26"],
+          2: ["#171007", "#78350f", "#140e08"],
+          3: ["#061c12", "#065f46", "#071812"],
+          4: ["#071526", "#0369a1", "#091322"],
+          5: ["#090c14", "#1e293b", "#07090f"],
+          6: ["#061b29", "#0c4a6e", "#07131d"],
+          7: ["#210a06", "#9a3412", "#170907"],
+          8: ["#241405", "#92400e", "#1a080c"]
+        };
+        const pal = palettes[boss.chapter] || palettes[1];
+        const sky = ctx.createLinearGradient(0, 0, 0, 355);
+        sky.addColorStop(0, pal[0]);
+        sky.addColorStop(0.65, pal[1]);
+        sky.addColorStop(1, pal[2]);
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Volumetriska ljusstrålar (God Rays)
+        for (let r = 0; r < 3; r++) {
+          const rx = 180 + r * 310 + Math.sin(game.time * 0.012 + r) * 26;
+          const ray = ctx.createLinearGradient(rx, 0, rx + 110, 345);
+          ray.addColorStop(0, "rgba(253, 230, 138, 0.12)");
+          ray.addColorStop(1, "rgba(253, 230, 138, 0)");
+          ctx.fillStyle = ray;
+          ctx.beginPath();
+          ctx.moveTo(rx - 40, 0); ctx.lineTo(rx + 55, 0);
+          ctx.lineTo(rx + 210, 345); ctx.lineTo(rx + 20, 345);
+          ctx.fill();
+        }
+
+        // Bergs- & borgsilhuetter i fjärran
+        ctx.fillStyle = "#080b13";
+        ctx.beginPath();
+        ctx.moveTo(0, 340); ctx.lineTo(140, 165); ctx.lineTo(310, 290);
+        ctx.lineTo(520, 120); ctx.lineTo(740, 280); ctx.lineTo(910, 145); ctx.lineTo(1040, 240);
+        ctx.lineTo(1040, 360); ctx.lineTo(0, 360);
+        ctx.fill();
+
+        // Arenagolv i perspective
+        const floorGrad = ctx.createLinearGradient(0, 330, 0, canvas.height);
+        floorGrad.addColorStop(0, "#1e293b");
+        floorGrad.addColorStop(0.3, "#0f172a");
+        floorGrad.addColorStop(1, "#05070c");
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, 330, canvas.width, canvas.height - 330);
+
+        ctx.strokeStyle = "#d4af37";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, 330); ctx.lineTo(canvas.width, 330); ctx.stroke();
+
+        // HP-mätare i striden
+        drawBattleHudBars(hero, boss);
+
+        // Hjälte på vänster sida (stor helfigur PNG!)
+        const pOffX = b.playerLunge > 0 ? Math.sin((b.playerLunge / 32) * Math.PI) * 165 : 0;
+        const pBob = Math.sin(game.time * 0.08) * 5;
+        if (!frozen && b.playerLunge > 0) b.playerLunge--;
+        if (!frozen && b.playerFlash > 0) b.playerFlash--;
+
+        drawBattleSprite(
+          hero.id,
+          265 + pOffX,
+          275 + pBob,
+          285,
+          1,
+          hero.accent,
+          b.playerFlash > 0
+        );
+
+        // Boss på höger sida (stor helfigur PNG!)
+        const eOffX = b.bossLunge > 0 ? -Math.sin((b.bossLunge / 32) * Math.PI) * 155 : 0;
+        const eBob = Math.cos(game.time * 0.07) * 5;
+        if (!frozen && b.bossLunge > 0) b.bossLunge--;
+        if (!frozen && b.bossFlash > 0) b.bossFlash--;
+
+        drawBattleSprite(
+          boss.key,
+          775 + eOffX,
+          270 + eBob,
+          boss.isFinalBoss ? 305 : 290,
+          1,
+          boss.color,
+          b.bossFlash > 0
+        );
+
+        // Attackeffekter
+        if (b.fxTimer > 0) {
+          drawBattleFx(b.fxType, b.fxTimer, hero.accent, boss.color);
+          if (!frozen) b.fxTimer--;
+        }
+
+        if (b.screenFlash > 0) {
+          ctx.fillStyle = `rgba(255, 255, 255, ${b.screenFlash * 0.035})`;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          if (!frozen) b.screenFlash--;
+        }
+
+        // Partiklar
+        for (let i = b.particles.length - 1; i >= 0; i--) {
+          const pt = b.particles[i];
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+          ctx.fillStyle = pt.color;
+          ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+          if (!frozen) {
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            pt.vy += 0.14;
+            pt.life--;
+            if (pt.life <= 0) b.particles.splice(i, 1);
+          }
+        }
+
+        // Flygande skadesiffror
+        for (let i = b.floatingTexts.length - 1; i >= 0; i--) {
+          const ft = b.floatingTexts[i];
+          ctx.save();
+          ctx.font = "900 28px Cinzel, Georgia, serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#000000";
+          ctx.fillText(ft.text, ft.x + 2, ft.y + 2);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+          ctx.restore();
+          if (!frozen) {
+            ft.x += ft.vx;
+            ft.y += ft.vy;
+            ft.vy += 0.08;
+            ft.life--;
+            if (ft.life <= 0) b.floatingTexts.splice(i, 1);
+          }
+        }
+
+        ctx.restore();
+      }
+
+      function drawBattleSprite(spriteKey, x, y, height, facing, glowColor, isHit) {
+        ctx.save();
+        ctx.translate(x, y);
+
+        // Skugga & runcirkel på arenagolvet
+        ctx.fillStyle = "rgba(0, 0, 0, 0.65)";
+        ctx.beginPath(); ctx.ellipse(0, height * 0.45, 76, 15, 0, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = glowColor;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.ellipse(0, height * 0.45, 84, 17, 0, 0, Math.PI * 2); ctx.stroke();
+
+        if (isHit) {
+          ctx.translate(facing === 1 ? -14 : 14, 0);
+          ctx.filter = "brightness(2.3)";
+        }
+
+        const img = SPRITES[spriteKey];
+        if (img && SPRITE_STATUS[spriteKey]) {
+          const aspect = img.width / img.height;
+          const drawH = height;
+          const drawW = drawH * aspect;
+          ctx.save();
+          ctx.scale(facing, 1);
+          ctx.drawImage(img, -drawW / 2, -drawH * 0.55, drawW, drawH);
+          ctx.restore();
+        } else {
+          // Reservkort om PNG-filen saknas
+          ctx.fillStyle = "#0f172a";
+          ctx.strokeStyle = glowColor;
+          ctx.lineWidth = 3;
+          roundRect(ctx, -56, -120, 112, 230, 18, true, true);
+          ctx.fillStyle = glowColor;
+          ctx.font = "bold 14px Inter, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(spriteKey + ".png", 0, 0);
+        }
+
+        ctx.restore();
+      }
+
+      function drawBattleHudBars(hero, boss) {
+        // Hjältens HP-box
+        ctx.fillStyle = "rgba(8, 11, 18, 0.9)";
+        ctx.strokeStyle = hero.accent;
+        ctx.lineWidth = 2.2;
+        roundRect(ctx, 24, 18, 355, 62, 12, true, true);
+        ctx.fillStyle = "#fcd34d";
+        ctx.font = "bold 14px Cinzel, Georgia, serif";
+        ctx.textAlign = "left";
+        ctx.fillText(`${hero.badge} ${hero.name} (Nivå ${game.player.level})`, 38, 40);
+        ctx.fillStyle = "#1e293b";
+        roundRect(ctx, 38, 50, 240, 16, 6, true, false);
+        const pRatio = Math.max(0, game.player.hp / game.player.maxHp);
+        ctx.fillStyle = pRatio > 0.35 ? "#10b981" : "#f43f5e";
+        roundRect(ctx, 38, 50, 240 * pRatio, 16, 6, true, false);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 12px monospace";
+        ctx.fillText(`${game.player.hp}/${game.player.maxHp}`, 286, 62);
+
+        // Bossens HP-box
+        ctx.fillStyle = "rgba(8, 11, 18, 0.9)";
+        ctx.strokeStyle = boss.color;
+        ctx.lineWidth = 2.2;
+        roundRect(ctx, canvas.width - 379, 18, 355, 62, 12, true, true);
+        ctx.fillStyle = "#fda4af";
+        ctx.font = "bold 14px Cinzel, Georgia, serif";
+        ctx.textAlign = "right";
+        ctx.fillText(boss.name, canvas.width - 38, 40);
+        ctx.fillStyle = "#1e293b";
+        roundRect(ctx, canvas.width - 365, 50, 240, 16, 6, true, false);
+        const bRatio = Math.max(0, boss.hp / boss.maxHp);
+        ctx.fillStyle = "#e11d48";
+        roundRect(ctx, canvas.width - 365, 50, 240 * bRatio, 16, 6, true, false);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 12px monospace";
+        ctx.textAlign = "left";
+        ctx.fillText(`${boss.hp}/${boss.maxHp}`, canvas.width - 117, 62);
+      }
+
+      function drawBattleFx(type, timer, heroColor, bossColor) {
+        ctx.save();
+        if (type === "lightning") {
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 10;
+          ctx.beginPath();
+          ctx.moveTo(320, 230);
+          ctx.lineTo(470, 165 + (Math.random() - 0.5) * 50);
+          ctx.lineTo(615, 255 + (Math.random() - 0.5) * 50);
+          ctx.lineTo(765, 230);
+          ctx.stroke();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+        } else if (type === "ultimate") {
+          const beam = ctx.createLinearGradient(290, 210, 785, 245);
+          beam.addColorStop(0, "#fef08a");
+          beam.addColorStop(0.5, heroColor);
+          beam.addColorStop(1, "#f43f5e");
+          ctx.fillStyle = beam;
+          ctx.beginPath();
+          ctx.moveTo(290, 200);
+          ctx.lineTo(785, 175 + Math.sin(timer) * 18);
+          ctx.lineTo(785, 310 - Math.sin(timer) * 18);
+          ctx.lineTo(290, 245);
+          ctx.closePath();
+          ctx.fill();
+        } else if (type === "slash") {
+          ctx.strokeStyle = heroColor;
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.arc(745, 245, 76, -1.0, 1.15);
+          ctx.stroke();
+        } else if (type === "bossHit") {
+          ctx.strokeStyle = bossColor;
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(215, 195); ctx.lineTo(325, 315);
+          ctx.moveTo(325, 195); ctx.lineTo(215, 315);
+          ctx.stroke();
+        } else if (type === "heal") {
+          ctx.strokeStyle = "#34d399";
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(265, 275, 58 + (32 - timer) * 1.6, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function roundRect(targetCtx, x, y, w, h, r, fill, stroke) {
+        targetCtx.beginPath();
+        targetCtx.moveTo(x + r, y);
+        targetCtx.arcTo(x + w, y, x + w, y + h, r);
+        targetCtx.arcTo(x + w, y + h, x, y + h, r);
+        targetCtx.arcTo(x, y + h, x, y, r);
+        targetCtx.arcTo(x, y, x + w, y, r);
+        targetCtx.closePath();
+        if (fill) targetCtx.fill();
+        if (stroke) targetCtx.stroke();
+      }
+
+      // ==================== 11. LÄRARLÄGE (PIN 180) ====================
+      window.verifyTeacherPin = function () {
+        const val = document.getElementById("teacher-pin-input").value.trim();
+        if (val !== "180") {
+          document.getElementById("teacher-pin-error").classList.remove("hidden");
+          return;
+        }
+        document.getElementById("teacher-pin-error").classList.add("hidden");
+        document.getElementById("teacher-auth").classList.add("hidden");
+        document.getElementById("teacher-content").classList.remove("hidden");
+
+        const list = document.getElementById("teacher-answer-list");
+        list.innerHTML = "";
+        for (let ch = 1; ch <= 8; ch++) {
+          const block = QUESTION_BANK[ch];
+          const box = document.createElement("div");
+          box.className = "bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs leading-relaxed";
+          let html = `<div class="fantasy-font font-bold text-sm text-amber-300 mb-2">${block.title}</div>`;
+          ["E", "C", "A"].forEach((tier) => {
+            block[tier].forEach((q, idx) => {
+              html += `
+                <div class="border-t border-slate-800/80 pt-1.5 mt-1.5">
+                  <span class="font-bold text-sky-400">[Nivå ${tier} #${idx + 1}]</span>
+                  <span class="text-slate-200">${q.prompt}</span><br/>
+                  <span class="font-mono font-bold text-emerald-400">Rätt svar: ${q.options[q.correct]}</span>
+                  <span class="text-slate-400"> — ${q.explain}</span>
+                </div>
+              `;
+            });
+          });
+          box.innerHTML = html;
+          list.appendChild(box);
+        }
+      };
+
+      window.teacherUnlockSevenSeals = function () {
+        for (let id = 1; id <= 7; id++) {
+          game.defeatedBosses[id] = true;
+        }
+        saveProgress();
+        updateHud();
+        closeModal("teacher-modal");
+      };
+
+      window.teacherHealFull = function () {
+        game.player.hp = game.player.maxHp;
+        updateHud();
+      };
+
+      // ==================== 12. HUVUDLOOP ====================
+      function loop() {
+        game.time++;
+        if (game.mode === "overworld") {
+          if (game.started) updateOverworld();
+          drawOverworld();
+        } else {
+          drawBattleArena();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      window.onload = function () {
+        loadProgress();
+        preloadRootSprites();
+        renderHeroCards("hero-select-grid", true);
+        updateHud();
+        loop();
+      };
+    })();
+  </script>
+</body>
+</html>
