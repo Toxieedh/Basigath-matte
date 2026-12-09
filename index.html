@@ -2963,132 +2963,6 @@
           const now = Date.now();
           const theme = state.outerTheme;
           ctx.clearRect(0, 0, w, h);
-// ... existing code ... -->
-      function preloadAssetsSilently() {
-        const heroFiles = [];
-        HEROES.forEach(h => {
-          heroFiles.push(h.file);
-          if (Array.isArray(h.altFiles)) heroFiles.push(...h.altFiles);
-        });
-        const allFiles = [
-          ...heroFiles,
-          ...CHAPTERS.map(c => c.bossFile),
-          ...CHAPTERS.map(c => c.arenaFile),
-          SOFIA_BONUS_NPC.file,
-          'worldmap.png',
-          'bg_stjarnkarta.jpg',
-          'bg_krigsbord.png',
-          'bg_bibliotek.png',
-          'bg_storm.png'
-        ];
-        allFiles.forEach(file => {
-          const img = new Image();
-          img.onload = () => {
-            loadedImages[file] = img;
-            if (file === 'worldmap.png') {
-              overworld.staticCacheKey = '';
-            }
-            const heroAlias = HEROES.find(h => Array.isArray(h.altFiles) && h.altFiles.includes(file));
-            if (heroAlias && !loadedImages[heroAlias.file]) {
-              loadedImages[heroAlias.file] = img;
-            }
-          };
-          img.src = getImageSrc(file);
-        });
-      }
-
-      // =========================================================================
-      // 7. 2D OVERWORLD ENGINE (OFFSCREEN STATIC MAP CACHE + SMART FRAME GATING)
-      // =========================================================================
-      const overworld = {
-        animId: null,
-        staticCacheCanvas: document.createElement('canvas'),
-        staticCacheKey: '',
-        playerX: 0.51,
-        playerY: 0.85,
-        targetX: null,
-        targetY: null,
-        facingLeft: false,
-        walkCycle: 0,
-        keys: {},
-        dpad: { up: false, down: false, left: false, right: false },
-        nearbyEntity: null,
-        wisteriaPetals: Array.from({ length: 28 }, () => ({
-          x: 0.08 + Math.random() * 0.25,
-          y: 0.56 + Math.random() * 0.26,
-          r: 1.8 + Math.random() * 2.2,
-          speed: 0.0005 + Math.random() * 0.0007,
-          phase: Math.random() * Math.PI * 2
-        })),
-        sakuraPetals: Array.from({ length: 30 }, () => ({
-          x: 0.45 + Math.random() * 0.26,
-          y: 0.65 + Math.random() * 0.28,
-          r: 2 + Math.random() * 2.4,
-          speed: 0.0006 + Math.random() * 0.0009,
-          phase: Math.random() * Math.PI * 2
-        })),
-        stormBolts: [],
-        lastRenderedMeetingId: null
-      };
-
-      const OVERWORLD_BLOCKING_MODALS = [
-        'mentor-dialogue-modal',
-        'world-betrayal-modal',
-        'gear-unlock-modal',
-        'pure-a-achievement-modal',
-        'gear-modal',
-        'receipt-modal',
-        'teacher-pin-modal',
-        'teacher-dashboard-modal'
-      ];
-
-      function isAnyBlockingModalOpen() {
-        for (let i = 0; i < OVERWORLD_BLOCKING_MODALS.length; i++) {
-          const el = document.getElementById(OVERWORLD_BLOCKING_MODALS[i]);
-          if (el && !el.classList.contains('hidden')) return true;
-        }
-        return false;
-      }
-
-      function shouldOverworldRun() {
-        const viewMap = document.getElementById('view-map');
-        const subOverworld = document.getElementById('subview-overworld');
-        if (!viewMap || viewMap.classList.contains('hidden')) return false;
-        if (!subOverworld || subOverworld.classList.contains('hidden')) return false;
-        if (isAnyBlockingModalOpen()) return false;
-        return true;
-      }
-
-      function ensureStaticOverworldCache(w, h, dpr) {
-        const mapImg = loadedImages['worldmap.png'];
-        const hasImg = Boolean(mapImg && mapImg.complete && mapImg.naturalWidth > 0);
-        const targetW = Math.floor(w * dpr);
-        const targetH = Math.floor(h * dpr);
-        const key = `${targetW}x${targetH}_${dpr}_${hasImg ? 'img' : 'proc'}`;
-
-        if (overworld.staticCacheKey === key) return;
-
-        const cache = overworld.staticCacheCanvas;
-        cache.width = targetW;
-        cache.height = targetH;
-        const cctx = cache.getContext('2d');
-        if (!cctx) return;
-
-        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        cctx.clearRect(0, 0, w, h);
-
-        if (hasImg) {
-          cctx.drawImage(mapImg, 0, 0, w, h);
-        } else {
-          drawProceduralIslandMap(cctx, w, h);
-        }
-
-        overworld.staticCacheKey = key;
-      }
-
-          const now = Date.now();
-          const theme = state.outerTheme;
-          ctx.clearRect(0, 0, w, h);
 
           const bgFile = OUTER_THEMES[theme].bgFile;
           if (loadedImages[bgFile]) {
@@ -3504,10 +3378,106 @@
           const img = new Image();
           img.onload = () => {
             loadedImages[file] = img;
+            if (file === 'worldmap.png') {
+              overworld.staticCacheKey = '';
+            }
             const heroAlias = HEROES.find(h => Array.isArray(h.altFiles) && h.altFiles.includes(file));
             if (heroAlias && !loadedImages[heroAlias.file]) {
               loadedImages[heroAlias.file] = img;
             }
+          };
+          img.src = getImageSrc(file);
+        });
+      }
+
+      // =========================================================================
+      // 7. 2D OVERWORLD ENGINE (OFFSCREEN STATIC MAP CACHE + SMART FRAME GATING)
+      // =========================================================================
+      const overworld = {
+        animId: null,
+        staticCacheCanvas: document.createElement('canvas'),
+        staticCacheKey: '',
+        playerX: 0.51,
+        playerY: 0.85,
+        targetX: null,
+        targetY: null,
+        facingLeft: false,
+        walkCycle: 0,
+        keys: {},
+        dpad: { up: false, down: false, left: false, right: false },
+        nearbyEntity: null,
+        wisteriaPetals: Array.from({ length: 28 }, () => ({
+          x: 0.08 + Math.random() * 0.25,
+          y: 0.56 + Math.random() * 0.26,
+          r: 1.8 + Math.random() * 2.2,
+          speed: 0.0005 + Math.random() * 0.0007,
+          phase: Math.random() * Math.PI * 2
+        })),
+        sakuraPetals: Array.from({ length: 30 }, () => ({
+          x: 0.45 + Math.random() * 0.26,
+          y: 0.65 + Math.random() * 0.28,
+          r: 2 + Math.random() * 2.4,
+          speed: 0.0006 + Math.random() * 0.0009,
+          phase: Math.random() * Math.PI * 2
+        })),
+        stormBolts: [],
+        lastRenderedMeetingId: null
+      };
+
+      const OVERWORLD_BLOCKING_MODALS = [
+        'mentor-dialogue-modal',
+        'world-betrayal-modal',
+        'gear-unlock-modal',
+        'pure-a-achievement-modal',
+        'gear-modal',
+        'receipt-modal',
+        'teacher-pin-modal',
+        'teacher-dashboard-modal'
+      ];
+
+      function isAnyBlockingModalOpen() {
+        for (let i = 0; i < OVERWORLD_BLOCKING_MODALS.length; i++) {
+          const el = document.getElementById(OVERWORLD_BLOCKING_MODALS[i]);
+          if (el && !el.classList.contains('hidden')) return true;
+        }
+        return false;
+      }
+
+      function shouldOverworldRun() {
+        const viewMap = document.getElementById('view-map');
+        const subOverworld = document.getElementById('subview-overworld');
+        if (!viewMap || viewMap.classList.contains('hidden')) return false;
+        if (!subOverworld || subOverworld.classList.contains('hidden')) return false;
+        if (isAnyBlockingModalOpen()) return false;
+        return true;
+      }
+
+      function ensureStaticOverworldCache(w, h, dpr) {
+        const mapImg = loadedImages['worldmap.png'];
+        const hasImg = Boolean(mapImg && mapImg.complete && mapImg.naturalWidth > 0);
+        const targetW = Math.floor(w * dpr);
+        const targetH = Math.floor(h * dpr);
+        const key = `${targetW}x${targetH}_${dpr}_${hasImg ? 'img' : 'proc'}`;
+
+        if (overworld.staticCacheKey === key) return;
+
+        const cache = overworld.staticCacheCanvas;
+        cache.width = targetW;
+        cache.height = targetH;
+        const cctx = cache.getContext('2d');
+        if (!cctx) return;
+
+        cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cctx.clearRect(0, 0, w, h);
+
+        if (hasImg) {
+          cctx.drawImage(mapImg, 0, 0, w, h);
+        } else {
+          drawProceduralIslandMap(cctx, w, h);
+        }
+
+        overworld.staticCacheKey = key;
+      }
           };
           img.src = getImageSrc(file);
         });
