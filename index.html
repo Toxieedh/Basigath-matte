@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --gold: #d4af37;
@@ -15,7 +15,7 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--obsidian);
       color: #f3f4f6;
       overflow-x: hidden;
@@ -419,50 +419,75 @@
           </div>
 
           <!-- DEDICATED EXTERNAL MEETING & CHALLENGE PANEL (OUTSIDE GAME CANVAS!) -->
-          <div id="external-meeting-panel" class="bg-slate-950/92 backdrop-blur-md border-2 border-amber-500/50 rounded-2xl p-4 shadow-2xl transition-all">
+          <div id="external-meeting-panel" class="bg-slate-950/92 backdrop-blur-md border-2 border-amber-500/50 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all">
             <!-- Idle State when not near a master -->
-            <div id="meeting-idle-state" class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-              <div class="flex items-center gap-3">
-                <div class="w-12 h-12 rounded-xl bg-slate-900 border border-amber-500/30 flex items-center justify-center text-2xl shrink-0">
-                  🧭
-                </div>
+            <div id="meeting-idle-state" class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+              <div class="flex flex-col sm:flex-row items-center gap-4">
+                <div id="meeting-idle-hero-portrait" class="w-24 h-28 sm:w-28 sm:h-36 rounded-2xl bg-slate-900 border-2 border-emerald-400/70 overflow-hidden flex items-end justify-center p-1.5 shrink-0 shadow-xl"></div>
                 <div>
-                  <div class="font-fantasy text-sm font-bold text-amber-300">Mötes- & Stridspanel</div>
-                  <p class="text-xs text-slate-300">
-                    Utforska Grillsgiath och gå fram till någon av de sju mästarna (eller Mästare Marcus) för att samtala och utmana dem om deras <strong>Draksigill</strong>.
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-1">
+                    🧭 Utforskar Grillsgiath
+                  </div>
+                  <div class="font-fantasy text-base sm:text-lg font-bold text-amber-300">Mötes- & Stridspanel</div>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-0.5 max-w-xl">
+                    Gå fram till någon av de sju mästarna (eller Mästare Marcus vid dojon) för att samtala och utmana dem om deras <strong>Draksigill</strong>.
                   </p>
                 </div>
               </div>
-              <div class="text-[11px] text-slate-400 bg-slate-900/90 px-3 py-1.5 rounded-lg border border-slate-800 shrink-0">
-                Tips: Klicka direkt på en mästare på kartan för att gå dit
+              <div class="text-xs text-slate-300 bg-slate-900/95 px-3.5 py-2.5 rounded-xl border border-amber-500/25 shrink-0">
+                💡 Klicka direkt på en mästare på kartan för att gå dit
               </div>
             </div>
 
-            <!-- Active State when near a master or Marcus -->
-            <div id="meeting-active-state" class="hidden flex flex-col md:flex-row items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5 min-w-0 w-full md:w-auto">
-                <div id="meeting-boss-avatar" class="w-16 h-16 rounded-2xl bg-slate-900 border-2 border-amber-400 overflow-hidden flex items-center justify-center shrink-0 shadow-lg"></div>
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span id="meeting-chapter-badge" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-bold uppercase tracking-wider">
+            <!-- Active State with LARGE Side-by-Side Hero & Boss Portraits -->
+            <div id="meeting-active-state" class="hidden flex flex-col lg:flex-row items-center justify-between gap-4">
+              <!-- Left: Chosen Hero Large Portrait + Encounter Info -->
+              <div class="flex flex-col sm:flex-row items-center gap-4 min-w-0 w-full lg:w-auto flex-1">
+                <div class="flex items-center gap-3 shrink-0">
+                  <!-- Hero Portrait Card (148px–160px tall) -->
+                  <div class="flex flex-col items-center">
+                    <div id="meeting-hero-avatar" class="w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-emerald-400 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_20px_rgba(52,211,153,0.25)]"></div>
+                    <span id="meeting-hero-label" class="mt-1 px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-500/50 text-[10px] font-bold text-emerald-300 uppercase tracking-wider">
+                      Stella
+                    </span>
+                  </div>
+
+                  <div class="font-fantasy text-sm sm:text-base font-black text-amber-400 px-1">
+                    VS
+                  </div>
+
+                  <!-- Master / Boss Portrait Card (148px–160px tall) -->
+                  <div class="flex flex-col items-center">
+                    <div id="meeting-boss-avatar" class="w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-amber-400 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_20px_rgba(251,191,36,0.28)]"></div>
+                    <span id="meeting-boss-short-label" class="mt-1 px-2 py-0.5 rounded bg-amber-950/90 border border-amber-500/50 text-[10px] font-bold text-amber-300 uppercase tracking-wider">
+                      Carina
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Dialogue / Topic Description -->
+                <div class="min-w-0 flex-1 text-center sm:text-left">
+                  <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                    <span id="meeting-chapter-badge" class="px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
                       Kapitel 1
                     </span>
-                    <span id="meeting-seal-badge" class="px-2 py-0.5 rounded bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[10px] font-bold">
+                    <span id="meeting-seal-badge" class="px-2.5 py-0.5 rounded bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[11px] font-bold">
                       🐉 Algebrans Draksigill
                     </span>
                   </div>
-                  <h3 id="meeting-boss-name" class="font-fantasy text-lg sm:text-xl font-black text-white mt-0.5 truncate">
+                  <h3 id="meeting-boss-name" class="font-fantasy text-lg sm:text-2xl font-black text-white mt-1 leading-tight">
                     Carina – Dojons Sigillväktare
                   </h3>
-                  <p id="meeting-topic-desc" class="text-xs text-slate-300 truncate">
+                  <p id="meeting-topic-desc" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
                     Område: Rationella uttryck, polynom & faktorsatsen
                   </p>
                 </div>
               </div>
 
-              <div class="flex items-center gap-3 w-full md:w-auto justify-end shrink-0">
+              <!-- Right: Challenge / Talk Action Button -->
+              <div class="flex items-center justify-center lg:justify-end w-full lg:w-auto shrink-0">
                 <button id="meeting-action-btn" type="button" onclick="window.GrillsgiathApp && window.GrillsgiathApp.interactNearby()"
-                  class="w-full md:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-fantasy font-black text-sm tracking-wide shadow-lg cursor-pointer">
+                  class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105">
                   UTMANA I STRID (E) ⚔️
                 </button>
               </div>
@@ -940,7 +965,7 @@
       // =========================================================================
       // 1. CONSTANTS & GAME DATA
       // =========================================================================
-      const STORAGE_KEY = 'grillsgiath_ma3c_clean_v1';
+      const STORAGE_KEY = 'grillsgiath_save_v6';
       const TEACHER_PIN = '6767';
 
       const OUTER_THEMES = {
@@ -975,7 +1000,8 @@
           id: 'stella',
           name: 'Stella',
           title: 'Den Tuffe',
-          file: 'stella.png',
+          file: 'hero1.png',
+          altFiles: ['stella.png'],
           role: 'Sköldmö & Drakväktare',
           color: '#f59e0b',
           hairColor: '#fde047',
@@ -990,7 +1016,8 @@
           id: 'nils',
           name: 'Nils',
           title: 'Runmästaren',
-          file: 'nils.png',
+          file: 'hero2.png',
+          altFiles: ['nils.png'],
           role: 'Arkanisk Duellant',
           color: '#38bdf8',
           hairColor: '#e7c697',
@@ -1005,7 +1032,8 @@
           id: 'felix',
           name: 'Felix',
           title: 'Klingans Mästare',
-          file: 'felix.png',
+          file: 'hero3.png',
+          altFiles: ['felix.png'],
           role: 'Svärdsbersärk',
           color: '#ef4444',
           hairColor: '#451a03',
@@ -1020,7 +1048,8 @@
           id: 'viggo',
           name: 'Viggo',
           title: 'Den Fyndiga',
-          file: 'viggo.png',
+          file: 'hero4.png',
+          altFiles: ['viggo.png'],
           role: 'Taktiker & Alkemist',
           color: '#10b981',
           hairColor: '#78350f',
@@ -1035,7 +1064,8 @@
           id: 'eldna',
           name: 'Eldna',
           title: 'Flammornas Arvinge',
-          file: 'eldna.png',
+          file: 'hero5.png',
+          altFiles: ['eldna.png'],
           role: 'Pyromantiker',
           color: '#f97316',
           hairColor: '#ea580c',
@@ -3114,7 +3144,7 @@
             <line x1="70" y1="86" x2="70" y2="146" stroke="${accent}" stroke-width="4"/>
             <text x="70" y="61" text-anchor="middle" font-family="Cinzel, serif" font-weight="900" font-size="16" fill="#0f172a">${initials}</text>
             <rect x="18" y="132" width="104" height="24" rx="8" fill="#090b12" stroke="${primaryColor}" stroke-width="2"/>
-            <text x="70" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#f8fafc">${badge} ${name}</text>
+            <text x="70" y="148" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" fill="#f8fafc">${badge} ${name}</text>
           </svg>
         `.trim();
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
@@ -3123,12 +3153,22 @@
       function renderCharacterVisual(file, name, color = '#d4af37', sizeClass = 'h-full w-auto object-contain', isBoss = false) {
         const src = getImageSrc(file);
         const fallbackUri = createCharacterSvgDataUri(name, color, isBoss);
+        const heroObj = !isBoss ? HEROES.find(h => h.file === file || h.name === name) : null;
+        const altFile = heroObj && heroObj.altFiles && heroObj.altFiles[0] ? getImageSrc(heroObj.altFiles[0]) : '';
+        if (altFile) {
+          return `<img src="${src}" alt="${name}" class="${sizeClass} crisp-sprite opacity-100" onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='${altFile}';}else{this.onerror=null;this.src='${fallbackUri}';}" />`;
+        }
         return `<img src="${src}" alt="${name}" class="${sizeClass} crisp-sprite opacity-100" onerror="this.onerror=null;this.src='${fallbackUri}';" />`;
       }
 
       function preloadAssetsSilently() {
+        const heroFiles = [];
+        HEROES.forEach(h => {
+          heroFiles.push(h.file);
+          if (Array.isArray(h.altFiles)) heroFiles.push(...h.altFiles);
+        });
         const allFiles = [
-          ...HEROES.map(h => h.file),
+          ...heroFiles,
           ...CHAPTERS.map(c => c.bossFile),
           ...CHAPTERS.map(c => c.arenaFile),
           'worldmap.png',
@@ -3139,7 +3179,13 @@
         ];
         allFiles.forEach(file => {
           const img = new Image();
-          img.onload = () => { loadedImages[file] = img; };
+          img.onload = () => {
+            loadedImages[file] = img;
+            const heroAlias = HEROES.find(h => Array.isArray(h.altFiles) && h.altFiles.includes(file));
+            if (heroAlias && !loadedImages[heroAlias.file]) {
+              loadedImages[heroAlias.file] = img;
+            }
+          };
           img.src = getImageSrc(file);
         });
       }
@@ -3421,26 +3467,49 @@
         const panel = document.getElementById('external-meeting-panel');
         if (!idleBox || !activeBox || !panel) return;
 
+        const hero = getSelectedHero();
+        const idlePortraitEl = document.getElementById('meeting-idle-hero-portrait');
+        if (idlePortraitEl) {
+          idlePortraitEl.innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-auto object-contain character-shadow', false);
+        }
+
         if (!ch) {
           idleBox.classList.remove('hidden');
           activeBox.classList.add('hidden');
-          panel.className = 'bg-slate-950/92 backdrop-blur-md border-2 border-amber-500/40 rounded-2xl p-4 shadow-2xl transition-all';
+          panel.className = 'bg-slate-950/92 backdrop-blur-md border-2 border-amber-500/40 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all';
           return;
         }
 
         idleBox.classList.add('hidden');
         activeBox.classList.remove('hidden');
 
+        // Render LARGE hero portrait on the left side of the encounter panel
+        const heroAvatarEl = document.getElementById('meeting-hero-avatar');
+        const heroLabelEl = document.getElementById('meeting-hero-label');
+        if (heroAvatarEl) {
+          heroAvatarEl.innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-auto object-contain character-shadow', false);
+        }
+        if (heroLabelEl) {
+          heroLabelEl.textContent = hero.name;
+        }
+
+        const bossAvatarEl = document.getElementById('meeting-boss-avatar');
+        const bossShortLabelEl = document.getElementById('meeting-boss-short-label');
         const btn = document.getElementById('meeting-action-btn');
+
         if (ch.isFinalBoss && !isWorldInStormMode()) {
           const count = getDefeatedMastersCount();
-          panel.className = 'bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl p-4 shadow-2xl transition-all';
-          document.getElementById('meeting-boss-avatar').innerHTML = renderCharacterVisual(ch.bossFile, ch.bossName, '#fbbf24', 'h-full w-full object-cover object-top', true);
+          panel.className = 'bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all';
+          if (bossAvatarEl) {
+            bossAvatarEl.className = 'w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-amber-300 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_24px_rgba(253,224,71,0.3)]';
+            bossAvatarEl.innerHTML = renderCharacterVisual(ch.bossFile, ch.bossName, '#fbbf24', 'h-full w-auto object-contain character-shadow', true);
+          }
+          if (bossShortLabelEl) bossShortLabelEl.textContent = 'Mästare Marcus';
           document.getElementById('meeting-chapter-badge').textContent = `Akademins Övermästare • ${count}/7 Draksigill samlade`;
           document.getElementById('meeting-seal-badge').textContent = '👑 Grillsgiaths Storsigill (Låst)';
           document.getElementById('meeting-boss-name').textContent = 'Mästare Marcus – Rådgivare vid Dojon';
           document.getElementById('meeting-topic-desc').textContent = 'Samla alla 7 Draksigill i valfri ordning för att låsa upp den slutgiltiga prövningen.';
-          btn.className = 'w-full md:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-fantasy font-black text-sm tracking-wide shadow-lg cursor-pointer';
+          btn.className = 'w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105';
           btn.textContent = 'TALA MED MÄSTARE MARCUS (E) 💬';
           return;
         }
@@ -3450,10 +3519,17 @@
         const secretRevealed = getPureABossCount() > 0;
 
         panel.className = ch.isFinalBoss
-          ? 'bg-rose-950/85 backdrop-blur-md border-2 border-rose-500 rounded-2xl p-4 shadow-2xl transition-all'
-          : 'bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl p-4 shadow-2xl transition-all';
+          ? 'bg-rose-950/85 backdrop-blur-md border-2 border-rose-500 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all'
+          : 'bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all';
 
-        document.getElementById('meeting-boss-avatar').innerHTML = renderCharacterVisual(ch.bossFile, ch.bossName, ch.bossColor, 'h-full w-full object-cover object-top', true);
+        if (bossAvatarEl) {
+          bossAvatarEl.className = ch.isFinalBoss
+            ? 'w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-rose-950 to-slate-950 border-2 border-rose-400 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_24px_rgba(244,63,94,0.35)]'
+            : 'w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-amber-400 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_20px_rgba(251,191,36,0.28)]';
+          bossAvatarEl.innerHTML = renderCharacterVisual(ch.bossFile, ch.bossName, ch.bossColor, 'h-full w-auto object-contain character-shadow', true);
+        }
+        if (bossShortLabelEl) bossShortLabelEl.textContent = ch.bossName;
+
         document.getElementById('meeting-chapter-badge').textContent = isDone
           ? `${ch.name} • ✓ Erövrad${isPureA ? ' • ⭐ A-Stjärna' : ''}`
           : ch.name;
@@ -3464,8 +3540,8 @@
           : `Område: ${ch.topicLabel}`;
 
         btn.className = ch.isFinalBoss
-          ? 'w-full md:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-fantasy font-black text-sm tracking-wide shadow-lg cursor-pointer'
-          : 'w-full md:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-fantasy font-black text-sm tracking-wide shadow-lg cursor-pointer';
+          ? 'w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105'
+          : 'w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105';
         btn.textContent = isDone
           ? (secretRevealed && !isPureA ? 'UTMANA FÖR A-STJÄRNA (E) ⭐' : 'UTMANA IGEN (E) ⚔️')
           : ch.isFinalBoss ? 'STOPPA FÖRRÄDAREN (E) ⚡' : 'UTMANA I STRID (E) ⚔️';
@@ -3681,7 +3757,7 @@
 
         ctx.save();
         ctx.globalAlpha = 1;
-        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
         const pTag = `🐉 ${hero.name}`;
         const pW = ctx.measureText(pTag).width + 12;
         const pTagY = Math.round(py - 70 - walkBob);
@@ -4079,6 +4155,7 @@
 
         const avatarEl = document.getElementById('map-hero-avatar');
         if (avatarEl) avatarEl.innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-full object-cover object-top', false);
+        updateExternalMeetingPanel(overworld.nearbyEntity);
         document.getElementById('map-hero-name').textContent = `${hero.name} (${hero.title})`;
         document.getElementById('map-hero-title').textContent = isPureAMasterUnlocked()
           ? '👑 A-Mästaren av Grillsgiath'
