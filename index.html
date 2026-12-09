@@ -221,7 +221,7 @@
 
         <div id="theme-selector-list" class="grid grid-cols-2 lg:grid-cols-1 gap-2">
           <button type="button" data-theme="stjarnkarta" onclick="window.GrillsgiathApp && window.GrillsgiathApp.setTheme('stjarnkarta')"
-            class="theme-btn text-left p-2.5 rounded-xl border transition cursor-pointer flex items-center gap-2.5">
+            class="theme-btn text-left p-2.5 rounded-xl border-2 border-amber-400 bg-amber-500/15 shadow-md transition cursor-pointer flex items-center gap-2.5">
             <span class="text-lg shrink-0">🌌</span>
             <div class="min-w-0">
               <div class="font-fantasy text-xs font-bold text-sky-200 truncate">Stjärnkarta</div>
@@ -230,7 +230,7 @@
           </button>
 
           <button type="button" data-theme="krigsbord" onclick="window.GrillsgiathApp && window.GrillsgiathApp.setTheme('krigsbord')"
-            class="theme-btn text-left p-2.5 rounded-xl border transition cursor-pointer flex items-center gap-2.5">
+            class="theme-btn text-left p-2.5 rounded-xl border border-slate-800 bg-slate-900/75 hover:border-amber-500/50 transition cursor-pointer flex items-center gap-2.5">
             <span class="text-lg shrink-0">🔥</span>
             <div class="min-w-0">
               <div class="font-fantasy text-xs font-bold text-amber-200 truncate">Krigsbordet</div>
@@ -239,7 +239,7 @@
           </button>
 
           <button type="button" data-theme="bibliotek" onclick="window.GrillsgiathApp && window.GrillsgiathApp.setTheme('bibliotek')"
-            class="theme-btn text-left p-2.5 rounded-xl border transition cursor-pointer flex items-center gap-2.5">
+            class="theme-btn text-left p-2.5 rounded-xl border border-slate-800 bg-slate-900/75 hover:border-amber-500/50 transition cursor-pointer flex items-center gap-2.5">
             <span class="text-lg shrink-0">📜</span>
             <div class="min-w-0">
               <div class="font-fantasy text-xs font-bold text-orange-200 truncate">Biblioteket</div>
@@ -248,7 +248,7 @@
           </button>
 
           <button type="button" data-theme="storm" onclick="window.GrillsgiathApp && window.GrillsgiathApp.setTheme('storm')"
-            class="theme-btn text-left p-2.5 rounded-xl border transition cursor-pointer flex items-center gap-2.5">
+            class="theme-btn text-left p-2.5 rounded-xl border border-slate-800 bg-slate-900/75 hover:border-amber-500/50 transition cursor-pointer flex items-center gap-2.5">
             <span class="text-lg shrink-0">⚡</span>
             <div class="min-w-0">
               <div class="font-fantasy text-xs font-bold text-indigo-200 truncate">Stormens Klyfta</div>
@@ -331,8 +331,109 @@
           </p>
         </div>
 
-        <!-- 5 Hero Cards (Pre-populated & dynamically updated) -->
-        <div id="hero-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3.5 mb-5"></div>
+        <!-- 5 Hero Cards (Static initial markup + dynamic JS sync) -->
+        <div id="hero-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3.5 mb-5">
+          <div data-hero-id="stella" onclick="window.GrillsgiathApp && window.GrillsgiathApp.selectHero('stella')"
+            class="hero-select-card rounded-2xl p-3.5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between bg-gradient-to-b from-slate-900 to-amber-950/50 border-2 border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.28)]">
+            <div>
+              <div class="relative h-44 w-full rounded-xl bg-slate-900/90 border border-slate-800 mb-3 flex items-end justify-center overflow-hidden p-2">
+                <img src="./hero1.png" alt="Stella" class="h-full w-auto object-contain character-shadow crisp-sprite" onerror="this.style.display='none'" />
+                <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black uppercase">Vald</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-1">
+                <h3 class="font-fantasy text-lg font-bold text-amber-300">Stella</h3>
+                <span class="text-[11px] text-amber-200/80 font-medium">Den Tuffe</span>
+              </div>
+              <div class="text-[11px] font-semibold text-sky-300 mb-1.5">Sköldmö & Drakväktare</div>
+              <p class="text-xs text-slate-300 leading-snug mb-3">Orädd ryttarkadett med fläta och tungt stål. Högsta grund-HP och brutal fysisk styrka.</p>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-slate-800 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">❤️ Livskraft (HP):</span><span class="font-bold text-emerald-400">135</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">⚔️ Styrka (ATK):</span><span class="font-bold text-amber-300">28</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">🔮 Magi (MAG):</span><span class="font-bold text-sky-300">14</span></div>
+            </div>
+          </div>
+
+          <div data-hero-id="nils" onclick="window.GrillsgiathApp && window.GrillsgiathApp.selectHero('nils')"
+            class="hero-select-card rounded-2xl p-3.5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between bg-slate-950/85 border border-slate-800 hover:border-amber-500/60">
+            <div>
+              <div class="relative h-44 w-full rounded-xl bg-slate-900/90 border border-slate-800 mb-3 flex items-end justify-center overflow-hidden p-2">
+                <img src="./hero2.png" alt="Nils" class="h-full w-auto object-contain character-shadow crisp-sprite" onerror="this.style.display='none'" />
+              </div>
+              <div class="flex items-baseline justify-between gap-1">
+                <h3 class="font-fantasy text-lg font-bold text-amber-300">Nils</h3>
+                <span class="text-[11px] text-amber-200/80 font-medium">Runmästaren</span>
+              </div>
+              <div class="text-[11px] font-semibold text-sky-300 mb-1.5">Arkanisk Duellant</div>
+              <p class="text-xs text-slate-300 leading-snug mb-3">Axellångt sandfärgat vågigt hår med magiskt skimmer. Perfekt balans mellan stål och magi.</p>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-slate-800 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">❤️ Livskraft (HP):</span><span class="font-bold text-emerald-400">120</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">⚔️ Styrka (ATK):</span><span class="font-bold text-amber-300">22</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">🔮 Magi (MAG):</span><span class="font-bold text-sky-300">24</span></div>
+            </div>
+          </div>
+
+          <div data-hero-id="felix" onclick="window.GrillsgiathApp && window.GrillsgiathApp.selectHero('felix')"
+            class="hero-select-card rounded-2xl p-3.5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between bg-slate-950/85 border border-slate-800 hover:border-amber-500/60">
+            <div>
+              <div class="relative h-44 w-full rounded-xl bg-slate-900/90 border border-slate-800 mb-3 flex items-end justify-center overflow-hidden p-2">
+                <img src="./hero3.png" alt="Felix" class="h-full w-auto object-contain character-shadow crisp-sprite" onerror="this.style.display='none'" />
+              </div>
+              <div class="flex items-baseline justify-between gap-1">
+                <h3 class="font-fantasy text-lg font-bold text-amber-300">Felix</h3>
+                <span class="text-[11px] text-amber-200/80 font-medium">Klingans Mästare</span>
+              </div>
+              <div class="text-[11px] font-semibold text-sky-300 mb-1.5">Svärdsbersärk</div>
+              <p class="text-xs text-slate-300 leading-snug mb-3">Oöverträffad svärdsfäktare med förödande kritiska träffar i närstrid.</p>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-slate-800 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">❤️ Livskraft (HP):</span><span class="font-bold text-emerald-400">125</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">⚔️ Styrka (ATK):</span><span class="font-bold text-amber-300">30</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">🔮 Magi (MAG):</span><span class="font-bold text-sky-300">12</span></div>
+            </div>
+          </div>
+
+          <div data-hero-id="viggo" onclick="window.GrillsgiathApp && window.GrillsgiathApp.selectHero('viggo')"
+            class="hero-select-card rounded-2xl p-3.5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between bg-slate-950/85 border border-slate-800 hover:border-amber-500/60">
+            <div>
+              <div class="relative h-44 w-full rounded-xl bg-slate-900/90 border border-slate-800 mb-3 flex items-end justify-center overflow-hidden p-2">
+                <img src="./hero4.png" alt="Viggo" class="h-full w-auto object-contain character-shadow crisp-sprite" onerror="this.style.display='none'" />
+              </div>
+              <div class="flex items-baseline justify-between gap-1">
+                <h3 class="font-fantasy text-lg font-bold text-amber-300">Viggo</h3>
+                <span class="text-[11px] text-amber-200/80 font-medium">Den Fyndiga</span>
+              </div>
+              <div class="text-[11px] font-semibold text-sky-300 mb-1.5">Taktiker & Alkemist</div>
+              <p class="text-xs text-slate-300 leading-snug mb-3">Överlistar sina fiender med skarp logik, fällor och alkemiska formler.</p>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-slate-800 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">❤️ Livskraft (HP):</span><span class="font-bold text-emerald-400">115</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">⚔️ Styrka (ATK):</span><span class="font-bold text-amber-300">18</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">🔮 Magi (MAG):</span><span class="font-bold text-sky-300">26</span></div>
+            </div>
+          </div>
+
+          <div data-hero-id="eldna" onclick="window.GrillsgiathApp && window.GrillsgiathApp.selectHero('eldna')"
+            class="hero-select-card rounded-2xl p-3.5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between bg-slate-950/85 border border-slate-800 hover:border-amber-500/60">
+            <div>
+              <div class="relative h-44 w-full rounded-xl bg-slate-900/90 border border-slate-800 mb-3 flex items-end justify-center overflow-hidden p-2">
+                <img src="./hero5.png" alt="Eldna" class="h-full w-auto object-contain character-shadow crisp-sprite" onerror="this.style.display='none'" />
+              </div>
+              <div class="flex items-baseline justify-between gap-1">
+                <h3 class="font-fantasy text-lg font-bold text-amber-300">Eldna</h3>
+                <span class="text-[11px] text-amber-200/80 font-medium">Eldens Dotter</span>
+              </div>
+              <div class="text-[11px] font-semibold text-sky-300 mb-1.5">Drakmagiker</div>
+              <p class="text-xs text-slate-300 leading-snug mb-3">Mästerlig elementarmagiker vars A-attacker spränger fiendens försvar.</p>
+            </div>
+            <div class="space-y-1.5 pt-2 border-t border-slate-800 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">❤️ Livskraft (HP):</span><span class="font-bold text-emerald-400">110</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">⚔️ Styrka (ATK):</span><span class="font-bold text-amber-300">15</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">🔮 Magi (MAG):</span><span class="font-bold text-sky-300">32</span></div>
+            </div>
+          </div>
+        </div>
 
         <!-- Action Footer on Start Screen -->
         <div class="max-w-2xl mx-auto w-full bg-slate-950/90 frame-krigsbord rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -534,7 +635,7 @@
           <!-- Arena 8 Live Lightning Canvas -->
           <canvas id="arena-lightning-canvas" class="hidden absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
-          <!-- Live Pure A-Challenge Status Badge (Subtle/cryptic until first pure-A win!) -->
+          <!-- Live Pure A-Challenge Status Badge -->
           <div class="absolute top-3 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
             <div id="battle-pure-a-pill" class="px-3 py-1 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-200/80 text-[11px] font-semibold shadow-lg whitespace-nowrap">
               🕯️ Brantaste stigen intakt
@@ -605,7 +706,7 @@
               <div class="font-semibold text-amber-200">📚 Snabbformler Ma3c:</div>
               <div>• <strong>Derivata:</strong> D(x<sup>n</sup>) = n·x<sup>n−1</sup>, D(e<sup>kx</sup>) = k·e<sup>kx</sup>, D(a<sup>x</sup>) = a<sup>x</sup>·ln(a)</div>
               <div>• <strong>Integraler:</strong> ∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a), Area = ∫<sub>a</sub><sup>b</sup> (f<sub>övre</sub> − f<sub>undre</sub>) dx</div>
-              <div>• <strong>Triangelsatser:</strong> Area = ½ab·sin C, sin A / a = sin B / b, a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> − 2bc·cos A</div>
+              <div>• <strong>Enhetscirkeln & Triangelsatser:</strong> (cos v, sin v), Area = ½ab·sin C, sin A / a = sin B / b, a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> − 2bc·cos A</div>
             </div>
           </div>
         </div>
@@ -2609,7 +2710,7 @@
       };
 
       // =========================================================================
-      // 3. STATE MANAGEMENT (WITH BULLETPROOF LOCALSTORAGE)
+      // 3. STATE MANAGEMENT & CORE HERO HELPERS
       // =========================================================================
       const state = {
         studentName: '',
@@ -2644,6 +2745,32 @@
         currentQuestion: null,
         usedQuestionIds: {}
       };
+
+      function getSelectedHero() {
+        return HEROES.find(h => h.id === state.selectedHeroId) || HEROES[0];
+      }
+
+      function getComputedHeroStats() {
+        const hero = getSelectedHero();
+        let bonusAtk = 0;
+        let bonusMag = 0;
+        let bonusHp = 0;
+        CHAPTERS.forEach(ch => {
+          if (state.unlockedGear.includes(ch.gear.id)) {
+            bonusAtk += ch.gear.atk;
+            bonusMag += ch.gear.mag;
+            bonusHp += ch.gear.hp;
+          }
+        });
+        return {
+          maxHp: hero.baseHp + bonusHp,
+          atk: hero.baseAtk + bonusAtk,
+          mag: hero.baseMag + bonusMag,
+          bonusAtk,
+          bonusMag,
+          bonusHp
+        };
+      }
 
       function saveProgress() {
         try {
@@ -3182,7 +3309,6 @@
         const initials = name.slice(0, 2).toUpperCase();
         const badge = isBoss ? '🐉' : '⚔️';
 
-        // Special braided hair for Stella, wavy sandy hair for Nils, fiery hair for Eldna
         let extraHair = '';
         if (name === 'Stella') {
           extraHair = `<path d="M92 54 Q108 78 96 112" fill="none" stroke="${hairColor}" stroke-width="8" stroke-linecap="round"/>`;
@@ -3270,75 +3396,144 @@
         dpad: { up: false, down: false, left: false, right: false },
         nearbyEntity: null,
         wisteriaPetals: Array.from({ length: 28 }, () => ({
-          x: 0.08 + Math.random() * 0.28,
-          y: 0.58 + Math.random() * 0.28,
-          vx: 0.0003 + Math.random() * 0.0005,
-          vy: 0.0002 + Math.random() * 0.0004,
-          phase: Math.random() * Math.PI * 2,
-          size: 2.5 + Math.random() * 2.5
+          x: 0.08 + Math.random() * 0.25,
+          y: 0.56 + Math.random() * 0.26,
+          r: 1.8 + Math.random() * 2.2,
+          speed: 0.0005 + Math.random() * 0.0007,
+          phase: Math.random() * Math.PI * 2
         })),
-        volcanoEmbers: Array.from({ length: 18 }, () => ({
-          x: 0.55 + Math.random() * 0.14,
-          y: 0.35 + Math.random() * 0.18,
-          vy: -0.0006 - Math.random() * 0.0008,
-          alpha: 0.5 + Math.random() * 0.5,
-          size: 1.5 + Math.random() * 2
+        sakuraPetals: Array.from({ length: 30 }, () => ({
+          x: 0.45 + Math.random() * 0.26,
+          y: 0.65 + Math.random() * 0.28,
+          r: 2 + Math.random() * 2.4,
+          speed: 0.0006 + Math.random() * 0.0009,
+          phase: Math.random() * Math.PI * 2
         })),
-        worldLightningBolts: [],
-        worldFlashAlpha: 0,
-        dustParticles: []
+        stormBolts: [],
+        lastRenderedMeetingId: null
       };
 
-      function getEntityMapCoords(ch) {
-        if (ch.isSofiaBonus) {
-          return { x: ch.mapX, y: ch.mapY };
-        }
-        if (ch.isFinalBoss && !isWorldInStormMode()) {
-          return { x: ch.mentorMapX, y: ch.mentorMapY };
-        }
-        return { x: ch.mapX, y: ch.mapY };
-      }
-
-      function setupOverworldEvents() {
-        const canvas = document.getElementById('overworld-canvas');
-        if (!canvas) return;
-
-        canvas.addEventListener('click', (e) => {
-          const rect = canvas.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          const clickX = (e.clientX - rect.left) / rect.width;
-          const clickY = (e.clientY - rect.top) / rect.height;
-
-          const allMapEntities = [...CHAPTERS, SOFIA_BONUS_NPC];
-          for (const ent of allMapEntities) {
-            const pos = getEntityMapCoords(ent);
-            if (Math.hypot(clickX - pos.x, clickY - pos.y) < 0.065) {
-              overworld.targetX = pos.x;
-              overworld.targetY = ent.isSofiaBonus ? Math.max(0.15, pos.y - 0.04) : Math.min(0.92, pos.y + 0.045);
-              return;
-            }
-          }
-
-          overworld.targetX = Math.max(0.06, Math.min(0.94, clickX));
-          overworld.targetY = Math.max(0.12, Math.min(0.92, clickY));
+      function getActiveOverworldEntities() {
+        const storm = isWorldInStormMode();
+        const entities = CHAPTERS.map(ch => {
+          const isMentorForm = ch.isFinalBoss && !storm;
+          return {
+            id: ch.id,
+            chapter: ch,
+            isMentorForm,
+            x: isMentorForm ? ch.mentorMapX : ch.mapX,
+            y: isMentorForm ? ch.mentorMapY : ch.mapY,
+            name: isMentorForm ? 'Mästare Marcus' : ch.bossName,
+            file: ch.bossFile,
+            color: isMentorForm ? '#fbbf24' : ch.bossColor,
+            completed: state.completedChapters.includes(ch.id),
+            unlocked: isMentorForm ? true : isChapterUnlocked(ch)
+          };
         });
 
-        const bindDpad = (id, dir) => {
-          const btn = document.getElementById(id);
+        entities.push({
+          id: SOFIA_BONUS_NPC.id,
+          isSofiaBonus: true,
+          sofiaData: SOFIA_BONUS_NPC,
+          x: SOFIA_BONUS_NPC.mapX,
+          y: SOFIA_BONUS_NPC.mapY,
+          name: SOFIA_BONUS_NPC.name,
+          file: SOFIA_BONUS_NPC.file,
+          color: SOFIA_BONUS_NPC.color,
+          completed: state.strictAMode,
+          unlocked: true
+        });
+
+        return entities;
+      }
+
+      function setupOverworldControls() {
+        window.addEventListener('keydown', e => {
+          if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'l') {
+            e.preventDefault();
+            openTeacherPinModal();
+            return;
+          }
+          const activeTag = document.activeElement && document.activeElement.tagName;
+          if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+
+          const key = e.key.toLowerCase();
+          if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
+            overworld.keys[key] = true;
+            overworld.targetX = null;
+            overworld.targetY = null;
+            if (!document.getElementById('view-map').classList.contains('hidden')) {
+              e.preventDefault();
+            }
+          }
+          if ((key === 'e' || key === 'enter' || key === ' ') &&
+              !document.getElementById('view-map').classList.contains('hidden') &&
+              !document.getElementById('subview-overworld').classList.contains('hidden')) {
+            if (overworld.nearbyEntity) {
+              e.preventDefault();
+              triggerNearbyInteraction();
+            }
+          }
+        });
+
+        window.addEventListener('keyup', e => {
+          const key = e.key.toLowerCase();
+          delete overworld.keys[key];
+        });
+
+        const canvas = document.getElementById('overworld-canvas');
+        if (canvas) {
+          const handleCanvasPoint = (clientX, clientY) => {
+            const rect = canvas.getBoundingClientRect();
+            const nx = Math.max(0.06, Math.min(0.94, (clientX - rect.left) / rect.width));
+            const ny = Math.max(0.10, Math.min(0.92, (clientY - rect.top) / rect.height));
+
+            const entities = getActiveOverworldEntities();
+            for (const ent of entities) {
+              const d = Math.hypot(nx - ent.x, ny - ent.y);
+              if (d < 0.065) {
+                const distToPlayer = Math.hypot(overworld.playerX - ent.x, overworld.playerY - ent.y);
+                if (distToPlayer < 0.085) {
+                  overworld.nearbyEntity = ent;
+                  triggerNearbyInteraction();
+                  return;
+                }
+                overworld.targetX = ent.x;
+                overworld.targetY = Math.min(0.92, ent.y + 0.045);
+                return;
+              }
+            }
+            overworld.targetX = nx;
+            overworld.targetY = ny;
+          };
+
+          canvas.addEventListener('click', e => handleCanvasPoint(e.clientX, e.clientY));
+          canvas.addEventListener('touchstart', e => {
+            if (e.touches && e.touches.length > 0) {
+              handleCanvasPoint(e.touches[0].clientX, e.touches[0].clientY);
+            }
+          }, { passive: true });
+        }
+
+        const bindDpad = (btnId, dir) => {
+          const btn = document.getElementById(btnId);
           if (!btn) return;
-          const setOn = (e) => {
+          const start = e => {
             e.preventDefault();
             overworld.dpad[dir] = true;
             overworld.targetX = null;
             overworld.targetY = null;
           };
-          const setOff = () => { overworld.dpad[dir] = false; };
-          btn.addEventListener('pointerdown', setOn);
-          btn.addEventListener('pointerup', setOff);
-          btn.addEventListener('pointerleave', setOff);
-          btn.addEventListener('pointercancel', setOff);
+          const stop = e => {
+            if (e) e.preventDefault();
+            overworld.dpad[dir] = false;
+          };
+          btn.addEventListener('mousedown', start);
+          btn.addEventListener('mouseup', stop);
+          btn.addEventListener('mouseleave', stop);
+          btn.addEventListener('touchstart', start, { passive: false });
+          btn.addEventListener('touchend', stop);
         };
-
         bindDpad('dpad-up', 'up');
         bindDpad('dpad-down', 'down');
         bindDpad('dpad-left', 'left');
@@ -3346,39 +3541,29 @@
       }
 
       function startOverworldLoop() {
-        stopOverworldLoop();
-        updateOverworldStatusHeader();
+        if (overworld.animId) cancelAnimationFrame(overworld.animId);
         const canvas = document.getElementById('overworld-canvas');
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        function tick() {
-          const parent = canvas.parentElement;
-          if (!parent) return;
-          const rect = parent.getBoundingClientRect();
-          const w = Math.max(300, rect.width);
-          const h = Math.max(300, rect.height);
-          const dpr = Math.max(window.devicePixelRatio || 1, 2);
-          const targetW = Math.floor(w * dpr);
-          const targetH = Math.floor(h * dpr);
-
-          if (canvas.width !== targetW || canvas.height !== targetH) {
-            canvas.width = targetW;
-            canvas.height = targetH;
+        function loop() {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const targetW = Math.floor(rect.width * dpr);
+            const targetH = Math.floor(rect.height * dpr);
+            if (canvas.width !== targetW || canvas.height !== targetH) {
+              canvas.width = targetW;
+              canvas.height = targetH;
+            }
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            updateOverworldPhysics();
+            drawOverworldScene(ctx, rect.width, rect.height);
           }
-
-          ctx.save();
-          ctx.scale(dpr, dpr);
-          ctx.imageSmoothingEnabled = false;
-
-          updateOverworldMovement();
-          drawOverworldScene(ctx, w, h);
-          ctx.restore();
-
-          overworld.animId = requestAnimationFrame(tick);
+          overworld.animId = requestAnimationFrame(loop);
         }
-        overworld.animId = requestAnimationFrame(tick);
+        overworld.animId = requestAnimationFrame(loop);
       }
 
       function stopOverworldLoop() {
@@ -3388,63 +3573,7 @@
         }
       }
 
-      function updateOverworldStatusHeader() {
-        const stormMode = isWorldInStormMode();
-        const title = document.getElementById('overworld-world-title');
-        const desc = document.getElementById('overworld-world-desc');
-        if (!title || !desc) return;
-
-        if (stormMode) {
-          title.innerHTML = state.strictAMode ? '⚡ STORM OVER GRILLSGIATH (⭐ A-LÄGE) ⚡' : '⚡ STORM OVER GRILLSGIATH ⚡';
-          title.className = 'font-fantasy font-bold text-rose-400';
-          desc.innerHTML = 'Gå till <strong>Stormtemplet</strong> på bergets topp och stoppa Mästare Marcus!';
-        } else {
-          const count = getDefeatedMastersCount();
-          title.innerHTML = state.strictAMode
-            ? `🐉 Grillsgiaths Övärld (${count}/7 • ⭐ A-Utmaning)`
-            : `🐉 Grillsgiaths Övärld (${count}/7 Draksigill)`;
-          title.className = 'font-fantasy font-bold text-amber-300';
-          desc.innerHTML = 'Styr med <strong>WASD / Piltangenter</strong> eller <strong>klicka</strong> på kartan.';
-        }
-      }
-
-      function spawnWorldMapLightning(w, h) {
-        const startX = w * (0.1 + Math.random() * 0.8);
-        let currX = startX;
-        let currY = 0;
-        const segments = [{ x: currX, y: currY }];
-        const targetY = h * (0.35 + Math.random() * 0.55);
-
-        while (currY < targetY) {
-          currX += (Math.random() - 0.5) * 46;
-          currY += 16 + Math.random() * 24;
-          segments.push({ x: currX, y: currY });
-        }
-
-        const branchOrigin = segments[Math.floor(segments.length * 0.45)] || segments[0];
-        const branch = [{ x: branchOrigin.x, y: branchOrigin.y }];
-        let bx = branchOrigin.x;
-        let by = branchOrigin.y;
-        for (let k = 0; k < 4; k++) {
-          bx += (Math.random() > 0.5 ? 1 : -1) * (14 + Math.random() * 20);
-          by += 14 + Math.random() * 18;
-          branch.push({ x: bx, y: by });
-        }
-
-        overworld.worldLightningBolts.push({
-          segments,
-          branch,
-          alpha: 1.0,
-          width: 2 + Math.random() * 2
-        });
-        overworld.worldFlashAlpha = 0.28;
-
-        if (state.soundEnabled && Math.random() > 0.35) {
-          playSfx('thunder');
-        }
-      }
-
-      function updateOverworldMovement() {
+      function updateOverworldPhysics() {
         const speed = 0.0046;
         let dx = 0;
         let dy = 0;
@@ -3458,572 +3587,492 @@
           const len = Math.hypot(dx, dy);
           dx = (dx / len) * speed;
           dy = (dy / len) * speed;
+          overworld.playerX = Math.max(0.06, Math.min(0.94, overworld.playerX + dx));
+          overworld.playerY = Math.max(0.10, Math.min(0.92, overworld.playerY + dy));
+          if (dx < -0.0001) overworld.facingLeft = true;
+          if (dx > 0.0001) overworld.facingLeft = false;
+          overworld.walkCycle += 0.25;
         } else if (overworld.targetX !== null && overworld.targetY !== null) {
           const tdx = overworld.targetX - overworld.playerX;
           const tdy = overworld.targetY - overworld.playerY;
           const dist = Math.hypot(tdx, tdy);
           if (dist > 0.008) {
-            dx = (tdx / dist) * speed;
-            dy = (tdy / dist) * speed;
+            const vx = (tdx / dist) * speed;
+            const vy = (tdy / dist) * speed;
+            overworld.playerX += vx;
+            overworld.playerY += vy;
+            if (vx < -0.0001) overworld.facingLeft = true;
+            if (vx > 0.0001) overworld.facingLeft = false;
+            overworld.walkCycle += 0.25;
           } else {
             overworld.targetX = null;
             overworld.targetY = null;
+            overworld.walkCycle = 0;
           }
+        } else {
+          overworld.walkCycle = 0;
         }
 
-        if (dx !== 0 || dy !== 0) {
-          overworld.playerX = Math.max(0.05, Math.min(0.95, overworld.playerX + dx));
-          overworld.playerY = Math.max(0.12, Math.min(0.92, overworld.playerY + dy));
-          if (dx < -0.0005) overworld.facingLeft = true;
-          if (dx > 0.0005) overworld.facingLeft = false;
-          overworld.walkCycle += 0.24;
-
-          if (Math.random() < 0.35) {
-            overworld.dustParticles.push({
-              x: overworld.playerX,
-              y: overworld.playerY + 0.02,
-              alpha: 0.75,
-              size: 2 + Math.random() * 2.5
-            });
-          }
-        }
-
-        overworld.wisteriaPetals.forEach(p => {
-          p.phase += 0.04;
-          p.x += p.vx + Math.sin(p.phase) * 0.0003;
-          p.y += p.vy;
-          if (p.x > 0.38 || p.y > 0.88) {
-            p.x = 0.08 + Math.random() * 0.24;
-            p.y = 0.56 + Math.random() * 0.14;
-          }
-        });
-
-        overworld.volcanoEmbers.forEach(e => {
-          e.y += e.vy;
-          e.x += Math.sin(Date.now() * 0.005 + e.y * 20) * 0.0003;
-          e.alpha -= 0.006;
-          if (e.alpha <= 0 || e.y < 0.24) {
-            e.x = 0.56 + Math.random() * 0.10;
-            e.y = 0.42 + Math.random() * 0.08;
-            e.alpha = 0.85;
-          }
-        });
-
-        for (let i = overworld.dustParticles.length - 1; i >= 0; i--) {
-          overworld.dustParticles[i].alpha -= 0.03;
-          overworld.dustParticles[i].y -= 0.0005;
-          if (overworld.dustParticles[i].alpha <= 0) overworld.dustParticles.splice(i, 1);
-        }
-
+        const entities = getActiveOverworldEntities();
         let closest = null;
-        let minDist = 0.085;
-        const allMapEntities = [...CHAPTERS, SOFIA_BONUS_NPC];
-        for (const ent of allMapEntities) {
-          const pos = getEntityMapCoords(ent);
-          const d = Math.hypot(overworld.playerX - pos.x, overworld.playerY - pos.y);
+        let minDist = 0.095;
+        for (const ent of entities) {
+          const d = Math.hypot(overworld.playerX - ent.x, overworld.playerY - ent.y);
           if (d < minDist) {
             minDist = d;
             closest = ent;
           }
         }
-
-        if (closest !== overworld.nearbyEntity) {
-          if (!closest || !closest.isSofiaBonus) {
-            state.sofiaLastReply = '';
-          }
-          overworld.nearbyEntity = closest;
-          updateExternalMeetingPanel(closest);
-        }
+        overworld.nearbyEntity = closest;
+        updateExternalMeetingPanel(closest);
       }
 
-      function updateExternalMeetingPanel(ch) {
-        const idleBox = document.getElementById('meeting-idle-state');
-        const activeBox = document.getElementById('meeting-active-state');
-        const panel = document.getElementById('external-meeting-panel');
-        if (!idleBox || !activeBox || !panel) return;
-
+      function updateExternalMeetingPanel(ent) {
+        const idleEl = document.getElementById('meeting-idle-state');
+        const activeEl = document.getElementById('meeting-active-state');
         const hero = getSelectedHero();
-        const idlePortraitEl = document.getElementById('meeting-idle-hero-portrait');
-        if (idlePortraitEl) {
-          idlePortraitEl.innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-auto object-contain character-shadow', false);
-        }
+        const meetingKey = ent
+          ? `${ent.id}_${hero.id}_${ent.isMentorForm ? 'mentor' : 'boss'}_${state.strictAMode ? 'strictA' : 'norm'}_${state.sofiaLastReply}`
+          : `idle_${hero.id}`;
 
-        if (!ch) {
-          idleBox.classList.remove('hidden');
-          activeBox.classList.add('hidden');
-          panel.className = 'bg-slate-950/92 backdrop-blur-md border-2 border-amber-500/40 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all';
+        if (overworld.lastRenderedMeetingId === meetingKey) return;
+        overworld.lastRenderedMeetingId = meetingKey;
+
+        if (!ent) {
+          if (idleEl) idleEl.classList.remove('hidden');
+          if (activeEl) activeEl.classList.add('hidden');
+          const idleHeroPort = document.getElementById('meeting-idle-hero-portrait');
+          if (idleHeroPort) {
+            idleHeroPort.innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-auto object-contain character-shadow', false);
+          }
           return;
         }
 
-        idleBox.classList.add('hidden');
-        activeBox.classList.remove('hidden');
+        if (idleEl) idleEl.classList.add('hidden');
+        if (activeEl) activeEl.classList.remove('hidden');
 
-        // Render LARGE hero portrait on the left side of the encounter panel
-        const heroAvatarEl = document.getElementById('meeting-hero-avatar');
-        const heroLabelEl = document.getElementById('meeting-hero-label');
-        if (heroAvatarEl) {
-          heroAvatarEl.innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-auto object-contain character-shadow', false);
-        }
-        if (heroLabelEl) {
-          heroLabelEl.textContent = hero.name;
-        }
-
-        const vsBadgeEl = document.getElementById('meeting-vs-badge');
-        const bossAvatarEl = document.getElementById('meeting-boss-avatar');
-        const bossShortLabelEl = document.getElementById('meeting-boss-short-label');
+        const heroAvatar = document.getElementById('meeting-hero-avatar');
+        const heroLabel = document.getElementById('meeting-hero-label');
+        const vsBadge = document.getElementById('meeting-vs-badge');
+        const avatar = document.getElementById('meeting-boss-avatar');
+        const shortLabel = document.getElementById('meeting-boss-short-label');
+        const chBadge = document.getElementById('meeting-chapter-badge');
+        const sealBadge = document.getElementById('meeting-seal-badge');
+        const nameEl = document.getElementById('meeting-boss-name');
+        const descEl = document.getElementById('meeting-topic-desc');
+        const sofiaReplyEl = document.getElementById('meeting-sofia-reply');
         const btn = document.getElementById('meeting-action-btn');
         const secBtn = document.getElementById('meeting-secondary-btn');
-        const sofiaReplyEl = document.getElementById('meeting-sofia-reply');
 
-        if (vsBadgeEl) vsBadgeEl.textContent = ch.isSofiaBonus ? '💬' : 'VS';
-        if (secBtn) secBtn.classList.add('hidden');
-        if (sofiaReplyEl) sofiaReplyEl.classList.add('hidden');
+        if (heroAvatar) {
+          heroAvatar.innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-auto object-contain character-shadow', false);
+        }
+        if (heroLabel) {
+          heroLabel.textContent = `${hero.name}`;
+        }
 
-        // BONUS CHARACTER: SOFIA (SERENA DEL MAR)
-        if (ch.isSofiaBonus) {
-          panel.className = 'bg-gradient-to-r from-slate-950 via-teal-950/50 to-slate-950 backdrop-blur-md border-2 border-teal-400 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all';
-          if (bossAvatarEl) {
-            bossAvatarEl.className = 'w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-teal-950 to-slate-950 border-2 border-teal-300 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_24px_rgba(45,212,191,0.35)]';
-            bossAvatarEl.innerHTML = renderCharacterVisual(ch.file, ch.name, ch.color, 'h-full w-auto object-contain character-shadow', true);
+        if (ent.isSofiaBonus) {
+          const sofia = ent.sofiaData;
+          if (vsBadge) vsBadge.textContent = '✦';
+          if (avatar) {
+            avatar.className = 'w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-teal-950 to-slate-950 border-2 border-teal-400 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_20px_rgba(45,212,191,0.3)]';
+            avatar.innerHTML = renderCharacterVisual(sofia.file, sofia.name, sofia.color, 'h-full w-auto object-contain character-shadow', false);
           }
-          if (bossShortLabelEl) bossShortLabelEl.textContent = 'Sofia';
-          document.getElementById('meeting-chapter-badge').textContent = state.strictAMode
-            ? '🧜‍♀️ Serena del Mar • ⭐ Enbart A-nivå aktivt'
-            : ch.badgeText;
-          document.getElementById('meeting-seal-badge').textContent = ch.pillText;
-          document.getElementById('meeting-boss-name').textContent = ch.fullTitle;
-          document.getElementById('meeting-topic-desc').textContent = ch.promptText;
+          if (shortLabel) {
+            shortLabel.className = 'mt-1 px-2 py-0.5 rounded bg-teal-950/90 border border-teal-500/50 text-[10px] font-bold text-teal-300 uppercase tracking-wider';
+            shortLabel.textContent = 'Sofia';
+          }
+          if (chBadge) {
+            chBadge.className = 'px-2.5 py-0.5 rounded bg-teal-500/20 border border-teal-400/40 text-teal-200 text-[11px] font-bold uppercase tracking-wider';
+            chBadge.textContent = sofia.badgeText;
+          }
+          if (sealBadge) {
+            sealBadge.className = 'px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[11px] font-bold';
+            sealBadge.textContent = state.strictAMode ? '⭐ Reto Nivel A: ACTIVO' : sofia.pillText;
+          }
+          if (nameEl) nameEl.textContent = sofia.fullTitle;
+          if (descEl) descEl.textContent = sofia.promptText;
 
-          if (sofiaReplyEl && state.sofiaLastReply) {
-            sofiaReplyEl.textContent = state.sofiaLastReply;
-            sofiaReplyEl.classList.remove('hidden');
+          if (sofiaReplyEl) {
+            if (state.sofiaLastReply) {
+              sofiaReplyEl.classList.remove('hidden');
+              sofiaReplyEl.textContent = state.sofiaLastReply;
+            } else {
+              sofiaReplyEl.classList.add('hidden');
+            }
           }
 
-          btn.className = 'w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-teal-400 via-emerald-400 to-amber-300 hover:from-teal-300 hover:to-amber-200 text-slate-950 font-fantasy font-black text-xs sm:text-sm tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105';
-          btn.textContent = state.strictAMode
-            ? '⭐ Reto Nivel A Activo (Enbart A-nivå)'
-            : '¡Sí, acepto el reto! (Enbart A-uppgifter)';
-
+          if (btn) {
+            btn.className = 'w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-teal-400 via-emerald-500 to-cyan-500 hover:from-teal-300 hover:to-cyan-400 text-slate-950 font-fantasy font-black text-xs sm:text-sm tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105';
+            btn.textContent = state.strictAMode
+              ? '¡Reto Nivel A activo! (Seguir así) ⭐'
+              : '¡Sí, acepto el reto! (Solo nivel A) ⚔️';
+          }
           if (secBtn) {
             secBtn.classList.remove('hidden');
             secBtn.textContent = state.strictAMode
-              ? 'Volver al modo normal (Återgå till normalt läge)'
-              : 'Prefiero practicar con calma (Normalt läge)';
+              ? 'Volver al entrenamiento normal (E / C / A)'
+              : 'Prefiero practicar con calma (E / C / A)';
           }
           return;
         }
 
-        if (ch.isFinalBoss && !isWorldInStormMode()) {
-          const count = getDefeatedMastersCount();
-          panel.className = 'bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all';
-          if (bossAvatarEl) {
-            bossAvatarEl.className = 'w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-amber-300 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_24px_rgba(253,224,71,0.3)]';
-            bossAvatarEl.innerHTML = renderCharacterVisual(ch.bossFile, ch.bossName, '#fbbf24', 'h-full w-auto object-contain character-shadow', true);
+        if (vsBadge) vsBadge.textContent = 'VS';
+        if (sofiaReplyEl) sofiaReplyEl.classList.add('hidden');
+        if (secBtn) secBtn.classList.add('hidden');
+        if (chBadge) chBadge.className = 'px-2.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider';
+        if (sealBadge) sealBadge.className = 'px-2.5 py-0.5 rounded bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[11px] font-bold';
+        if (avatar) avatar.className = 'w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-amber-400 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_20px_rgba(251,191,36,0.28)]';
+        if (shortLabel) {
+          shortLabel.className = 'mt-1 px-2 py-0.5 rounded bg-amber-950/90 border border-amber-500/50 text-[10px] font-bold text-amber-300 uppercase tracking-wider';
+          shortLabel.textContent = ent.isMentorForm ? 'Marcus' : ent.chapter.bossName;
+        }
+
+        const ch = ent.chapter;
+        if (avatar) {
+          avatar.innerHTML = renderCharacterVisual(ch.bossFile, ent.name, ent.color, 'h-full w-auto object-contain character-shadow', true);
+        }
+
+        if (ent.isMentorForm) {
+          if (vsBadge) vsBadge.textContent = '💬';
+          if (chBadge) chBadge.textContent = 'Akademins Övermästare';
+          if (sealBadge) sealBadge.textContent = `🐉 ${getDefeatedMastersCount()}/7 Draksigill insamlade`;
+          if (nameEl) nameEl.textContent = 'Mästare Marcus – Dojons Övermästare';
+          if (descEl) descEl.textContent = '”Välkommen kadett! Besegra de sju mästarna runt Grillsgiath i valfri ordning för att samla alla Draksigill.”';
+          if (btn) {
+            btn.className = 'w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105';
+            btn.textContent = 'TALA MED MÄSTARE MARCUS (E) 💬';
           }
-          if (bossShortLabelEl) bossShortLabelEl.textContent = 'Mästare Marcus';
-          document.getElementById('meeting-chapter-badge').textContent = `Akademins Övermästare • ${count}/7 Draksigill samlade`;
-          document.getElementById('meeting-seal-badge').textContent = '👑 Grillsgiaths Storsigill (Låst)';
-          document.getElementById('meeting-boss-name').textContent = 'Mästare Marcus – Rådgivare vid Dojon';
-          document.getElementById('meeting-topic-desc').textContent = 'Samla alla 7 Draksigill i valfri ordning för att låsa upp den slutgiltiga prövningen.';
-          btn.className = 'w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105';
-          btn.textContent = 'TALA MED MÄSTARE MARCUS (E) 💬';
+        } else {
+          if (chBadge) chBadge.textContent = ch.isFinalBoss ? 'SLUTPRÖVNING' : `Kapitel ${ch.id} • ${ch.shortName}`;
+          if (sealBadge) sealBadge.textContent = `${ch.seal.icon} ${ch.seal.name}`;
+          if (nameEl) nameEl.textContent = `${ch.bossName} – ${ch.bossTitle}`;
+          if (descEl) descEl.textContent = `Matematik 3c: ${ch.topicLabel}`;
+          if (btn) {
+            btn.className = ch.isFinalBoss
+              ? 'w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105'
+              : 'w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105';
+            btn.textContent = ch.isFinalBoss
+              ? 'UTMANA MARCUS I SLUTSTRID (E) ⚡'
+              : `UTMANA ${ch.bossName.toUpperCase()} (E) ⚔️`;
+          }
+        }
+      }
+
+      function triggerNearbyInteraction() {
+        const ent = overworld.nearbyEntity;
+        if (!ent) return;
+        playSfx('click');
+
+        if (ent.isSofiaBonus) {
+          state.strictAMode = true;
+          state.sofiaLastReply = ent.sofiaData.acceptReply;
+          overworld.lastRenderedMeetingId = null;
+          saveProgress();
+          updateExternalMeetingPanel(ent);
           return;
         }
 
-        const isDone = state.completedChapters.includes(ch.id);
-        const isPureA = state.pureABosses[String(ch.id)] === true;
-        const secretRevealed = getPureABossCount() > 0 || state.strictAMode;
-
-        panel.className = ch.isFinalBoss
-          ? 'bg-rose-950/85 backdrop-blur-md border-2 border-rose-500 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all'
-          : 'bg-slate-950/95 backdrop-blur-md border-2 border-amber-400 rounded-2xl p-4 sm:p-5 shadow-2xl transition-all';
-
-        if (bossAvatarEl) {
-          bossAvatarEl.className = ch.isFinalBoss
-            ? 'w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-rose-950 to-slate-950 border-2 border-rose-400 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_24px_rgba(244,63,94,0.35)]'
-            : 'w-28 h-36 sm:w-32 sm:h-40 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-950 border-2 border-amber-400 overflow-hidden flex items-end justify-center p-1.5 shadow-[0_0_20px_rgba(251,191,36,0.28)]';
-          bossAvatarEl.innerHTML = renderCharacterVisual(ch.bossFile, ch.bossName, ch.bossColor, 'h-full w-auto object-contain character-shadow', true);
+        if (ent.isMentorForm) {
+          openMentorDialogue();
+          return;
         }
-        if (bossShortLabelEl) bossShortLabelEl.textContent = ch.bossName;
-
-        document.getElementById('meeting-chapter-badge').textContent = isDone
-          ? `${ch.name} • ✓ Erövrad${isPureA ? ' • ⭐ A-Stjärna' : ''}`
-          : ch.name;
-        document.getElementById('meeting-seal-badge').textContent = `${ch.seal.icon} ${ch.seal.name}`;
-        document.getElementById('meeting-boss-name').textContent = `${ch.bossName} – ${ch.bossTitle}`;
-        document.getElementById('meeting-topic-desc').textContent = isPureA
-          ? `Område: ${ch.topicLabel} (Besegrad på brantaste stigen!)`
-          : `Område: ${ch.topicLabel}`;
-
-        btn.className = ch.isFinalBoss
-          ? 'w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105'
-          : 'w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-600 hover:from-amber-400 hover:to-yellow-500 text-slate-950 font-fantasy font-black text-sm sm:text-base tracking-wide shadow-xl cursor-pointer transition transform hover:scale-105';
-        btn.textContent = isDone
-          ? (secretRevealed && !isPureA ? 'UTMANA FÖR A-STJÄRNA (E) ⭐' : 'UTMANA IGEN (E) ⚔️')
-          : ch.isFinalBoss ? 'STOPPA FÖRRÄDAREN (E) ⚡' : 'UTMANA I STRID (E) ⚔️';
+        startBattle(ent.chapter.id);
       }
 
-      function acceptSofiaChallenge() {
-        playSfx('victory');
-        state.strictAMode = true;
-        state.sofiaLastReply = SOFIA_BONUS_NPC.acceptReply;
-        saveProgress();
-        updateGlobalHud();
-        updateOverworldStatusHeader();
-        updateExternalMeetingPanel(SOFIA_BONUS_NPC);
-      }
-
-      function declineSofiaChallenge() {
+      function triggerSecondaryInteraction() {
+        const ent = overworld.nearbyEntity;
+        if (!ent || !ent.isSofiaBonus) return;
         playSfx('click');
         state.strictAMode = false;
-        state.sofiaLastReply = SOFIA_BONUS_NPC.declineReply;
+        state.sofiaLastReply = ent.sofiaData.declineReply;
+        overworld.lastRenderedMeetingId = null;
         saveProgress();
-        updateGlobalHud();
-        updateOverworldStatusHeader();
-        updateExternalMeetingPanel(SOFIA_BONUS_NPC);
+        updateExternalMeetingPanel(ent);
       }
 
-      function interactNearbyEntity() {
-        if (!overworld.nearbyEntity) return;
-        const ch = overworld.nearbyEntity;
-        if (ch.isSofiaBonus) {
-          acceptSofiaChallenge();
-          return;
+      function drawProceduralIslandMap(ctx, w, h) {
+        const seaGrad = ctx.createLinearGradient(0, 0, 0, h);
+        seaGrad.addColorStop(0, '#0f2942');
+        seaGrad.addColorStop(0.5, '#163d5c');
+        seaGrad.addColorStop(1, '#0b1e33');
+        ctx.fillStyle = seaGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(w * 0.14, h * 0.78);
+        ctx.bezierCurveTo(w * 0.10, h * 0.55, w * 0.14, h * 0.36, w * 0.28, h * 0.30);
+        ctx.bezierCurveTo(w * 0.38, h * 0.14, w * 0.62, h * 0.12, w * 0.72, h * 0.26);
+        ctx.bezierCurveTo(w * 0.88, h * 0.30, w * 0.90, h * 0.52, w * 0.76, h * 0.66);
+        ctx.bezierCurveTo(w * 0.74, h * 0.84, w * 0.58, h * 0.92, w * 0.42, h * 0.89);
+        ctx.bezierCurveTo(w * 0.26, h * 0.90, w * 0.18, h * 0.85, w * 0.14, h * 0.78);
+        ctx.closePath();
+        ctx.fillStyle = '#d6c39c';
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#92784a';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(w * 0.17, h * 0.75);
+        ctx.bezierCurveTo(w * 0.14, h * 0.55, w * 0.18, h * 0.38, w * 0.30, h * 0.33);
+        ctx.bezierCurveTo(w * 0.40, h * 0.18, w * 0.60, h * 0.16, w * 0.70, h * 0.29);
+        ctx.bezierCurveTo(w * 0.84, h * 0.33, w * 0.85, h * 0.51, w * 0.72, h * 0.64);
+        ctx.bezierCurveTo(w * 0.70, h * 0.80, w * 0.56, h * 0.87, w * 0.43, h * 0.85);
+        ctx.bezierCurveTo(w * 0.28, h * 0.86, w * 0.20, h * 0.81, w * 0.17, h * 0.75);
+        ctx.closePath();
+        ctx.fillStyle = '#3f6236';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(w * 0.41, h * 0.36);
+        ctx.lineTo(w * 0.50, h * 0.14);
+        ctx.lineTo(w * 0.59, h * 0.36);
+        ctx.closePath();
+        ctx.fillStyle = '#475569';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(w * 0.54, h * 0.54);
+        ctx.lineTo(w * 0.61, h * 0.38);
+        ctx.lineTo(w * 0.68, h * 0.54);
+        ctx.closePath();
+        ctx.fillStyle = '#334155';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawAnimatedUkiyoeWaves(ctx, w, h, now, storm) {
+        ctx.save();
+        const waveRows = [0.12, 0.24, 0.88, 0.94];
+        waveRows.forEach((ry, rIdx) => {
+          const yBase = h * ry;
+          const speed = (rIdx % 2 === 0 ? 1 : -1) * (storm ? 0.0022 : 0.001);
+          const phase = now * speed + rIdx * 1.4;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 18) {
+            const wy = yBase + Math.sin(x * 0.025 + phase) * (storm ? 5 : 2.5);
+            if (x === 0) ctx.moveTo(x, wy);
+            else ctx.lineTo(x, wy);
+          }
+          ctx.strokeStyle = storm ? 'rgba(125, 211, 252, 0.38)' : 'rgba(224, 242, 254, 0.22)';
+          ctx.lineWidth = storm ? 2 : 1.3;
+          ctx.stroke();
+        });
+        ctx.restore();
+      }
+
+      function drawCrispMapToken(ctx, x, y, file, name, borderColor, isPlayer = false) {
+        const img = loadedImages[file];
+        const size = isPlayer ? 48 : 44;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(x, y + size * 0.44, size * 0.42, size * 0.16, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.58)';
+        ctx.fill();
+
+        if (img && img.complete && img.naturalWidth > 0) {
+          ctx.drawImage(img, x - size / 2, y - size / 2, size, size);
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y, size * 0.42, 0, Math.PI * 2);
+          ctx.fillStyle = '#1e293b';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = borderColor;
+          ctx.stroke();
+
+          ctx.fillStyle = '#f8fafc';
+          ctx.font = 'bold 13px Cinzel, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(name.slice(0, 2).toUpperCase(), x, y);
         }
-        if (ch.isFinalBoss && !isWorldInStormMode()) {
-          openMentorModal();
-          return;
-        }
-        if (isChapterUnlocked(ch)) {
-          enterChapter(ch.id);
-        }
+        ctx.restore();
       }
 
       function drawOverworldScene(ctx, w, h) {
-        ctx.clearRect(0, 0, w, h);
         const now = Date.now();
-        const stormMode = isWorldInStormMode();
+        const storm = isWorldInStormMode();
 
         if (loadedImages['worldmap.png']) {
-          ctx.save();
-          ctx.globalAlpha = 1;
-          const swayX = Math.sin(now * 0.0012) * 3;
-          const swayY = Math.cos(now * 0.0015) * 2;
-          ctx.drawImage(loadedImages['worldmap.png'], -6 + swayX, -6 + swayY, w + 12, h + 12);
-          ctx.restore();
+          ctx.drawImage(loadedImages['worldmap.png'], 0, 0, w, h);
         } else {
-          drawProceduralIslandMap(ctx, w, h, stormMode);
+          drawProceduralIslandMap(ctx, w, h);
         }
 
-        drawAnimatedUkiyoeWaves(ctx, w, h, now, stormMode);
+        drawAnimatedUkiyoeWaves(ctx, w, h, now, storm);
 
-        overworld.wisteriaPetals.forEach(p => {
-          ctx.save();
-          ctx.translate(p.x * w, p.y * h);
-          ctx.rotate(p.phase);
-          ctx.fillStyle = stormMode ? 'rgba(192, 132, 252, 0.5)' : 'rgba(232, 121, 249, 0.88)';
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        });
-
-        overworld.volcanoEmbers.forEach(e => {
-          ctx.save();
-          ctx.beginPath();
-          ctx.arc(e.x * w, e.y * h, e.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(251, 146, 60, ${e.alpha})`;
-          ctx.fill();
-          ctx.restore();
-        });
-
-        if (stormMode) {
-          const stormGrad = ctx.createLinearGradient(0, 0, 0, h);
-          stormGrad.addColorStop(0, 'rgba(9, 13, 28, 0.6)');
-          stormGrad.addColorStop(0.5, 'rgba(15, 23, 42, 0.36)');
-          stormGrad.addColorStop(1, 'rgba(9, 13, 28, 0.54)');
-          ctx.fillStyle = stormGrad;
+        if (storm) {
+          ctx.fillStyle = 'rgba(12, 16, 36, 0.48)';
           ctx.fillRect(0, 0, w, h);
 
-          ctx.save();
-          for (let c = 0; c < 6; c++) {
-            const cx = (((now * 0.025 + c * 220) % (w + 300)) - 150);
-            const cy = h * (0.06 + (c % 3) * 0.05);
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
-            ctx.beginPath();
-            ctx.arc(cx, cy, 75, 0, Math.PI * 2);
-            ctx.arc(cx + 60, cy + 10, 65, 0, Math.PI * 2);
-            ctx.arc(cx - 55, cy + 12, 60, 0, Math.PI * 2);
-            ctx.fill();
+          if (Math.random() < 0.03) {
+            let lx = w * (0.35 + Math.random() * 0.3);
+            let ly = 0;
+            const segs = [{ x: lx, y: ly }];
+            while (ly < h * 0.65) {
+              lx += (Math.random() - 0.5) * 36;
+              ly += 18 + Math.random() * 22;
+              segs.push({ x: lx, y: ly });
+            }
+            overworld.stormBolts.push({ segs, alpha: 0.9 });
           }
-          ctx.restore();
 
-          if (Math.random() < 0.032) {
-            spawnWorldMapLightning(w, h);
+          for (let i = overworld.stormBolts.length - 1; i >= 0; i--) {
+            const b = overworld.stormBolts[i];
+            ctx.save();
+            ctx.beginPath();
+            ctx.moveTo(b.segs[0].x, b.segs[0].y);
+            for (let j = 1; j < b.segs.length; j++) ctx.lineTo(b.segs[j].x, b.segs[j].y);
+            ctx.strokeStyle = `rgba(125, 211, 252, ${b.alpha})`;
+            ctx.lineWidth = 2.5;
+            ctx.shadowColor = '#38bdf8';
+            ctx.shadowBlur = 14;
+            ctx.stroke();
+            ctx.restore();
+            b.alpha -= 0.07;
+            if (b.alpha <= 0) overworld.stormBolts.splice(i, 1);
           }
         }
+
+        overworld.wisteriaPetals.forEach(p => {
+          p.y += p.speed;
+          p.phase += 0.03;
+          if (p.y > 0.84) p.y = 0.56;
+          ctx.beginPath();
+          ctx.arc((p.x + Math.sin(p.phase) * 0.008) * w, p.y * h, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(216, 180, 254, 0.72)';
+          ctx.fill();
+        });
+
+        overworld.sakuraPetals.forEach(p => {
+          p.y += p.speed;
+          p.x -= p.speed * 0.35;
+          p.phase += 0.035;
+          if (p.y > 0.92) {
+            p.y = 0.65;
+            p.x = 0.45 + Math.random() * 0.26;
+          }
+          ctx.beginPath();
+          ctx.arc((p.x + Math.sin(p.phase) * 0.009) * w, p.y * h, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(251, 207, 232, 0.82)';
+          ctx.fill();
+        });
 
         if (overworld.targetX !== null && overworld.targetY !== null) {
           const tx = overworld.targetX * w;
           const ty = overworld.targetY * h;
-          ctx.save();
+          const pulse = 7 + Math.sin(now * 0.01) * 3;
           ctx.beginPath();
-          ctx.arc(tx, ty, 10 + Math.sin(now * 0.01) * 3, 0, Math.PI * 2);
-          ctx.strokeStyle = '#fde047';
-          ctx.lineWidth = 2.5;
+          ctx.arc(tx, ty, pulse, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.95)';
+          ctx.lineWidth = 2;
           ctx.stroke();
-          ctx.restore();
         }
 
-        overworld.dustParticles.forEach(p => {
+        const entities = getActiveOverworldEntities();
+        entities.forEach(ent => {
+          const ex = ent.x * w;
+          const ey = ent.y * h;
+          const isNear = overworld.nearbyEntity && overworld.nearbyEntity.id === ent.id;
+          const bob = Math.sin(now * 0.004 + (typeof ent.id === 'number' ? ent.id : 9)) * 2.5;
+
           ctx.save();
           ctx.beginPath();
-          ctx.arc(p.x * w, p.y * h, p.size, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(235, 215, 175, ${p.alpha})`;
+          ctx.ellipse(ex, ey + 18, isNear ? 26 : 21, isNear ? 10 : 8, 0, 0, Math.PI * 2);
+          ctx.fillStyle = ent.isSofiaBonus
+            ? (state.strictAMode ? 'rgba(45, 212, 191, 0.48)' : 'rgba(20, 184, 166, 0.35)')
+            : ent.completed
+              ? 'rgba(16, 185, 129, 0.45)'
+              : ent.isMentorForm
+                ? 'rgba(251, 191, 36, 0.45)'
+                : 'rgba(239, 68, 68, 0.38)';
           ctx.fill();
-          ctx.restore();
-        });
-
-        // Draw Bonus Character: Sofia on her sea rock in the southwest ocean
-        {
-          const sx = SOFIA_BONUS_NPC.mapX * w;
-          const sy = SOFIA_BONUS_NPC.mapY * h;
-          const isSofiaNearby = overworld.nearbyEntity && overworld.nearbyEntity.id === 'sofia';
-          const sofiaBob = Math.sin(now * 0.0035) * 2.5;
-
-          // Sea rock beneath Sofia
-          ctx.save();
-          ctx.beginPath();
-          ctx.ellipse(sx, sy + 18, isSofiaNearby ? 36 : 29, isSofiaNearby ? 15 : 12, 0, 0, Math.PI * 2);
-          ctx.fillStyle = '#1e293b';
-          ctx.fill();
-          ctx.strokeStyle = isSofiaNearby ? '#2dd4bf' : '#38bdf8';
-          ctx.lineWidth = isSofiaNearby ? 3 : 2;
+          ctx.lineWidth = isNear ? 2.5 : 1.5;
+          ctx.strokeStyle = ent.isSofiaBonus ? '#5eead4' : ent.completed ? '#34d399' : '#fbbf24';
           ctx.stroke();
           ctx.restore();
 
-          const sofiaImg = loadedImages[SOFIA_BONUS_NPC.file];
-          if (sofiaImg) {
-            const spriteH = 66;
-            const aspect = sofiaImg.width / sofiaImg.height || 0.85;
-            const spriteW = spriteH * aspect;
-            ctx.save();
-            ctx.imageSmoothingEnabled = false;
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.92)';
-            ctx.shadowBlur = 6;
-            ctx.shadowOffsetY = 3;
-            ctx.drawImage(
-              sofiaImg,
-              Math.round(sx - spriteW / 2),
-              Math.round(sy - spriteH + 15 + sofiaBob),
-              Math.round(spriteW),
-              Math.round(spriteH)
-            );
-            ctx.restore();
-          } else {
-            drawCrispMapToken(ctx, sx, sy - 14 + sofiaBob, 'SO', '#0f766e', '#ccfbf1');
-          }
+          drawCrispMapToken(ctx, ex, ey - 8 + bob, ent.file, ent.name, ent.color, false);
 
-          const sofiaTag = state.strictAMode ? '🧜‍♀️ Sofia (⭐ Nivel A)' : '🧜‍♀️ Sofia (Español)';
-          ctx.save();
+          const labelText = ent.isSofiaBonus
+            ? `${state.strictAMode ? '⭐ ' : '🧜‍♀️ '}Sofia`
+            : `${ent.completed ? '✅ ' : ''}${ent.name}`;
           ctx.font = 'bold 11px "Plus Jakarta Sans", sans-serif';
-          const sTextW = ctx.measureText(sofiaTag).width + 14;
-          const sPillY = Math.round(sy - 60);
-          ctx.fillStyle = '#042f2e';
+          const textW = ctx.measureText(labelText).width;
+          ctx.fillStyle = 'rgba(9, 11, 18, 0.88)';
           ctx.beginPath();
-          if (ctx.roundRect) {
-            ctx.roundRect(Math.round(sx - sTextW / 2), sPillY, Math.round(sTextW), 18, 6);
-          } else {
-            ctx.rect(Math.round(sx - sTextW / 2), sPillY, Math.round(sTextW), 18);
-          }
+          ctx.roundRect(ex - textW / 2 - 7, ey + 23, textW + 14, 18, 6);
           ctx.fill();
-          ctx.strokeStyle = '#2dd4bf';
-          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = ent.isSofiaBonus ? '#2dd4bf' : ent.completed ? '#10b981' : '#d4af37';
+          ctx.lineWidth = 1;
           ctx.stroke();
-          ctx.fillStyle = '#99f6e4';
+          ctx.fillStyle = ent.isSofiaBonus ? '#99f6e4' : ent.completed ? '#a7f3d0' : '#fef3c7';
           ctx.textAlign = 'center';
-          ctx.fillText(sofiaTag, Math.round(sx), sPillY + 13);
-          ctx.restore();
-        }
-
-        CHAPTERS.forEach(ch => {
-          if (state.unlockedGear.includes(ch.gear.id)) {
-            bonusAtk += ch.gear.atk;
-            bonusMag += ch.gear.mag;
-            bonusHp += ch.gear.hp;
-          }
+          ctx.fillText(labelText, ex, ey + 35);
         });
 
-        return {
-          maxHp: hero.baseHp + bonusHp,
-          atk: hero.baseAtk + bonusAtk,
-          mag: hero.baseMag + bonusMag,
-          bonusAtk,
-          bonusMag,
-          bonusHp
-        };
+        const hero = getSelectedHero();
+        const px = overworld.playerX * w;
+        const py = overworld.playerY * h;
+        const walkBob = overworld.walkCycle > 0 ? Math.abs(Math.sin(overworld.walkCycle)) * 4 : Math.sin(now * 0.005) * 1.5;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(px, py + 18, 22, 8, 0, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.35)';
+        ctx.fill();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        if (overworld.facingLeft) {
+          ctx.translate(px, 0);
+          ctx.scale(-1, 1);
+          drawCrispMapToken(ctx, 0, py - 10 - walkBob, hero.file, hero.name, hero.color, true);
+        } else {
+          drawCrispMapToken(ctx, px, py - 10 - walkBob, hero.file, hero.name, hero.color, true);
+        }
+        ctx.restore();
       }
 
-      function updateGlobalHud() {
+      function updateOverworldStatusHeader() {
         const count = getDefeatedMastersCount();
-        const pureACount = getPureABossCount();
-        const sealsEl = document.getElementById('hud-seals');
-        const xpEl = document.getElementById('hud-score');
-        const gearEl = document.getElementById('hud-gear-count');
-        const sideSeals = document.getElementById('sidebar-seal-counter');
-        if (sealsEl) sealsEl.textContent = `${count} / 7`;
-        if (xpEl) xpEl.textContent = `${state.xp} XP`;
-        if (gearEl) gearEl.textContent = String(state.unlockedGear.length);
-        if (sideSeals) sideSeals.textContent = `${count}/7`;
+        const storm = isWorldInStormMode();
+        const titleEl = document.getElementById('overworld-world-title');
+        const descEl = document.getElementById('overworld-world-desc');
 
-        // Secret Achievement Sidebar Logic: Vague hint at 0/8 (unless Sofia's A-challenge is active), revealed at 1+/8
-        const headerEl = document.getElementById('achievement-sidebar-header');
-        const sidePureA = document.getElementById('sidebar-pure-a-counter');
-        const hintBox = document.getElementById('achievement-secret-hint-box');
-        const revealedBox = document.getElementById('achievement-pure-a-box');
-        const badgePureA = document.getElementById('achievement-pure-a-badge');
-        const barPureA = document.getElementById('achievement-pure-a-bar');
-        const titlePureA = document.getElementById('achievement-pure-a-title');
-
-        if (pureACount === 0 && !state.strictAMode) {
-          if (headerEl) {
-            headerEl.textContent = '✦ Dold Runa';
-            headerEl.className = 'font-fantasy text-xs font-bold uppercase tracking-wider text-slate-400';
-          }
-          if (sidePureA) {
-            sidePureA.textContent = '???';
-            sidePureA.className = 'text-[11px] font-bold text-slate-500';
-          }
-          if (hintBox) hintBox.classList.remove('hidden');
-          if (revealedBox) revealedBox.classList.add('hidden');
-        } else {
-          if (headerEl) {
-            headerEl.textContent = state.strictAMode ? '⭐ Sofias A-Utmaning' : '🏆 Hemlig Utmärkelse';
-            headerEl.className = 'font-fantasy text-xs font-bold uppercase tracking-wider text-amber-400';
-          }
-          if (sidePureA) {
-            sidePureA.textContent = `${pureACount}/8`;
-            sidePureA.className = 'text-[11px] font-bold text-amber-300';
-          }
-          if (hintBox) hintBox.classList.add('hidden');
-          if (revealedBox) {
-            revealedBox.classList.remove('hidden');
-            revealedBox.className = pureACount === 8
-              ? 'p-2.5 rounded-xl bg-gradient-to-br from-amber-500/25 to-yellow-600/15 border-2 border-amber-400 text-xs shadow-md transition-all'
-              : 'p-2.5 rounded-xl bg-slate-900/75 border border-amber-500/40 text-xs transition-all';
-          }
-          if (badgePureA) {
-            badgePureA.textContent = pureACount === 8 ? '👑 UPPLÅST!' : `${pureACount} / 8`;
-            badgePureA.className = pureACount === 8
-              ? 'px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black'
-              : 'px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 text-[10px] font-bold';
-          }
-          if (barPureA) barPureA.style.width = `${(pureACount / 8) * 100}%`;
-          if (titlePureA) {
-            titlePureA.innerHTML = pureACount === 8
-              ? '<span>👑</span><span class="text-amber-300">A-Mästaren</span>'
-              : '<span>⭐</span><span>A-Mästaren</span>';
-          }
+        if (titleEl) {
+          titleEl.textContent = storm
+            ? `⚡ STORM OVER GRILLSGIATH (${count}/7 Draksigill)`
+            : `🐉 Grillsgiaths Övärld (${count}/7 Draksigill)`;
+        }
+        if (descEl) {
+          descEl.innerHTML = storm
+            ? 'Mästare Marcus väntar vid <strong>Stormtemplet</strong> på bergets topp!'
+            : 'Styr med <strong>WASD / Piltangenter</strong> eller <strong>klicka</strong> på kartan.';
         }
       }
 
-      function renderDraksigillRack() {
-        const rack = document.getElementById('draksigill-rack');
-        const statusEl = document.getElementById('storsigill-status');
-        if (!rack) return;
-
-        const sevenChapters = CHAPTERS.filter(c => !c.isFinalBoss);
-        rack.innerHTML = sevenChapters.map(ch => {
-          const earned = state.completedChapters.includes(ch.id);
-          const pureA = state.pureABosses[String(ch.id)] === true;
-          return `
-            <div class="px-2.5 py-1.5 rounded-xl border ${
-              earned
-                ? 'bg-amber-500/15 border-amber-400/60 text-amber-200'
-                : 'bg-slate-900/60 border-slate-800 text-slate-500'
-            } flex items-center justify-between gap-2 text-xs">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-sm shrink-0">${earned ? ch.seal.icon : '🔒'}</span>
-                <span class="truncate font-medium ${earned ? 'text-amber-100' : ''}">${ch.seal.name}</span>
-              </div>
-              <div class="flex items-center gap-1 shrink-0">
-                ${pureA ? '<span title="Besegrad på brantaste stigen!" class="text-xs">⭐</span>' : ''}
-                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded ${earned ? 'bg-amber-400/20 text-amber-300' : 'bg-slate-800 text-slate-600'}">
-                  ${ch.seal.symbol}
-                </span>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        if (statusEl) {
-          if (state.completedChapters.includes(8)) {
-            statusEl.innerHTML = `<span class="text-emerald-400">👑</span><span class="text-emerald-300 font-semibold">Storsigillet räddat! Grillsgiath är fritt!</span>`;
-          } else if (isWorldInStormMode()) {
-            statusEl.innerHTML = `<span class="text-rose-400 animate-pulse">⚡</span><span class="text-rose-300 font-semibold">Alla 7 sigill samlade! Stoppa Marcus vid Stormtemplet!</span>`;
-          } else {
-            const left = 7 - getDefeatedMastersCount();
-            statusEl.innerHTML = `<span>🔒</span><span>${left} Draksigill kvar att erövra i valfri ordning.</span>`;
-          }
-        }
-      }
-
-      function switchView(viewName) {
-        document.getElementById('view-hero-select').classList.add('hidden');
-        document.getElementById('view-map').classList.add('hidden');
-        document.getElementById('view-battle').classList.add('hidden');
-        stopOverworldLoop();
-        stopArena8Lightning();
-
-        if (viewName === 'hero-select') {
-          document.getElementById('view-hero-select').classList.remove('hidden');
-          renderHeroSelection();
-        } else if (viewName === 'map') {
-          document.getElementById('view-map').classList.remove('hidden');
-          renderWorldMap();
-          if (!document.getElementById('subview-overworld').classList.contains('hidden')) {
-            startOverworldLoop();
-          }
-        } else if (viewName === 'battle') {
-          document.getElementById('view-battle').classList.remove('hidden');
-        }
-      }
-
-      function toggleMapSubView(mode) {
-        playSfx('click');
-        const owBtn = document.getElementById('btn-tab-overworld');
-        const chBtn = document.getElementById('btn-tab-chapters');
-        const owView = document.getElementById('subview-overworld');
-        const chView = document.getElementById('subview-chapters');
-
-        if (mode === 'overworld') {
-          owView.classList.remove('hidden');
-          chView.classList.add('hidden');
-          owBtn.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition cursor-pointer';
-          chBtn.className = 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-xs transition cursor-pointer';
-          startOverworldLoop();
-        } else {
-          stopOverworldLoop();
-          owView.classList.add('hidden');
-          chView.classList.remove('hidden');
-          chBtn.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition cursor-pointer';
-          owBtn.className = 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-xs transition cursor-pointer';
-        }
-      }
-
+      // =========================================================================
+      // 8. UI RENDERING (HEROES, RACK, CHAPTERS, HUD)
+      // =========================================================================
       function renderHeroSelection() {
         const grid = document.getElementById('hero-cards-grid');
         if (!grid) return;
 
         grid.innerHTML = HEROES.map(hero => {
           const isSelected = hero.id === state.selectedHeroId;
+          const borderClass = isSelected
+            ? 'border-2 border-amber-400 bg-gradient-to-b from-slate-900 to-amber-950/50 shadow-[0_0_24px_rgba(251,191,36,0.28)]'
+            : 'border border-slate-800 bg-slate-950/85 hover:border-amber-500/60';
+
           return `
             <div data-hero-id="${hero.id}" onclick="window.GrillsgiathApp && window.GrillsgiathApp.selectHero('${hero.id}')"
-              class="hero-select-card rounded-2xl p-3.5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between ${
-                isSelected
-                  ? 'bg-gradient-to-b from-slate-900 to-amber-950/50 border-2 border-amber-400 shadow-[0_0_24px_rgba(251,191,36,0.28)]'
-                  : 'bg-slate-950/85 border border-slate-800 hover:border-amber-500/60'
-              }">
+              class="hero-select-card rounded-2xl p-3.5 cursor-pointer transition transform hover:-translate-y-1 flex flex-col justify-between ${borderClass}">
               <div>
                 <div class="relative h-44 w-full rounded-xl bg-slate-900/90 border border-slate-800 mb-3 flex items-end justify-center overflow-hidden p-2">
                   ${renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-auto object-contain character-shadow', false)}
@@ -4036,7 +4085,6 @@
                 <div class="text-[11px] font-semibold text-sky-300 mb-1.5">${hero.role}</div>
                 <p class="text-xs text-slate-300 leading-snug mb-3">${hero.desc}</p>
               </div>
-
               <div class="space-y-1.5 pt-2 border-t border-slate-800 text-xs">
                 <div class="flex justify-between">
                   <span class="text-slate-400">❤️ Livskraft (HP):</span>
@@ -4055,238 +4103,341 @@
           `;
         }).join('');
 
-        const current = getSelectedHero();
+        const selected = getSelectedHero();
         const banner = document.getElementById('selected-hero-banner');
-        if (banner) banner.textContent = `${current.name} – ${current.title}`;
+        if (banner) {
+          banner.textContent = `${selected.name} – ${selected.title}`;
+        }
+      }
+
+      function selectHero(heroId) {
+        if (!HEROES.some(h => h.id === heroId)) return;
+        state.selectedHeroId = heroId;
+        overworld.lastRenderedMeetingId = null;
+        playSfx('click');
+        renderHeroSelection();
+        updateGlobalHud();
+        saveProgress();
+      }
+
+      function renderDraksigillRack() {
+        const rack = document.getElementById('draksigill-rack');
+        if (!rack) return;
+        const masters = CHAPTERS.slice(0, 7);
+        rack.innerHTML = masters.map(ch => {
+          const earned = state.completedChapters.includes(ch.id);
+          return `
+            <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-xs ${
+              earned
+                ? 'bg-amber-500/15 border-amber-400/50 text-amber-200'
+                : 'bg-slate-900/70 border-slate-800 text-slate-500'
+            }">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="${earned ? '' : 'grayscale opacity-50'}">${ch.seal.icon}</span>
+                <span class="truncate font-medium">${ch.seal.name.replace(' Draksigill', '')}</span>
+              </div>
+              <span class="text-[10px] font-bold shrink-0">${earned ? '✅' : '○'}</span>
+            </div>
+          `;
+        }).join('');
+
+        const count = getDefeatedMastersCount();
+        const counterEl = document.getElementById('sidebar-seal-counter');
+        if (counterEl) counterEl.textContent = `${count}/7`;
+
+        const statusEl = document.getElementById('storsigill-status');
+        if (statusEl) {
+          if (state.completedChapters.includes(8)) {
+            statusEl.innerHTML = `<span class="text-amber-300 font-bold">👑 Storsigillet Erövrat! Grillsgiath är räddat!</span>`;
+          } else if (isWorldInStormMode()) {
+            statusEl.innerHTML = `<span class="text-rose-300 font-bold">⚡ Storsigillet väckt! Besegra Mästare Marcus!</span>`;
+          } else {
+            statusEl.innerHTML = `<span>🔒</span><span>Samla alla 7 sigill för att väcka Storsigillet.</span>`;
+          }
+        }
+      }
+
+      function updateGlobalHud() {
+        const count = getDefeatedMastersCount();
+        const sealsEl = document.getElementById('hud-seals');
+        const scoreEl = document.getElementById('hud-score');
+        const gearEl = document.getElementById('hud-gear-count');
+        if (sealsEl) sealsEl.textContent = `${count} / 7`;
+        if (scoreEl) scoreEl.textContent = `${state.xp} XP`;
+        if (gearEl) gearEl.textContent = `${state.unlockedGear.length}`;
+
+        const pureACount = getPureABossCount();
+        const pureAMax = CHAPTERS.length;
+        const pureAUnlocked = isPureAMasterUnlocked();
+        const isRevealed = pureACount > 0;
+
+        const sidebarHeader = document.getElementById('achievement-sidebar-header');
+        const sidebarCounter = document.getElementById('sidebar-pure-a-counter');
+        const secretHintBox = document.getElementById('achievement-secret-hint-box');
+        const revealedBox = document.getElementById('achievement-pure-a-box');
+        const pureABox = document.getElementById('achievement-pure-a-box');
+        const pureATitle = document.getElementById('achievement-pure-a-title');
+        const pureABadge = document.getElementById('achievement-pure-a-badge');
+        const pureABar = document.getElementById('achievement-pure-a-bar');
+
+        if (!isRevealed) {
+          if (sidebarHeader) {
+            sidebarHeader.className = 'font-fantasy text-xs font-bold uppercase tracking-wider text-slate-400';
+            sidebarHeader.textContent = '✦ Dold Runa';
+          }
+          if (sidebarCounter) {
+            sidebarCounter.className = 'text-[11px] font-bold text-slate-500';
+            sidebarCounter.textContent = '???';
+          }
+          if (secretHintBox) secretHintBox.classList.remove('hidden');
+          if (revealedBox) revealedBox.classList.add('hidden');
+        } else {
+          if (sidebarHeader) {
+            sidebarHeader.className = 'font-fantasy text-xs font-bold uppercase tracking-wider text-amber-400';
+            sidebarHeader.textContent = '🏆 Hemlig Utmärkelse';
+          }
+          if (sidebarCounter) {
+            sidebarCounter.className = 'text-[11px] font-bold text-amber-300';
+            sidebarCounter.textContent = `${pureACount}/${pureAMax}`;
+          }
+          if (secretHintBox) secretHintBox.classList.add('hidden');
+          if (revealedBox) revealedBox.classList.remove('hidden');
+
+          if (pureABadge) pureABadge.textContent = `${pureACount} / ${pureAMax}`;
+          if (pureABar) pureABar.style.width = `${Math.round((pureACount / pureAMax) * 100)}%`;
+
+          if (pureABox && pureATitle) {
+            if (pureAUnlocked) {
+              pureABox.className = 'p-2.5 rounded-xl bg-gradient-to-br from-amber-500/20 to-yellow-600/15 border border-amber-400 text-xs shadow-md';
+              pureATitle.innerHTML = '<span>👑</span><span class="text-amber-300">A-Mästaren (UPPLÅST!)</span>';
+            } else {
+              pureABox.className = 'p-2.5 rounded-xl bg-slate-900/75 border border-amber-500/40 text-xs transition-all';
+              pureATitle.innerHTML = '<span>⭐</span><span>A-Mästaren</span>';
+            }
+          }
+        }
+
+        const hero = getSelectedHero();
+        const stats = getComputedHeroStats();
+        const mapAvatar = document.getElementById('map-hero-avatar');
+        const mapName = document.getElementById('map-hero-name');
+        const mapTitle = document.getElementById('map-hero-title');
+        const mapStats = document.getElementById('map-hero-stats');
+
+        if (mapAvatar) {
+          mapAvatar.innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-auto object-contain', false);
+        }
+        if (mapName) mapName.textContent = hero.name;
+        if (mapTitle) mapTitle.textContent = hero.title;
+        if (mapStats) {
+          const strictABadge = state.strictAMode
+            ? `<span class="px-2 py-0.5 rounded bg-teal-500/20 border border-teal-400/50 text-teal-200 font-bold">🧜‍♀️ Reto Nivel A</span>`
+            : '';
+          mapStats.innerHTML = `
+            <span>❤️ Max HP: <strong class="text-emerald-400">${stats.maxHp}</strong></span>
+            <span>⚔️ ATK: <strong class="text-amber-300">${stats.atk}</strong></span>
+            <span>🔮 MAG: <strong class="text-sky-300">${stats.mag}</strong></span>
+            ${strictABadge}
+          `;
+        }
       }
 
       function renderWorldMap() {
-        const hero = getSelectedHero();
-        const stats = getComputedHeroStats();
-        const stormMode = isWorldInStormMode();
-        const defeatedSeven = getDefeatedMastersCount();
-
-        const avatarEl = document.getElementById('map-hero-avatar');
-        if (avatarEl) avatarEl.innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-full object-cover object-top', false);
-        updateExternalMeetingPanel(overworld.nearbyEntity);
-        document.getElementById('map-hero-name').textContent = `${hero.name} (${hero.title})`;
-        document.getElementById('map-hero-title').textContent = isPureAMasterUnlocked()
-          ? '👑 A-Mästaren av Grillsgiath'
-          : state.unlockedGear.includes('gear8') ? '🐉 Grillsgiaths Stormästare' : hero.role;
-        document.getElementById('map-hero-stats').innerHTML = `
-          <span>❤️ Max HP: <strong class="text-emerald-400">${stats.maxHp}</strong></span>
-          <span>⚔️ ATK: <strong class="text-amber-300">${stats.atk}</strong></span>
-          <span>🔮 MAG: <strong class="text-sky-300">${stats.mag}</strong></span>
-          <span>🐉 Signatur: <strong class="text-purple-300">${hero.signature}</strong></span>
-        `;
+        updateGlobalHud();
+        renderDraksigillRack();
+        updateOverworldStatusHeader();
 
         const grid = document.getElementById('chapters-grid');
         if (!grid) return;
 
-        const secretRevealed = getPureABossCount() > 0;
-
         grid.innerHTML = CHAPTERS.map(ch => {
-          const isCompleted = state.completedChapters.includes(ch.id);
-          const isPureA = state.pureABosses[String(ch.id)] === true;
-          const isFinal = ch.isFinalBoss;
-          const isUnlocked = isChapterUnlocked(ch);
+          const completed = state.completedChapters.includes(ch.id);
+          const pureAWon = state.pureABosses[String(ch.id)] === true;
+          const unlocked = isChapterUnlocked(ch);
+
+          let statusBadge = '';
+          let cardStyle = '';
+          let btnHtml = '';
+
+          if (completed) {
+            statusBadge = pureAWon
+              ? '<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black">⭐ A-SIGILL</span>'
+              : '<span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">✅ SIGILL ERÖVRAT</span>';
+            cardStyle = 'bg-slate-900/90 border border-emerald-500/50';
+            btnHtml = `<button type="button" onclick="window.GrillsgiathApp && window.GrillsgiathApp.startBattle(${ch.id})"
+              class="w-full py-2 rounded-xl bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 text-xs font-bold transition cursor-pointer">
+              Utmana igen (Träning)
+            </button>`;
+          } else if (unlocked) {
+            statusBadge = ch.isFinalBoss
+              ? '<span class="px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold animate-pulse">⚡ SLUTSTRID</span>'
+              : '<span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[10px] font-black">⚔️ ÖPPEN</span>';
+            cardStyle = ch.isFinalBoss
+              ? 'bg-gradient-to-b from-slate-900 to-rose-950/60 border-2 border-rose-500 shadow-lg'
+              : 'bg-gradient-to-b from-slate-900 to-amber-950/35 border-2 border-amber-400 shadow-lg';
+            btnHtml = `<button type="button" onclick="window.GrillsgiathApp && window.GrillsgiathApp.startBattle(${ch.id})"
+              class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-fantasy font-black text-xs tracking-wide shadow transition cursor-pointer">
+              UTMANA ${ch.bossName.toUpperCase()} ⚔️
+            </button>`;
+          } else {
+            statusBadge = '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">🔒 KRÄVER 7 SIGILL</span>';
+            cardStyle = 'bg-slate-950/80 border border-slate-800 opacity-75';
+            btnHtml = `<button type="button" disabled class="w-full py-2 rounded-xl bg-slate-900 text-slate-500 text-xs font-semibold cursor-not-allowed">
+              Samla alla 7 Draksigill först
+            </button>`;
+          }
 
           return `
-            <div class="rounded-2xl overflow-hidden flex flex-col justify-between transition ${
-              isFinal
-                ? 'bg-gradient-to-b from-rose-950/90 to-slate-950/95 border-2 border-rose-500/70 shadow-lg shadow-rose-950/40'
-                : isCompleted
-                  ? 'bg-slate-950/90 border border-emerald-500/60'
-                  : 'bg-slate-950/90 frame-krigsbord'
-            }">
+            <div class="rounded-2xl p-4 flex flex-col justify-between transition ${cardStyle}">
               <div>
-                <div class="relative h-32 w-full bg-slate-950 overflow-hidden">
-                  <img src="${getImageSrc(ch.arenaFile)}" alt="${ch.name}" class="w-full h-full object-cover"
-                    onerror="this.style.display='none'" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
-                  <div class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                    isCompleted ? 'bg-emerald-600 text-white' : isFinal ? (stormMode ? 'bg-rose-600 text-white' : 'bg-amber-600 text-slate-950') : 'bg-slate-900/95 text-amber-300 border border-amber-500/40'
-                  }">
-                    ${isCompleted ? '✓ Sigill Erövrat' : isFinal ? (stormMode ? '⚡ Slutboss' : `🔒 Låst (${defeatedSeven}/7)`) : `Kapitel ${ch.id} • Öppen`}
-                  </div>
-                  ${isPureA ? '<div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black shadow">⭐ A-Stjärna</div>' : ''}
-                  <div class="absolute bottom-1 right-2 h-20 w-16 flex items-end justify-center">
-                    ${renderCharacterVisual(ch.bossFile, ch.bossName, ch.bossColor, 'h-full w-auto object-contain character-shadow', true)}
-                  </div>
+                <div class="flex justify-between items-center gap-1 mb-2">
+                  <span class="text-[11px] font-bold text-amber-400 uppercase">${ch.isFinalBoss ? 'Slutprövning' : 'Kapitel ' + ch.id}</span>
+                  ${statusBadge}
                 </div>
+                <h3 class="font-fantasy text-base font-bold text-white leading-snug">${ch.shortName}</h3>
+                <div class="text-xs text-slate-400 mb-3">${ch.topicLabel}</div>
 
-                <div class="p-3.5">
-                  <h4 class="font-fantasy text-base font-bold ${isFinal ? 'text-rose-300' : 'text-amber-300'} leading-tight">
-                    ${ch.shortName}
-                  </h4>
-                  <div class="text-xs font-semibold text-slate-200 mt-0.5">
-                    ${isFinal && !stormMode ? 'Mentor: Mästare Marcus (Dojon)' : `Mästare: ${ch.bossName} (${ch.bossHp} HP)`}
+                <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-950/85 border border-slate-800 mb-3">
+                  <div class="w-12 h-14 rounded-lg bg-slate-900 flex items-center justify-center overflow-hidden shrink-0">
+                    ${renderCharacterVisual(ch.bossFile, ch.bossName, ch.bossColor, 'h-full w-auto object-contain', true)}
                   </div>
-                  <p class="text-[11px] text-slate-400 mt-1">${ch.topicLabel}</p>
-
-                  <div class="mt-2.5 pt-2 border-t border-slate-800 flex items-center gap-1.5 text-[11px] text-amber-200/90">
-                    <span>${ch.seal.icon}</span>
-                    <span class="truncate">Draksigill: <strong>${ch.seal.name}</strong></span>
+                  <div class="min-w-0">
+                    <div class="font-fantasy text-sm font-bold text-rose-300 truncate">${ch.bossName}</div>
+                    <div class="text-[11px] text-slate-400 truncate">${ch.bossTitle}</div>
+                    <div class="text-[11px] text-amber-300 mt-0.5">${ch.seal.icon} ${ch.seal.name}</div>
                   </div>
                 </div>
               </div>
-
-              <div class="px-3.5 pb-3.5">
-                ${
-                  isFinal && !stormMode
-                    ? `<div class="space-y-1.5">
-                        <div class="w-full py-1.5 px-2 rounded-xl bg-slate-900 border border-rose-500/30 text-center text-[11px] text-rose-200">
-                          🔒 Samla alla 7 Draksigill (${defeatedSeven}/7)
-                        </div>
-                        <button type="button" onclick="window.GrillsgiathApp && window.GrillsgiathApp.openMentor()"
-                          class="w-full py-2 rounded-xl bg-amber-600/25 hover:bg-amber-600/40 border border-amber-400/50 text-amber-200 font-fantasy font-bold text-xs tracking-wide transition cursor-pointer">
-                          💬 Prata med Mästare Marcus
-                        </button>
-                      </div>`
-                    : isUnlocked
-                      ? `<button type="button" onclick="window.GrillsgiathApp && window.GrillsgiathApp.enterChapter(${ch.id})"
-                          class="w-full py-2 rounded-xl font-fantasy font-bold text-xs tracking-wide transition cursor-pointer ${
-                            isFinal
-                              ? 'bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white shadow'
-                              : isCompleted
-                                ? 'bg-emerald-700/80 hover:bg-emerald-600 text-white'
-                                : 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950'
-                          }">
-                          ${isCompleted ? (secretRevealed && !isPureA ? 'Utmana för A-Stjärna ⭐' : 'Utmana Igen ⚔️') : isFinal ? 'Stoppa Förrädaren ⚡' : 'Utmana Mästaren ⚔️'}
-                        </button>`
-                      : `<div class="w-full py-2 rounded-xl bg-slate-900 border border-slate-800 text-center text-xs text-slate-500">
-                          🔒 Låst
-                        </div>`
-                }
-              </div>
+              <div>${btnHtml}</div>
             </div>
           `;
         }).join('');
       }
 
       // =========================================================================
-      // 9. MENTOR MARCUS & BETRAYAL CUTSCENE
+      // 9. NON-REPEATING QUESTION ENGINE & COMBAT SYSTEM
       // =========================================================================
-      function openMentorModal() {
-        playSfx('click');
-        const marcus = CHAPTERS.find(c => c.isFinalBoss);
-        document.getElementById('mentor-modal-avatar').innerHTML = renderCharacterVisual(marcus.bossFile, marcus.bossName, '#fbbf24', 'h-full w-full object-cover object-top', true);
-        document.getElementById('mentor-wisdom-text').textContent = MARCUS_WISDOM_QUOTES[state.mentorQuoteIdx % MARCUS_WISDOM_QUOTES.length];
-        const count = getDefeatedMastersCount();
-        document.getElementById('mentor-progress-count').textContent = `${count} / 7`;
-        document.getElementById('mentor-next-target').textContent = `${7 - count} sigill kvar i valfri ordning`;
-        document.getElementById('mentor-dialogue-modal').classList.remove('hidden');
-      }
+      function getNextUniqueQuestion(topicKey, tier) {
+        const pool = (QUESTION_BANK[topicKey] && QUESTION_BANK[topicKey][tier]) || [];
+        if (pool.length === 0) return null;
 
-      function triggerWorldBetrayalEvent() {
-        state.betrayalTriggered = true;
-        saveProgress();
-        updateOverworldStatusHeader();
-        renderDraksigillRack();
-
-        const marcus = CHAPTERS.find(c => c.isFinalBoss);
-        document.getElementById('betrayal-modal-avatar').innerHTML = renderCharacterVisual(marcus.bossFile, marcus.bossName, '#f43f5e', 'h-full w-full object-cover object-top', true);
-        document.getElementById('world-betrayal-modal').classList.remove('hidden');
-
-        if (state.soundEnabled) {
-          playSfx('thunder');
-          startAmbientLoop();
+        const bucketKey = `${topicKey}_${tier}`;
+        if (!state.usedQuestionIds[bucketKey]) {
+          state.usedQuestionIds[bucketKey] = new Set();
         }
+        const usedSet = state.usedQuestionIds[bucketKey];
+
+        let available = pool.filter(q => !usedSet.has(q.id));
+        if (available.length === 0) {
+          usedSet.clear();
+          available = [...pool];
+        }
+
+        const chosen = available[Math.floor(Math.random() * available.length)];
+        usedSet.add(chosen.id);
+        saveProgress();
+
+        return {
+          question: chosen,
+          remainingInCycle: available.length - 1,
+          totalInPool: pool.length
+        };
       }
 
-      // =========================================================================
-      // 10. ARENA 8 LIVE LIGHTNING
-      // =========================================================================
       let arenaLightningId = null;
-      let arenaBolts = [];
 
-      function startArena8Lightning() {
-        stopArena8Lightning();
+      function startArenaLightning() {
         const canvas = document.getElementById('arena-lightning-canvas');
         if (!canvas) return;
         canvas.classList.remove('hidden');
         const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const bolts = [];
 
         function render() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          canvas.width = rect.width || 800;
-          canvas.height = rect.height || 340;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-          if (Math.random() < 0.03) {
-            let x = canvas.width * (0.2 + Math.random() * 0.6);
-            let y = 0;
-            const segs = [{ x, y }];
-            while (y < canvas.height * 0.75) {
-              x += (Math.random() - 0.5) * 44;
-              y += 16 + Math.random() * 20;
-              segs.push({ x, y });
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width > 0 && rect.height > 0) {
+            if (canvas.width !== Math.floor(rect.width) || canvas.height !== Math.floor(rect.height)) {
+              canvas.width = Math.floor(rect.width);
+              canvas.height = Math.floor(rect.height);
             }
-            arenaBolts.push({ segs, alpha: 1 });
-            if (state.soundEnabled && Math.random() > 0.5) playSfx('thunder');
-          }
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-          for (let i = arenaBolts.length - 1; i >= 0; i--) {
-            const b = arenaBolts[i];
-            ctx.save();
-            ctx.beginPath();
-            ctx.moveTo(b.segs[0].x, b.segs[0].y);
-            for (let j = 1; j < b.segs.length; j++) ctx.lineTo(b.segs[j].x, b.segs[j].y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${b.alpha * 0.8})`;
-            ctx.lineWidth = 7;
-            ctx.stroke();
-            ctx.strokeStyle = `rgba(255, 255, 255, ${b.alpha})`;
-            ctx.lineWidth = 2.5;
-            ctx.stroke();
-            ctx.restore();
-            b.alpha -= 0.06;
-            if (b.alpha <= 0) arenaBolts.splice(i, 1);
-          }
+            if (Math.random() < 0.045) {
+              let lx = canvas.width * (0.2 + Math.random() * 0.6);
+              let ly = 0;
+              const segs = [{ x: lx, y: ly }];
+              while (ly < canvas.height * 0.72) {
+                lx += (Math.random() - 0.5) * 44;
+                ly += 18 + Math.random() * 24;
+                segs.push({ x: lx, y: ly });
+              }
+              bolts.push({ segs, alpha: 0.95 });
+            }
 
+            for (let i = bolts.length - 1; i >= 0; i--) {
+              const b = bolts[i];
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(b.segs[0].x, b.segs[0].y);
+              for (let j = 1; j < b.segs.length; j++) ctx.lineTo(b.segs[j].x, b.segs[j].y);
+              ctx.strokeStyle = `rgba(125, 211, 252, ${b.alpha})`;
+              ctx.lineWidth = 2.8;
+              ctx.shadowColor = '#38bdf8';
+              ctx.shadowBlur = 16;
+              ctx.stroke();
+              ctx.restore();
+              b.alpha -= 0.07;
+              if (b.alpha <= 0) bolts.splice(i, 1);
+            }
+          }
           arenaLightningId = requestAnimationFrame(render);
         }
+        if (arenaLightningId) cancelAnimationFrame(arenaLightningId);
         arenaLightningId = requestAnimationFrame(render);
       }
 
-      function stopArena8Lightning() {
+      function stopArenaLightning() {
         if (arenaLightningId) {
           cancelAnimationFrame(arenaLightningId);
           arenaLightningId = null;
         }
-        arenaBolts = [];
         const canvas = document.getElementById('arena-lightning-canvas');
         if (canvas) canvas.classList.add('hidden');
       }
 
-      // =========================================================================
-      // 11. COMBAT ENGINE & NON-REPEATING QUESTION SHUFFLER
-      // =========================================================================
-      function enterChapter(chapterId) {
-        playSfx('click');
-        const chapter = CHAPTERS.find(c => c.id === chapterId);
-        if (!chapter) return;
+      function startBattle(chapterId) {
+        const ch = CHAPTERS.find(c => c.id === chapterId);
+        if (!ch) return;
+        if (ch.isFinalBoss && !isWorldInStormMode()) {
+          openMentorDialogue();
+          return;
+        }
 
+        stopOverworldLoop();
+        state.activeChapter = ch;
+        state.usedNonADamage = false;
         const hero = getSelectedHero();
         const stats = getComputedHeroStats();
 
-        const pos = getEntityMapCoords(chapter);
-        overworld.playerX = pos.x;
-        overworld.playerY = Math.min(0.92, pos.y + 0.045);
-        overworld.targetX = null;
-        overworld.targetY = null;
-
-        state.activeChapter = chapter;
-        state.usedNonADamage = false;
         state.heroMaxHp = stats.maxHp;
         state.heroCurrentHp = stats.maxHp;
         state.heroMaxMp = 100;
-        state.heroCurrentMp = 100;
-        state.bossMaxHp = chapter.bossHp;
-        state.bossCurrentHp = chapter.bossHp;
+        state.heroCurrentMp = 50;
+        state.bossMaxHp = ch.bossHp;
+        state.bossCurrentHp = ch.bossHp;
         state.currentTier = null;
         state.currentQuestion = null;
 
-        updatePureABattleBadge();
+        document.getElementById('view-hero-select').classList.add('hidden');
+        document.getElementById('view-map').classList.add('hidden');
+        document.getElementById('view-battle').classList.remove('hidden');
+
+        document.getElementById('battle-chapter-badge').textContent = ch.isFinalBoss ? 'SLUTPRÖVNING • STORSIGILLET' : `Kapitel ${ch.id} • ${ch.seal.name}`;
+        document.getElementById('battle-arena-title').textContent = ch.arenaTitle;
+        document.getElementById('battle-hero-name').textContent = `${hero.name} (${hero.title})`;
+        document.getElementById('battle-boss-name').textContent = `${ch.bossName}`;
+        document.getElementById('battle-boss-topic').textContent = ch.topicLabel;
 
         const bgImg = document.getElementById('arena-bg-img');
         const fallbackBg = document.getElementById('arena-fallback-bg');
@@ -4296,422 +4447,450 @@
           bgImg.classList.add('hidden');
           fallbackBg.classList.remove('hidden');
         };
-        bgImg.src = getImageSrc(chapter.arenaFile);
+        bgImg.src = getImageSrc(ch.arenaFile);
 
-        document.getElementById('battle-chapter-badge').textContent = `${chapter.name} • ${chapter.seal.name}`;
-        document.getElementById('battle-arena-title').textContent = chapter.arenaTitle;
-        document.getElementById('battle-hero-name').textContent = hero.name;
-        document.getElementById('battle-boss-name').textContent = chapter.bossName;
-        document.getElementById('battle-boss-topic').textContent = chapter.topicLabel;
-
-        document.getElementById('tier-e-dmg').textContent = `Skada: ~${Math.round(20 + stats.atk * 0.6)} HP`;
-        document.getElementById('tier-c-dmg').textContent = `Skada: ~${Math.round(30 + (stats.atk + stats.mag) * 0.55)} HP`;
-        document.getElementById('tier-a-dmg').textContent = `Skada: ~${Math.round(42 + stats.mag * 1.1)} HP + 15 HP läkning`;
+        if (ch.isFinalBoss) startArenaLightning();
+        else stopArenaLightning();
 
         document.getElementById('hero-sprite-container').innerHTML = renderCharacterVisual(hero.file, hero.name, hero.color, 'h-full w-auto object-contain', false);
-        document.getElementById('boss-sprite-container').innerHTML = renderCharacterVisual(chapter.bossFile, chapter.bossName, chapter.bossColor, 'h-full w-auto object-contain', true);
+        document.getElementById('boss-sprite-container').innerHTML = renderCharacterVisual(ch.bossFile, ch.bossName, ch.bossColor, 'h-full w-auto object-contain', true);
 
-        updateCombatBars();
-        resetCombatPanels();
-        switchView('battle');
+        const eDmg = Math.round(stats.atk * 0.9 + 12);
+        const cDmg = Math.round(stats.atk * 0.8 + stats.mag * 0.8 + 18);
+        const aDmg = Math.round(stats.mag * 1.4 + stats.atk * 0.6 + 24);
+        document.getElementById('tier-e-dmg').textContent = `Skada: ~${eDmg} HP`;
+        document.getElementById('tier-c-dmg').textContent = `Skada: ~${cDmg} HP`;
+        document.getElementById('tier-a-dmg').textContent = `Skada: ~${aDmg} HP + 15 HP Läkning`;
 
-        if (chapter.id === 8) {
-          startArena8Lightning();
-        }
+        updateStrictAModeCombatButtons();
+        updateBattleBars();
+        resetCombatPanelToTierSelect();
       }
 
-      function updatePureABattleBadge() {
-        const pill = document.getElementById('battle-pure-a-pill');
-        if (!pill) return;
-        const secretRevealed = getPureABossCount() > 0;
+      function updateStrictAModeCombatButtons() {
+        const btnE = document.getElementById('btn-tier-e');
+        const btnC = document.getElementById('btn-tier-c');
+        const subtitle = document.getElementById('combat-tier-subtitle');
+        const eDesc = document.getElementById('tier-e-desc');
+        const cDesc = document.getElementById('tier-c-desc');
 
-        if (!state.usedNonADamage) {
-          if (secretRevealed) {
-            pill.className = 'px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-400/70 text-emerald-200 text-[11px] font-bold shadow-lg whitespace-nowrap';
-            pill.textContent = '⚔️ A-Utmaning aktiv (Enbart A-skada)';
-          } else {
-            pill.className = 'px-3 py-1 rounded-full bg-slate-950/90 border border-amber-500/40 text-amber-200/80 text-[11px] font-semibold shadow-lg whitespace-nowrap';
-            pill.textContent = '🕯️ Brantaste stigen intakt';
+        if (!btnE || !btnC) return;
+
+        if (state.strictAMode) {
+          btnE.disabled = true;
+          btnE.className = 'p-3.5 rounded-xl bg-slate-200/70 border-2 border-slate-400/50 text-left opacity-55 cursor-not-allowed';
+          if (eDesc) eDesc.textContent = '🔒 Låst av Sofias A-utmaning (Reto Nivel A).';
+
+          btnC.disabled = true;
+          btnC.className = 'p-3.5 rounded-xl bg-slate-200/70 border-2 border-slate-400/50 text-left opacity-55 cursor-not-allowed';
+          if (cDesc) cDesc.textContent = '🔒 Låst av Sofias A-utmaning (Reto Nivel A).';
+
+          if (subtitle) {
+            subtitle.innerHTML = '🧜‍♀️ <strong>Sofias A-utmaning aktiv:</strong> Endast Tredje Formen (A-nivå) är tillåten!';
           }
         } else {
-          if (secretRevealed) {
-            pill.className = 'px-3 py-1 rounded-full bg-slate-900/90 border border-slate-600 text-slate-300 text-[11px] font-semibold shadow-lg whitespace-nowrap';
-            pill.textContent = 'E/C-skada använd (Kan utmanas igen för A-stjärna)';
-          } else {
-            pill.className = 'px-3 py-1 rounded-full bg-slate-950/80 border border-slate-700 text-slate-400 text-[11px] shadow-lg whitespace-nowrap';
-            pill.textContent = 'Vanlig stridsstig';
+          btnE.disabled = false;
+          btnE.className = 'p-3.5 rounded-xl bg-white/85 hover:bg-white border-2 border-emerald-700/60 hover:border-emerald-600 text-left transition shadow-sm hover:shadow-md cursor-pointer';
+          if (eDesc) eDesc.textContent = 'Procedurhantering och grundläggande Ma3c-begrepp (+15 MP).';
+
+          btnC.disabled = false;
+          btnC.className = 'p-3.5 rounded-xl bg-white/85 hover:bg-white border-2 border-sky-700/60 hover:border-sky-600 text-left transition shadow-sm hover:shadow-md cursor-pointer';
+          if (cDesc) cDesc.textContent = 'Flerstegsanalys, metodval och samband (+25 MP).';
+
+          if (subtitle) {
+            subtitle.textContent = 'Varje fråga väljs utan upprepning ur mästarens unika frågebank!';
           }
         }
       }
 
-      function updateCombatBars() {
-        const heroHpPct = Math.max(0, Math.min(100, (state.heroCurrentHp / state.heroMaxHp) * 100));
-        const heroMpPct = Math.max(0, Math.min(100, (state.heroCurrentMp / state.heroMaxMp) * 100));
-        const bossHpPct = Math.max(0, Math.min(100, (state.bossCurrentHp / state.bossMaxHp) * 100));
+      function updateBattleBars() {
+        const heroPct = Math.max(0, Math.min(100, (state.heroCurrentHp / state.heroMaxHp) * 100));
+        const mpPct = Math.max(0, Math.min(100, (state.heroCurrentMp / state.heroMaxMp) * 100));
+        const bossPct = Math.max(0, Math.min(100, (state.bossCurrentHp / state.bossMaxHp) * 100));
 
-        document.getElementById('battle-hero-hp-text').textContent = `${state.heroCurrentHp} / ${state.heroMaxHp} HP`;
-        document.getElementById('battle-hero-hp-bar').style.width = `${heroHpPct}%`;
+        document.getElementById('battle-hero-hp-text').textContent = `${Math.max(0, state.heroCurrentHp)} / ${state.heroMaxHp} HP`;
+        document.getElementById('battle-hero-hp-bar').style.width = `${heroPct}%`;
+
         document.getElementById('battle-hero-mp-text').textContent = `${state.heroCurrentMp} / ${state.heroMaxMp} MP`;
-        document.getElementById('battle-hero-mp-bar').style.width = `${heroMpPct}%`;
+        document.getElementById('battle-hero-mp-bar').style.width = `${mpPct}%`;
 
-        document.getElementById('battle-boss-hp-text').textContent = `${state.bossCurrentHp} / ${state.bossMaxHp} HP`;
-        document.getElementById('battle-boss-hp-bar').style.width = `${bossHpPct}%`;
+        document.getElementById('battle-boss-hp-text').textContent = `${Math.max(0, state.bossCurrentHp)} / ${state.bossMaxHp} HP`;
+        document.getElementById('battle-boss-hp-bar').style.width = `${bossPct}%`;
+
+        const pureAPill = document.getElementById('battle-pure-a-pill');
+        if (pureAPill) {
+          if (state.usedNonADamage) {
+            pureAPill.className = 'px-3 py-1 rounded-full bg-slate-950/90 border border-slate-700 text-slate-400 text-[11px] font-medium shadow-lg whitespace-nowrap';
+            pureAPill.textContent = '⚔️ Blandad stridsstil';
+          } else {
+            pureAPill.className = 'px-3 py-1 rounded-full bg-slate-950/90 border border-amber-400/50 text-amber-200 text-[11px] font-bold shadow-lg whitespace-nowrap';
+            pureAPill.textContent = '🕯️ Brantaste stigen intakt (Endast A-skada)';
+          }
+        }
       }
 
-      function resetCombatPanels() {
+      function resetCombatPanelToTierSelect() {
+        updateStrictAModeCombatButtons();
         document.getElementById('attack-tier-selector').classList.remove('hidden');
         document.getElementById('question-box').classList.add('hidden');
         document.getElementById('feedback-box').classList.add('hidden');
-
-        const btnE = document.getElementById('btn-tier-e');
-        const btnC = document.getElementById('btn-tier-c');
-        const descE = document.getElementById('tier-e-desc');
-        const descC = document.getElementById('tier-c-desc');
-        const subEl = document.getElementById('combat-tier-subtitle');
-
-        if (state.strictAMode) {
-          if (btnE) {
-            btnE.disabled = true;
-            btnE.className = 'p-3.5 rounded-xl bg-slate-200/75 border-2 border-slate-400/60 text-left opacity-60 cursor-not-allowed';
-          }
-          if (btnC) {
-            btnC.disabled = true;
-            btnC.className = 'p-3.5 rounded-xl bg-slate-200/75 border-2 border-slate-400/60 text-left opacity-60 cursor-not-allowed';
-          }
-          if (descE) descE.textContent = '🔒 Låst av Sofias spanska utmaning (Enbart Nivel A).';
-          if (descC) descC.textContent = '🔒 Låst av Sofias spanska utmaning (Enbart Nivel A).';
-          if (subEl) subEl.textContent = '🧜‍♀️ Sofias A-Utmaning är aktiv: Endast A-nivå är tillgänglig!';
-          document.getElementById('battle-status-pill').textContent = '⭐ Endast A-nivå (Sofias reto)!';
-        } else {
-          if (btnE) {
-            btnE.disabled = false;
-            btnE.className = 'p-3.5 rounded-xl bg-white/85 hover:bg-white border-2 border-emerald-700/60 hover:border-emerald-600 text-left transition shadow-sm hover:shadow-md cursor-pointer';
-          }
-          if (btnC) {
-            btnC.disabled = false;
-            btnC.className = 'p-3.5 rounded-xl bg-white/85 hover:bg-white border-2 border-sky-700/60 hover:border-sky-600 text-left transition shadow-sm hover:shadow-md cursor-pointer';
-          }
-          if (descE) descE.textContent = 'Procedurhantering och grundläggande Ma3c-begrepp (+15 MP).';
-          if (descC) descC.textContent = 'Flerstegsanalys, metodval och samband (+25 MP).';
-          if (subEl) subEl.textContent = 'Varje fråga väljs utan upprepning ur mästarens unika frågebank!';
-          document.getElementById('battle-status-pill').textContent = 'Välj nästa stridsform!';
-        }
+        document.getElementById('battle-status-pill').textContent = 'Din tur att anfalla!';
+        document.getElementById('current-question-hint').textContent = 'Välj en stridsform nedan för att få en matematisk prövning.';
       }
 
       function selectAttackTier(tier) {
         if (state.strictAMode && tier !== 'A') return;
+        const ch = state.activeChapter;
+        if (!ch) return;
         playSfx('click');
         state.currentTier = tier;
 
-        const topicKey = state.activeChapter.topicKey;
-        const poolKey = `${topicKey}_${tier}`;
-        const pool = QUESTION_BANK[topicKey][tier];
+        const pick = getNextUniqueQuestion(ch.topicKey, tier);
+        if (!pick) return;
 
-        if (!state.usedQuestionIds[poolKey]) {
-          state.usedQuestionIds[poolKey] = new Set();
-        }
-        const usedSet = state.usedQuestionIds[poolKey];
-
-        if (usedSet.size >= pool.length) {
-          usedSet.clear();
-        }
-
-        const available = pool.filter(q => !usedSet.has(q.id));
-        const selected = available[Math.floor(Math.random() * available.length)];
-        usedSet.add(selected.id);
-        saveProgress();
-
-        state.currentQuestion = selected;
-
-        const mappedOptions = selected.options.map((text, idx) => ({
+        const qObj = pick.question;
+        const indexedOptions = qObj.options.map((text, idx) => ({
           text,
-          isCorrect: idx === selected.correct
+          isCorrect: idx === qObj.correct
         }));
-        for (let i = mappedOptions.length - 1; i > 0; i--) {
+        for (let i = indexedOptions.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [mappedOptions[i], mappedOptions[j]] = [mappedOptions[j], mappedOptions[i]];
+          [indexedOptions[i], indexedOptions[j]] = [indexedOptions[j], indexedOptions[i]];
         }
+
+        state.currentQuestion = {
+          ...qObj,
+          shuffledOptions: indexedOptions
+        };
+
+        document.getElementById('attack-tier-selector').classList.add('hidden');
+        document.getElementById('feedback-box').classList.add('hidden');
+        document.getElementById('question-box').classList.remove('hidden');
 
         const badge = document.getElementById('q-grade-badge');
         badge.textContent = `${tier}-nivå`;
-        badge.className = `px-2.5 py-0.5 rounded text-white text-xs font-bold ${
-          tier === 'E' ? 'bg-emerald-700' : tier === 'C' ? 'bg-sky-700' : 'bg-amber-700'
-        }`;
+        badge.className = tier === 'E'
+          ? 'px-2.5 py-0.5 rounded bg-emerald-700 text-white text-xs font-bold'
+          : tier === 'C'
+            ? 'px-2.5 py-0.5 rounded bg-sky-700 text-white text-xs font-bold'
+            : 'px-2.5 py-0.5 rounded bg-amber-700 text-white text-xs font-bold';
 
-        document.getElementById('q-topic-label').textContent = state.activeChapter.topicLabel;
-        document.getElementById('q-pool-counter').textContent = `(Fråga ${usedSet.size}/${pool.length} i banken)`;
-        document.getElementById('q-prompt').innerHTML = selected.q;
-        document.getElementById('current-question-hint').textContent = selected.hint;
+        document.getElementById('q-topic-label').textContent = ch.topicLabel;
+        document.getElementById('q-pool-counter').textContent = `(Unik fråga • ${pick.remainingInCycle} kvar i cykeln)`;
+        document.getElementById('q-prompt').innerHTML = qObj.q;
+        document.getElementById('current-question-hint').innerHTML = qObj.hint;
 
-        const optGrid = document.getElementById('q-options-grid');
-        optGrid.innerHTML = mappedOptions.map((opt, i) => `
-          <button type="button" data-is-correct="${opt.isCorrect ? '1' : '0'}"
-            class="q-option-btn p-3.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-900/25 hover:border-amber-700 text-left font-medium text-slate-900 text-sm sm:text-base transition flex items-center gap-2.5 shadow-sm cursor-pointer">
-            <span class="w-6 h-6 rounded-full bg-amber-900/15 text-amber-950 font-bold text-xs flex items-center justify-center shrink-0">
-              ${['A', 'B', 'C', 'D'][i]}
+        const letters = ['A', 'B', 'C', 'D'];
+        const optionsGrid = document.getElementById('q-options-grid');
+        optionsGrid.innerHTML = indexedOptions.map((opt, idx) => `
+          <button type="button" onclick="window.GrillsgiathApp && window.GrillsgiathApp.submitAnswer(${idx})"
+            class="q-option-btn p-3.5 rounded-xl bg-white hover:bg-amber-50 border-2 border-amber-900/25 hover:border-amber-600 text-left text-slate-900 font-semibold text-sm flex items-center gap-3 transition shadow-sm cursor-pointer">
+            <span class="w-7 h-7 rounded-lg bg-amber-900 text-amber-100 font-fantasy font-bold text-xs flex items-center justify-center shrink-0">
+              ${letters[idx]}
             </span>
-            <span>${opt.text}</span>
+            <span class="leading-snug">${opt.text}</span>
           </button>
         `).join('');
-
-        optGrid.querySelectorAll('.q-option-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const isCorrect = btn.getAttribute('data-is-correct') === '1';
-            submitAnswer(isCorrect, btn);
-          });
-        });
-
-        document.getElementById('attack-tier-selector').classList.add('hidden');
-        document.getElementById('question-box').classList.remove('hidden');
-        document.getElementById('feedback-box').classList.add('hidden');
       }
 
-      function submitAnswer(isCorrect, clickedBtn) {
-        const buttons = document.querySelectorAll('.q-option-btn');
-        buttons.forEach(btn => {
+      function triggerPopup(elId, text, colorClass) {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        el.textContent = text;
+        el.className = `absolute -top-6 font-fantasy font-black text-2xl sm:text-3xl drop-shadow-[0_2px_4px_rgba(0,0,0,1)] anim-damage ${colorClass}`;
+        el.classList.remove('hidden');
+        setTimeout(() => el.classList.add('hidden'), 1150);
+      }
+
+      function handleAnswerSubmit(optionIndex) {
+        const q = state.currentQuestion;
+        const ch = state.activeChapter;
+        if (!q || !ch) return;
+
+        document.querySelectorAll('.q-option-btn').forEach((btn, idx) => {
           btn.disabled = true;
-          btn.classList.remove('hover:bg-amber-50', 'hover:border-amber-700');
-          if (btn.getAttribute('data-is-correct') === '1') {
-            btn.classList.add('bg-emerald-100', 'border-emerald-600', 'text-emerald-950');
+          const opt = q.shuffledOptions[idx];
+          if (opt.isCorrect) {
+            btn.className = 'p-3.5 rounded-xl bg-emerald-100 border-2 border-emerald-600 text-left text-emerald-950 font-bold text-sm flex items-center gap-3';
+          } else if (idx === optionIndex) {
+            btn.className = 'p-3.5 rounded-xl bg-rose-100 border-2 border-rose-600 text-left text-rose-950 font-semibold text-sm flex items-center gap-3';
+          } else {
+            btn.className = 'p-3.5 rounded-xl bg-white/50 border border-slate-300 text-left text-slate-500 text-sm flex items-center gap-3 opacity-60';
           }
         });
-        if (!isCorrect && clickedBtn) {
-          clickedBtn.classList.add('bg-rose-100', 'border-rose-600', 'text-rose-950');
-        }
 
-        state.stats.totalAnswered++;
+        const chosen = q.shuffledOptions[optionIndex];
+        const isCorrect = Boolean(chosen && chosen.isCorrect);
         const stats = getComputedHeroStats();
-        const hero = getSelectedHero();
-        const chapter = state.activeChapter;
-        const tier = state.currentTier;
+        const heroWrap = document.getElementById('hero-sprite-wrap');
+        const bossWrap = document.getElementById('boss-sprite-wrap');
 
+        state.stats.totalAnswered += 1;
+
+        const feedbackBox = document.getElementById('feedback-box');
         const feedbackBanner = document.getElementById('feedback-banner');
         const feedbackTitle = document.getElementById('feedback-title');
-        const feedbackExplanation = document.getElementById('feedback-explanation');
+        const feedbackExp = document.getElementById('feedback-explanation');
         const nextBtn = document.getElementById('feedback-next-btn');
 
+        feedbackBox.classList.remove('hidden');
+
         if (isCorrect) {
-          playSfx('slash');
-          state.stats.totalCorrect++;
-          if (tier === 'E') { state.stats.eCorrect++; state.xp += 25; }
-          if (tier === 'C') { state.stats.cCorrect++; state.xp += 45; }
-          if (tier === 'A') { state.stats.aCorrect++; state.xp += 75; }
+          state.stats.totalCorrect += 1;
+          let dmg = 0;
+          let heal = 0;
+          let mpGain = 0;
+          let xpGain = 0;
 
-          if (tier !== 'A') {
+          if (state.currentTier === 'E') {
             state.usedNonADamage = true;
-            updatePureABattleBadge();
-          }
-
-          let dmg = 30;
-          if (tier === 'E') {
-            dmg = Math.round(20 + stats.atk * 0.6);
-            state.heroCurrentMp = Math.min(state.heroMaxMp, state.heroCurrentMp + 15);
-          } else if (tier === 'C') {
-            dmg = Math.round(30 + (stats.atk + stats.mag) * 0.55);
-            state.heroCurrentMp = Math.min(state.heroMaxMp, state.heroCurrentMp + 25);
+            state.stats.eCorrect += 1;
+            dmg = Math.round(stats.atk * 0.9 + 12);
+            mpGain = 15;
+            xpGain = 25;
+          } else if (state.currentTier === 'C') {
+            state.usedNonADamage = true;
+            state.stats.cCorrect += 1;
+            dmg = Math.round(stats.atk * 0.8 + stats.mag * 0.8 + 18);
+            mpGain = 25;
+            xpGain = 50;
           } else {
-            dmg = Math.round(42 + stats.mag * 1.1);
-            state.heroCurrentMp = Math.min(state.heroMaxMp, state.heroCurrentMp + 35);
-            state.heroCurrentHp = Math.min(state.heroMaxHp, state.heroCurrentHp + 15);
+            state.stats.aCorrect += 1;
+            dmg = Math.round(stats.mag * 1.4 + stats.atk * 0.6 + 24);
+            heal = 15;
+            mpGain = 35;
+            xpGain = 90;
           }
 
           state.bossCurrentHp = Math.max(0, state.bossCurrentHp - dmg);
+          state.heroCurrentHp = Math.min(state.heroMaxHp, state.heroCurrentHp + heal);
+          state.heroCurrentMp = Math.min(state.heroMaxMp, state.heroCurrentMp + mpGain);
+          state.xp += xpGain;
 
-          triggerCombatAnim('hero-sprite-wrap', 'anim-hero-atk');
+          playSfx('slash');
+          heroWrap.classList.remove('anim-idle');
+          heroWrap.classList.add('anim-hero-atk');
           setTimeout(() => {
-            triggerCombatAnim('boss-sprite-wrap', 'anim-hit');
-            showDamagePopup('boss-damage-popup', `−${dmg} HP!`);
+            bossWrap.classList.add('anim-hit');
+            triggerPopup('boss-damage-popup', `−${dmg} HP!`, 'text-amber-300');
           }, 180);
+          setTimeout(() => {
+            heroWrap.classList.remove('anim-hero-atk');
+            heroWrap.classList.add('anim-idle');
+            bossWrap.classList.remove('anim-hit');
+          }, 600);
 
-          feedbackBanner.className = 'p-3.5 rounded-xl border-2 mb-3 bg-emerald-50 border-emerald-600 text-emerald-950';
-          feedbackTitle.textContent = `⚔️ Träff med ${hero.signature}! Du gjorde ${dmg} skada på ${chapter.bossName}!`;
-          feedbackExplanation.innerHTML = `<strong>Lösning:</strong> ${state.currentQuestion.explanation}`;
+          feedbackBanner.className = 'p-3.5 rounded-xl border-2 border-emerald-700 bg-emerald-50 text-emerald-950 mb-3';
+          feedbackTitle.textContent = `⚔️ Träff! Du gjorde ${dmg} skada på ${ch.bossName}${heal > 0 ? ` och läkte +${heal} HP` : ''}! (+${xpGain} XP)`;
+          feedbackExp.innerHTML = `<strong>Lösning:</strong> ${q.explanation}`;
+
+          updateBattleBars();
+          updateGlobalHud();
+          saveProgress();
+
+          if (state.bossCurrentHp <= 0) {
+            nextBtn.textContent = '🐉 Erövra Draksigillet! →';
+            nextBtn.onclick = () => handleVictory(ch);
+          } else {
+            nextBtn.textContent = 'Fortsätt Striden →';
+            nextBtn.onclick = () => resetCombatPanelToTierSelect();
+          }
         } else {
-          playSfx('hit');
-          const bossDmg = Math.max(10, chapter.bossAtk + (tier === 'A' ? 8 : tier === 'C' ? 4 : 0));
+          const bossDmg = ch.bossAtk;
           state.heroCurrentHp = Math.max(0, state.heroCurrentHp - bossDmg);
 
-          triggerCombatAnim('boss-sprite-wrap', 'anim-boss-atk');
+          playSfx('hit');
+          bossWrap.classList.remove('anim-idle');
+          bossWrap.classList.add('anim-boss-atk');
           setTimeout(() => {
-            triggerCombatAnim('hero-sprite-wrap', 'anim-hit');
-            showDamagePopup('hero-damage-popup', `−${bossDmg} HP!`);
+            heroWrap.classList.add('anim-hit');
+            triggerPopup('hero-damage-popup', `−${bossDmg} HP!`, 'text-rose-400');
           }, 180);
+          setTimeout(() => {
+            bossWrap.classList.remove('anim-boss-atk');
+            bossWrap.classList.add('anim-idle');
+            heroWrap.classList.remove('anim-hit');
+          }, 600);
 
-          feedbackBanner.className = 'p-3.5 rounded-xl border-2 mb-3 bg-rose-50 border-rose-600 text-rose-950';
-          feedbackTitle.textContent = `💥 Fel svar! ${chapter.bossName} kontrar och gör ${bossDmg} skada!`;
-          feedbackExplanation.innerHTML = `<strong>Rätt lösning:</strong> ${state.currentQuestion.explanation}`;
-        }
+          const rightOpt = q.shuffledOptions.find(o => o.isCorrect);
+          feedbackBanner.className = 'p-3.5 rounded-xl border-2 border-rose-700 bg-rose-50 text-rose-950 mb-3';
+          feedbackTitle.textContent = `💥 Miss! ${ch.bossName} kontrade för ${bossDmg} skada!`;
+          feedbackExp.innerHTML = `<strong>Rätt svar:</strong> ${rightOpt ? rightOpt.text : ''}<br/><strong>Förklaring:</strong> ${q.explanation}`;
 
-        updateCombatBars();
-        updateGlobalHud();
-        saveProgress();
+          updateBattleBars();
+          saveProgress();
 
-        if (state.bossCurrentHp <= 0) {
-          nextBtn.textContent = `🐉 Seger! Erövra ${chapter.seal.name} →`;
-          nextBtn.onclick = () => handleBattleVictory();
-        } else if (state.heroCurrentHp <= 0) {
-          nextBtn.textContent = '💀 Besegrad – Försök Igen →';
-          nextBtn.onclick = () => enterChapter(chapter.id);
-        } else {
-          nextBtn.textContent = 'Nästa Runda →';
-          nextBtn.onclick = () => resetCombatPanels();
-        }
-
-        document.getElementById('feedback-box').classList.remove('hidden');
-      }
-
-      function triggerCombatAnim(wrapId, className) {
-        const el = document.getElementById(wrapId);
-        if (!el) return;
-        el.classList.remove('anim-hero-atk', 'anim-boss-atk', 'anim-hit');
-        void el.offsetWidth;
-        el.classList.add(className);
-        setTimeout(() => el.classList.remove(className), 520);
-      }
-
-      function showDamagePopup(popupId, text) {
-        const el = document.getElementById(popupId);
-        if (!el) return;
-        el.textContent = text;
-        el.classList.remove('hidden', 'anim-damage');
-        void el.offsetWidth;
-        el.classList.add('anim-damage');
-        setTimeout(() => el.classList.add('hidden'), 1100);
-      }
-
-      function showSecretAchievementModal(isFullUnlock, count) {
-        const modal = document.getElementById('pure-a-achievement-modal');
-        const badge = document.getElementById('pure-a-modal-badge');
-        const icon = document.getElementById('pure-a-modal-icon');
-        const title = document.getElementById('pure-a-modal-title');
-        const desc = document.getElementById('pure-a-modal-desc');
-        const sub = document.getElementById('pure-a-modal-sub');
-
-        if (isFullUnlock) {
-          badge.textContent = '👑 LEGENDARY HEMLIG UTMÄRKELSE UPPLÅST 👑';
-          icon.textContent = '👑';
-          title.textContent = 'A-MÄSTAREN AV GRILLSGIATH';
-          desc.innerHTML = 'Otroligt! Du har besegrat <strong>samtliga 8 mästare</strong> i Grillsgiath genom att <strong>enbart skada dem med A-uppgifter</strong> i Matematik 3c!';
-          sub.textContent = '⭐ 8 / 8 A-Stjärnor erövrade • Stjärnornas Krona är nu din!';
-        } else {
-          badge.textContent = '🕯️ HEMLIG RUNA AVSLÖJAD 🕯️';
-          icon.textContent = '⭐';
-          title.textContent = 'STJÄRNORNAS STIG: A-MÄSTAREN';
-          desc.innerHTML = 'Du har besegrat en mästare genom att <strong>enbart</strong> utdela skada med A-uppgifter! Fortsätt på den brantaste stigen mot alla 8 mästare för att väcka <strong>A-Mästarens Krona</strong>.';
-          sub.textContent = `⭐ ${count} / 8 A-Stjärnor erövrade • +150 Bonus-XP!`;
-        }
-
-        modal.classList.remove('hidden');
-      }
-
-      function handleBattleVictory() {
-        playSfx('victory');
-        const chapter = state.activeChapter;
-        const wasAlreadyStorm = isWorldInStormMode();
-        const prevPureACount = getPureABossCount();
-        const isFirstCompletion = !state.completedChapters.includes(chapter.id);
-
-        if (isFirstCompletion) {
-          state.completedChapters.push(chapter.id);
-          state.xp += 100;
-        }
-
-        let earnedNewPureAStar = false;
-        if (!state.usedNonADamage) {
-          if (!state.pureABosses[String(chapter.id)]) {
-            state.pureABosses[String(chapter.id)] = true;
-            state.xp += 150;
-            earnedNewPureAStar = true;
+          if (state.heroCurrentHp <= 0) {
+            nextBtn.textContent = '💀 Nederlag – Återvänd till kartan';
+            nextBtn.onclick = () => exitBattleToMap();
+          } else {
+            nextBtn.textContent = 'Försök Igen →';
+            nextBtn.onclick = () => resetCombatPanelToTierSelect();
           }
         }
+      }
 
-        const isNewGear = !state.unlockedGear.includes(chapter.gear.id);
-        if (isNewGear) {
-          state.unlockedGear.push(chapter.gear.id);
+      function handleVictory(ch) {
+        playSfx('victory');
+        stopArenaLightning();
+        const isFirstWin = !state.completedChapters.includes(ch.id);
+        if (isFirstWin) {
+          state.completedChapters.push(ch.id);
+          state.xp += 150;
+        }
+        if (!state.unlockedGear.includes(ch.gear.id)) {
+          state.unlockedGear.push(ch.gear.id);
         }
 
-        const newPureACount = getPureABossCount();
-        const justReachedSevenMasters = !wasAlreadyStorm && isSevenMastersDefeated();
-        const justRevealedSecret = prevPureACount === 0 && newPureACount > 0;
-        const justUnlockedPureAMaster = prevPureACount < 8 && newPureACount === 8;
+        const wasPureAMaster = isPureAMasterUnlocked();
+        const wasRevealedBefore = getPureABossCount() > 0;
+        let earnedPureAThisBattle = false;
+        if (!state.usedNonADamage && !state.pureABosses[String(ch.id)]) {
+          state.pureABosses[String(ch.id)] = true;
+          earnedPureAThisBattle = true;
+          state.xp += 100;
+        }
+        const nowRevealed = getPureABossCount() > 0;
+        const justUnlockedPureAMaster = !wasPureAMaster && isPureAMasterUnlocked();
 
         saveProgress();
         updateGlobalHud();
         renderDraksigillRack();
-        renderWorldMap();
 
-        const finishPostVictory = () => {
-          switchView('map');
-          if (justUnlockedPureAMaster || justRevealedSecret) {
-            playSfx('victory');
-            showSecretAchievementModal(justUnlockedPureAMaster, newPureACount);
-            if (justReachedSevenMasters) {
-              document.getElementById('btn-close-pure-a-modal').onclick = () => {
-                document.getElementById('pure-a-achievement-modal').classList.add('hidden');
-                triggerWorldBetrayalEvent();
-              };
-            }
-          } else if (justReachedSevenMasters) {
-            triggerWorldBetrayalEvent();
+        const shouldTriggerBetrayal = !ch.isFinalBoss && isSevenMastersDefeated() && !state.betrayalTriggered;
+
+        document.getElementById('unlock-seal-banner').textContent = ch.isFinalBoss
+          ? '👑 GRILLSGIATHS STORSIGILL ERÖVRAT! 👑'
+          : `🐉 ${ch.seal.name.toUpperCase()} ERÖVRAT! 🐉`;
+        document.getElementById('unlock-gear-icon').textContent = ch.seal.icon;
+        document.getElementById('unlock-gear-name').textContent = ch.gear.name;
+        document.getElementById('unlock-gear-bonus').textContent = ch.gear.bonusText;
+        document.getElementById('unlock-gear-desc').textContent = earnedPureAThisBattle
+          ? `${ch.gear.desc} Dessutom vann du striden med ENBART A-skada (⭐ ${getPureABossCount()}/8)!`
+          : ch.gear.desc;
+
+        const modal = document.getElementById('gear-unlock-modal');
+        modal.classList.remove('hidden');
+
+        document.getElementById('btn-close-gear-unlock').onclick = () => {
+          modal.classList.add('hidden');
+          exitBattleToMap();
+
+          if (justUnlockedPureAMaster) {
+            showPureAMasterModal('full');
+          } else if (earnedPureAThisBattle && !wasRevealedBefore && nowRevealed) {
+            showPureAMasterModal('discovery');
+          }
+
+          if (shouldTriggerBetrayal) {
+            state.betrayalTriggered = true;
+            saveProgress();
+            setOuterTheme('storm');
+            triggerBetrayalCutscene();
+          } else if (ch.isFinalBoss) {
+            openReceiptModal();
           }
         };
+      }
 
-        if (isNewGear) {
-          document.getElementById('unlock-seal-banner').textContent = earnedNewPureAStar
-            ? `🐉 ${chapter.seal.name} + ⭐ A-Stjärna Erövrad! 🐉`
-            : `🐉 ${chapter.seal.name} Erövrat! 🐉`;
-          document.getElementById('unlock-gear-icon').textContent = chapter.gear.icon;
-          document.getElementById('unlock-gear-name').textContent = chapter.gear.name;
-          document.getElementById('unlock-gear-bonus').textContent = chapter.gear.bonusText;
-          document.getElementById('unlock-gear-desc').textContent = chapter.gear.desc;
-          document.getElementById('gear-unlock-modal').classList.remove('hidden');
+      function showPureAMasterModal(mode = 'full') {
+        const count = getPureABossCount();
+        const badgeEl = document.getElementById('pure-a-modal-badge');
+        const iconEl = document.getElementById('pure-a-modal-icon');
+        const titleEl = document.getElementById('pure-a-modal-title');
+        const descEl = document.getElementById('pure-a-modal-desc');
+        const subEl = document.getElementById('pure-a-modal-sub');
+        const btnEl = document.getElementById('btn-close-pure-a-modal');
 
-          document.getElementById('btn-close-gear-unlock').onclick = () => {
-            document.getElementById('gear-unlock-modal').classList.add('hidden');
-            finishPostVictory();
-          };
-        } else if (earnedNewPureAStar && !justRevealedSecret && !justUnlockedPureAMaster) {
-          document.getElementById('unlock-seal-banner').textContent = `⭐ NY A-STJÄRNA ERÖVRAD (${newPureACount}/8)! ⭐`;
-          document.getElementById('unlock-gear-icon').textContent = '⭐';
-          document.getElementById('unlock-gear-name').textContent = `A-Stjärna: ${chapter.bossName}`;
-          document.getElementById('unlock-gear-bonus').textContent = '+150 Bonus-XP (Enbart A-uppgifter)';
-          document.getElementById('unlock-gear-desc').textContent = `Du besegrade ${chapter.bossName} utan att använda en enda E- eller C-uppgift!`;
-          document.getElementById('gear-unlock-modal').classList.remove('hidden');
-
-          document.getElementById('btn-close-gear-unlock').onclick = () => {
-            document.getElementById('gear-unlock-modal').classList.add('hidden');
-            finishPostVictory();
-          };
+        if (mode === 'discovery') {
+          if (badgeEl) badgeEl.textContent = '✨ DOLD RUNA AVSLÖJAD ✨';
+          if (iconEl) iconEl.textContent = '⭐';
+          if (titleEl) titleEl.textContent = 'DU HAR VÄCKT DEN HEMLIGA STIGEN!';
+          if (descEl) {
+            descEl.innerHTML = 'Du besegrade en mästare genom att <strong>enbart skada dem med A-uppgifter</strong>! Den hemliga utmärkelsen <strong>A-Mästaren</strong> har nu avslöjats i din sidopanel.';
+          }
+          if (subEl) {
+            subEl.textContent = `⭐ Framsteg: ${count} / 8 mästare besegrade med enbart A-skada!`;
+          }
+          if (btnEl) {
+            btnEl.textContent = 'FORTSÄTT JAKTEN PÅ A-MÄSTAREN ⭐';
+          }
         } else {
-          finishPostVictory();
+          if (badgeEl) badgeEl.textContent = '🏆 HEMLIG UTMÄRKELSE UPPLÅST 🏆';
+          if (iconEl) iconEl.textContent = '👑';
+          if (titleEl) titleEl.textContent = 'A-MÄSTAREN AV GRILLSGIATH';
+          if (descEl) {
+            descEl.innerHTML = 'Otroligt! Du har besegrat <strong>samtliga 8 mästare</strong> i Grillsgiath genom att <strong>enbart skada dem med A-uppgifter</strong> i Matematik 3c!';
+          }
+          if (subEl) {
+            subEl.textContent = '⭐ 8 / 8 A-Stjärnor erövrade • Verifierat på ditt Sigillbevis!';
+          }
+          if (btnEl) {
+            btnEl.textContent = 'HYLLA STJÄRNORNAS KRONA & FORTSÄTT 👑';
+          }
+        }
+
+        const modal = document.getElementById('pure-a-achievement-modal');
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function exitBattleToMap() {
+        stopArenaLightning();
+        document.getElementById('view-battle').classList.add('hidden');
+        document.getElementById('view-hero-select').classList.add('hidden');
+        document.getElementById('view-map').classList.remove('hidden');
+        renderWorldMap();
+        if (!document.getElementById('subview-overworld').classList.contains('hidden')) {
+          startOverworldLoop();
         }
       }
 
       // =========================================================================
-      // 12. GEAR MODAL, RECEIPT MODAL & HIDDEN TEACHER MODE (PIN 6767)
+      // 10. MENTOR MARCUS & BETRAYAL CUTSCENE
+      // =========================================================================
+      function openMentorDialogue() {
+        const count = getDefeatedMastersCount();
+        document.getElementById('mentor-modal-avatar').innerHTML = renderCharacterVisual('marcus.png', 'Mästare Marcus', '#fbbf24', 'h-full w-auto object-contain', true);
+        document.getElementById('mentor-wisdom-text').textContent = MARCUS_WISDOM_QUOTES[state.mentorQuoteIdx % MARCUS_WISDOM_QUOTES.length];
+        document.getElementById('mentor-progress-count').textContent = `${count} / 7`;
+        document.getElementById('mentor-dialogue-modal').classList.remove('hidden');
+      }
+
+      function triggerBetrayalCutscene() {
+        playSfx('thunder');
+        document.getElementById('betrayal-modal-avatar').innerHTML = renderCharacterVisual('marcus.png', 'Mästare Marcus', '#f43f5e', 'h-full w-auto object-contain', true);
+        document.getElementById('world-betrayal-modal').classList.remove('hidden');
+        updateOverworldStatusHeader();
+        renderWorldMap();
+      }
+
+      // =========================================================================
+      // 11. GEAR INVENTORY, RECEIPT & TEACHER DASHBOARD
       // =========================================================================
       function openGearModal() {
         playSfx('click');
+        const hero = getSelectedHero();
         const stats = getComputedHeroStats();
         document.getElementById('gear-modal-stats').innerHTML = `
-          <span>Total Max HP: <strong class="text-emerald-400">${stats.maxHp}</strong> (+${stats.bonusHp})</span>
-          <span>Total ATK: <strong class="text-amber-300">${stats.atk}</strong> (+${stats.bonusAtk})</span>
-          <span>Total MAG: <strong class="text-sky-300">${stats.mag}</strong> (+${stats.bonusMag})</span>
+          <div>Ryttare: <strong class="text-amber-300">${hero.name}</strong></div>
+          <div>Max HP: <strong class="text-emerald-400">${stats.maxHp}</strong> (+${stats.bonusHp})</div>
+          <div>ATK: <strong class="text-amber-300">${stats.atk}</strong> (+${stats.bonusAtk})</div>
+          <div>MAG: <strong class="text-sky-300">${stats.mag}</strong> (+${stats.bonusMag})</div>
         `;
 
         document.getElementById('gear-list-grid').innerHTML = CHAPTERS.map(ch => {
           const unlocked = state.unlockedGear.includes(ch.gear.id);
           return `
-            <div class="p-3 rounded-xl border ${unlocked ? 'bg-slate-950 border-amber-500/50' : 'bg-slate-950/40 border-slate-800 opacity-65'} flex items-center gap-3">
-              <div class="w-12 h-12 rounded-xl ${unlocked ? 'bg-amber-500/20 border border-amber-400' : 'bg-slate-900 border border-slate-700'} flex items-center justify-center text-2xl shrink-0">
+            <div class="p-3 rounded-xl border flex items-center gap-3 ${
+              unlocked ? 'bg-slate-800/90 border-amber-400/60' : 'bg-slate-950/70 border-slate-800 opacity-55'
+            }">
+              <div class="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-2xl shrink-0">
                 ${unlocked ? ch.gear.icon : '🔒'}
               </div>
               <div class="min-w-0">
-                <div class="font-fantasy text-sm font-bold ${unlocked ? 'text-amber-300' : 'text-slate-400'} truncate">
-                  ${unlocked ? ch.gear.name : ch.seal.name}
-                </div>
-                <div class="text-xs text-emerald-400 font-semibold">${unlocked ? ch.gear.bonusText : `Besegra ${ch.bossName} (${ch.shortName})`}</div>
-                <div class="text-[11px] text-slate-400 truncate">${unlocked ? ch.gear.desc : ch.topicLabel}</div>
+                <div class="font-fantasy font-bold text-xs sm:text-sm text-white truncate">${ch.gear.name}</div>
+                <div class="text-xs font-semibold text-emerald-400">${ch.gear.bonusText}</div>
+                <div class="text-[11px] text-slate-400 truncate">${unlocked ? ch.gear.desc : `Besegra ${ch.bossName} i ${ch.shortName}`}</div>
               </div>
             </div>
           `;
@@ -4723,34 +4902,38 @@
       function openReceiptModal() {
         playSfx('click');
         const hero = getSelectedHero();
-        const elapsedMins = Math.max(1, Math.round((Date.now() - state.startTime) / 60000));
-        const acc = state.stats.totalAnswered > 0
-          ? Math.round((state.stats.totalCorrect / state.stats.totalAnswered) * 100)
-          : 0;
-        const sevenCount = getDefeatedMastersCount();
+        const studentName = (document.getElementById('student-name-input').value || state.studentName || '').trim() || 'Ej angivet';
+        const minutes = Math.max(1, Math.round((Date.now() - state.startTime) / 60000));
+        const acc = state.stats.totalAnswered > 0 ? Math.round((state.stats.totalCorrect / state.stats.totalAnswered) * 100) : 0;
+        const sealsCount = getDefeatedMastersCount();
 
         document.getElementById('receipt-date').textContent = `Utfärdat: ${new Date().toLocaleDateString('sv-SE')} kl. ${new Date().toLocaleTimeString('sv-SE', { hour: '2-digit', minute: '2-digit' })}`;
-        document.getElementById('receipt-student-name').textContent = state.studentName.trim() || 'Ryttarkadett (Namn ej ifyllt)';
-        document.getElementById('receipt-hero-time').textContent = `${hero.name} (${hero.title}) • ${elapsedMins} min`;
-        document.getElementById('receipt-chapters').textContent = `${sevenCount} / 7 Draksigill${state.completedChapters.includes(8) ? ' + Storsigillet' : ''}`;
-        document.getElementById('receipt-accuracy').textContent = `${state.xp} XP (${state.stats.totalCorrect}/${state.stats.totalAnswered} rätt, ${acc}%)`;
+        document.getElementById('receipt-student-name').textContent = studentName;
+        document.getElementById('receipt-hero-time').textContent = `${hero.name} • ${minutes} min`;
+        document.getElementById('receipt-chapters').textContent = `${sealsCount} / 7 Draksigill`;
+        document.getElementById('receipt-accuracy').textContent = `${state.xp} XP (${acc}% rätt)`;
 
-        document.getElementById('receipt-e-count').textContent = String(state.stats.eCorrect);
-        document.getElementById('receipt-c-count').textContent = String(state.stats.cCorrect);
-        document.getElementById('receipt-a-count').textContent = String(state.stats.aCorrect);
+        document.getElementById('receipt-e-count').textContent = state.stats.eCorrect;
+        document.getElementById('receipt-c-count').textContent = state.stats.cCorrect;
+        document.getElementById('receipt-a-count').textContent = state.stats.aCorrect;
 
         document.getElementById('receipt-chapter-list').innerHTML = CHAPTERS.map(ch => {
           const done = state.completedChapters.includes(ch.id);
-          const pureA = state.pureABosses[String(ch.id)] === true;
+          const pureADone = state.pureABosses[String(ch.id)] === true;
+          const starTag = pureADone ? ' ⭐' : '';
           return `
-            <div class="p-2 rounded-lg border ${done ? 'bg-emerald-900/15 border-emerald-700/40 text-emerald-950' : 'bg-white/40 border-amber-900/15 text-slate-600'} flex items-center justify-between">
-              <span class="font-semibold truncate">${done ? '✅' : '⬜'} ${ch.seal.name} (${ch.bossName})</span>
-              <span class="text-[11px] ml-1 shrink-0">${pureA ? '⭐ ' : ''}${done ? ch.seal.icon : ''}</span>
+            <div class="flex items-center justify-between px-3 py-1.5 rounded-lg border ${
+              done ? 'bg-emerald-900/15 border-emerald-700/40 text-emerald-950 font-semibold' : 'bg-white/40 border-amber-900/15 text-amber-900/60'
+            }">
+              <span>${done ? '✅' : '⬜'} ${ch.seal.icon} ${ch.seal.name}${starTag}</span>
+              <span class="text-[11px]">${ch.bossName}</span>
             </div>
           `;
         }).join('');
 
         const pureACount = getPureABossCount();
+        const pureAUnlocked = isPureAMasterUnlocked();
+        const isRevealed = pureACount > 0;
         const achBox = document.getElementById('receipt-achievement-box');
         const achIcon = document.getElementById('receipt-achievement-icon');
         const achTitle = document.getElementById('receipt-achievement-title');
@@ -4758,56 +4941,52 @@
         const achStatus = document.getElementById('receipt-achievement-status');
 
         if (achBox && achIcon && achTitle && achDesc && achStatus) {
-          if (pureACount === 0) {
-            achBox.className = 'rounded-xl p-3 border mb-4 flex items-center justify-between gap-3 bg-white/50 border-amber-900/20';
+          if (!isRevealed) {
+            achBox.className = 'rounded-xl p-3 border mb-4 flex items-center justify-between gap-3 bg-white/60 border-amber-900/25';
             achIcon.textContent = '🕯️';
             achTitle.textContent = 'Dold Runa: ???';
             achDesc.textContent = '”Den som enbart väljer den brantaste stigen väcker stjärnornas krona...”';
-            achStatus.className = 'px-2.5 py-1 rounded-lg bg-amber-900/10 text-amber-900/70 text-xs font-bold shrink-0';
-            achStatus.textContent = '???';
-          } else if (pureACount === 8) {
-            achBox.className = 'rounded-xl p-3 border-2 mb-4 flex items-center justify-between gap-3 bg-amber-300/35 border-amber-700';
-            achIcon.textContent = '👑';
-            achTitle.textContent = 'HEMLIG UTMÄRKELSE UPPLÅST: A-MÄSTAREN';
-            achDesc.textContent = 'Samtliga 8 bossar besegrade med enbart A-uppgifter!';
-            achStatus.className = 'px-2.5 py-1 rounded-lg bg-amber-800 text-amber-100 text-xs font-black shrink-0';
-            achStatus.textContent = '👑 8 / 8 A-Stjärnor';
-          } else {
-            achBox.className = 'rounded-xl p-3 border mb-4 flex items-center justify-between gap-3 bg-white/60 border-amber-900/35';
-            achIcon.textContent = '⭐';
-            achTitle.textContent = 'Hemlig Utmärkelse: A-Mästaren (Enbart A-uppgifter)';
-            achDesc.textContent = `${pureACount} av 8 bossar besegrade med enbart A-skada`;
             achStatus.className = 'px-2.5 py-1 rounded-lg bg-amber-900/15 text-amber-950 text-xs font-bold shrink-0';
-            achStatus.textContent = `${pureACount} / 8 A-Stjärnor`;
+            achStatus.textContent = '???';
+          } else if (pureAUnlocked) {
+            achBox.className = 'rounded-xl p-3 border-2 mb-4 flex items-center justify-between gap-3 bg-amber-500/20 border-amber-700';
+            achIcon.textContent = '👑';
+            achTitle.textContent = 'Hemlig Utmärkelse: A-Mästaren (UPPLÅST)';
+            achDesc.textContent = 'Samtliga 8 mästare besegrade genom att enbart göra skada med A-uppgifter!';
+            achStatus.className = 'px-2.5 py-1 rounded-lg bg-amber-800 text-amber-100 text-xs font-black shrink-0';
+            achStatus.textContent = '8 / 8 ⭐';
+          } else {
+            achBox.className = 'rounded-xl p-3 border mb-4 flex items-center justify-between gap-3 bg-white/60 border-amber-900/25';
+            achIcon.textContent = '⭐';
+            achTitle.textContent = 'Hemlig Utmärkelse: A-Mästaren';
+            achDesc.textContent = 'Besegra alla 8 mästare genom att enbart skada dem med A-uppgifter.';
+            achStatus.className = 'px-2.5 py-1 rounded-lg bg-amber-900/15 text-amber-950 text-xs font-bold shrink-0';
+            achStatus.textContent = `${pureACount} / 8`;
           }
         }
 
-        let rank = 'Aspirant vid Akademin (Fortsätt öva!)';
-        if (pureACount === 8) {
-          rank = '👑 A-MÄSTAREN AV GRILLSGIATH (8/8 A-segrar • Högsta A-nivå)';
-        } else if (state.completedChapters.includes(8) && state.stats.aCorrect >= 5) {
-          rank = '👑 Grillsgiaths Stormästare (A-nivå Matematik 3c)';
-        } else if (sevenCount >= 6 && state.stats.cCorrect >= 4) {
-          rank = '⚔️ Drakryttarkommendant (C/B-nivå Matematik 3c)';
-        } else if (sevenCount >= 3 || state.stats.eCorrect >= 4) {
-          rank = '🛡️ Drakryttare av Grillsgiath (Godkänd E-nivå Matematik 3c)';
+        let rank = 'Aspirant vid Drakryttarnas Akademi';
+        if (state.completedChapters.includes(8) && state.stats.aCorrect >= 6) {
+          rank = 'Stormästare av Grillsgiath & Storsigillets Beskyddare (A-nivå)';
+        } else if (state.completedChapters.includes(8) || sealsCount >= 6) {
+          rank = 'Drakriddare av Högsta Orden (C/A-nivå)';
+        } else if (sealsCount >= 3 || state.stats.totalCorrect >= 6) {
+          rank = 'Sigillväktare av Akademin (E/C-nivå)';
         }
         document.getElementById('receipt-rank').textContent = rank;
+
         document.getElementById('receipt-modal').classList.remove('hidden');
       }
 
-      // Teacher Mode (PIN 6767)
-      function openTeacherPinPrompt() {
-        const inp = document.getElementById('teacher-pin-input');
-        const err = document.getElementById('teacher-pin-error');
-        if (inp) inp.value = '';
-        if (err) err.classList.add('hidden');
+      function openTeacherPinModal() {
+        document.getElementById('teacher-pin-input').value = '';
+        document.getElementById('teacher-pin-error').classList.add('hidden');
         document.getElementById('teacher-pin-modal').classList.remove('hidden');
-        setTimeout(() => { if (inp) inp.focus(); }, 60);
+        setTimeout(() => document.getElementById('teacher-pin-input').focus(), 50);
       }
 
       function verifyTeacherPin() {
-        const val = (document.getElementById('teacher-pin-input').value || '').trim();
+        const val = document.getElementById('teacher-pin-input').value.trim();
         if (val === TEACHER_PIN) {
           document.getElementById('teacher-pin-modal').classList.add('hidden');
           openTeacherDashboard();
@@ -4819,49 +4998,42 @@
       function openTeacherDashboard() {
         const pureAText = document.getElementById('teacher-pure-a-text');
         if (pureAText) {
-          const pCount = getPureABossCount();
-          pureAText.textContent = pCount === 8 ? '8 / 8 (A-Mästaren upplåst!)' : `${pCount} / 8 A-stjärnor`;
+          pureAText.textContent = `${getPureABossCount()} / ${CHAPTERS.length}${isPureAMasterUnlocked() ? ' (A-Mästaren upplåst!)' : ''}`;
         }
 
-        document.getElementById('teacher-boss-buttons').innerHTML = CHAPTERS.map(ch => `
-          <button type="button" data-tp-id="${ch.id}"
-            class="teacher-tp-btn px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-600 hover:text-slate-950 border border-slate-600 text-xs font-medium text-slate-200 transition cursor-pointer">
-            Kap ${ch.id}: ${ch.bossName} ${state.pureABosses[String(ch.id)] ? '⭐' : ''}
+        const bossBtns = document.getElementById('teacher-boss-buttons');
+        bossBtns.innerHTML = CHAPTERS.map(ch => `
+          <button type="button" onclick="window.GrillsgiathApp && window.GrillsgiathApp.teleportToChapter(${ch.id})"
+            class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-amber-600 hover:text-slate-950 border border-slate-700 text-xs text-slate-200 font-semibold transition cursor-pointer">
+            K${ch.id}: ${ch.bossName}
           </button>
         `).join('');
 
-        document.querySelectorAll('.teacher-tp-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const id = Number(btn.getAttribute('data-tp-id'));
-            document.getElementById('teacher-dashboard-modal').classList.add('hidden');
-            enterChapter(id);
-          });
-        });
+        const qList = document.getElementById('teacher-qbank-list');
+        const topics = [
+          { key: 'rationella', label: 'Kapitel 1 (Carina): Rationella uttryck & polynom' },
+          { key: 'gransvarden', label: 'Kapitel 2 (Bengan): Gränsvärden & h-definition' },
+          { key: 'derivering', label: 'Kapitel 3 (Gertrud): Derivering, eˣ, aˣ & tangenter' },
+          { key: 'extrempunkter', label: 'Kapitel 4 (Sörling): Extrempunkter & optimering' },
+          { key: 'integraler', label: 'Kapitel 5 (Andreas): Primitiva funktioner & integraler' },
+          { key: 'enhetscirkeln', label: 'Kapitel 6 (Oscar): Enhetscirkeln & exakta värden (Ma3c)' },
+          { key: 'triangelsatser', label: 'Kapitel 7 (Felicia): Area-, sinus- & cosinussatsen' }
+        ];
 
-        const topics = ['rationella', 'gransvarden', 'derivering', 'extrempunkter', 'integraler', 'enhetscirkeln', 'triangelsatser'];
-        const topicTitles = {
-          rationella: 'Kap 1 (Carina): Rationella uttryck & polynom',
-          gransvarden: 'Kap 2 (Bengan): Gränsvärden & derivatans definition',
-          derivering: 'Kap 3 (Gertrud): Deriveringsregler, eˣ & tangenter',
-          extrempunkter: 'Kap 4 (Sörling): Extrempunkter, f\'\'(x) & optimering',
-          integraler: 'Kap 5 (Andreas): Primitiva funktioner & integraler',
-          enhetscirkeln: 'Kap 6 (Oscar): Enhetscirkeln & exakta värden i alla 4 kvadranter',
-          triangelsatser: 'Kap 7 (Felicia): Area-, sinus- & cosinussatsen'
-        };
-
-        document.getElementById('teacher-qbank-list').innerHTML = topics.map(tKey => {
+        qList.innerHTML = topics.map(t => {
           const tiers = ['E', 'C', 'A'];
-          const rows = tiers.map(tier =>
-            QUESTION_BANK[tKey][tier].map(q => `
-              <div class="pl-2 border-l-2 border-amber-500/40 py-1">
-                <span class="font-bold text-amber-300">[${tier}]</span> ${q.q}
-                <div class="text-emerald-400 font-semibold">✓ Facit: ${q.options[q.correct]}</div>
+          const rows = tiers.map(tier => {
+            const qs = QUESTION_BANK[t.key][tier] || [];
+            return qs.map((item, idx) => `
+              <div class="pl-3 border-l-2 border-amber-500/40 py-1">
+                <span class="font-bold text-amber-300">[${tier} #${idx + 1}]</span> ${item.q}
+                <div class="text-emerald-400">✔ Facit: ${item.options[item.correct]}</div>
               </div>
-            `).join('')
-          ).join('');
+            `).join('');
+          }).join('');
           return `
-            <div class="bg-slate-900 p-2.5 rounded-lg border border-slate-800">
-              <div class="font-fantasy font-bold text-amber-400 mb-1">${topicTitles[tKey]}</div>
+            <div class="bg-slate-900/90 p-2.5 rounded-lg border border-slate-800">
+              <div class="font-bold text-amber-400 mb-1">${t.label}</div>
               ${rows}
             </div>
           `;
@@ -4871,235 +5043,211 @@
       }
 
       // =========================================================================
-      // 13. GLOBAL API BRIDGE + SAFE INITIALIZATION
+      // 12. PUBLIC BRIDGE & SAFE EVENT BINDINGS
       // =========================================================================
-      window.GrillsgiathApp = {
-        selectHero(heroId) {
-          if (!HEROES.some(h => h.id === heroId)) return;
-          playSfx('click');
-          state.selectedHeroId = heroId;
-          saveProgress();
-          renderHeroSelection();
-        },
-        startAdventure() {
-          playSfx('click');
+      function startAdventure() {
+        playSfx('click');
+        const inp = document.getElementById('student-name-input');
+        state.studentName = inp ? inp.value.trim() : '';
+        saveProgress();
+        document.getElementById('view-hero-select').classList.add('hidden');
+        document.getElementById('view-battle').classList.add('hidden');
+        document.getElementById('view-map').classList.remove('hidden');
+        renderWorldMap();
+        startOverworldLoop();
+      }
+
+      function setMapTab(tab) {
+        playSfx('click');
+        const btnOver = document.getElementById('btn-tab-overworld');
+        const btnChap = document.getElementById('btn-tab-chapters');
+        const subOver = document.getElementById('subview-overworld');
+        const subChap = document.getElementById('subview-chapters');
+
+        if (tab === 'overworld') {
+          if (btnOver) btnOver.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition cursor-pointer';
+          if (btnChap) btnChap.className = 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-xs transition cursor-pointer';
+          if (subOver) subOver.classList.remove('hidden');
+          if (subChap) subChap.classList.add('hidden');
+          startOverworldLoop();
+        } else {
+          if (btnChap) btnChap.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs transition cursor-pointer';
+          if (btnOver) btnOver.className = 'px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-xs transition cursor-pointer';
+          if (subChap) subChap.classList.remove('hidden');
+          if (subOver) subOver.classList.add('hidden');
+          stopOverworldLoop();
           renderWorldMap();
-          switchView('map');
-        },
-        resetSave() {
+        }
+      }
+
+      function backToHeroSelect() {
+        playSfx('click');
+        stopOverworldLoop();
+        document.getElementById('view-map').classList.add('hidden');
+        document.getElementById('view-hero-select').classList.remove('hidden');
+        renderHeroSelection();
+      }
+
+      function closeModalById(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      }
+
+      window.GrillsgiathApp = {
+        selectHero,
+        startAdventure,
+        resetSave: () => {
           playSfx('click');
           resetAllProgressData();
         },
-        setTheme(themeKey) {
+        setTheme: (themeKey) => {
           playSfx('click');
           setOuterTheme(themeKey);
         },
-        setMapTab(tab) {
-          toggleMapSubView(tab);
-        },
-        backToHeroSelect() {
+        toggleSound,
+        openGearModal,
+        openReceiptModal,
+        openTeacherPin: openTeacherPinModal,
+        verifyTeacherPin,
+        setMapTab,
+        backToHeroSelect,
+        interactNearby: triggerNearbyInteraction,
+        interactSecondary: triggerSecondaryInteraction,
+        startBattle,
+        leaveBattle: () => {
           playSfx('click');
-          switchView('hero-select');
+          exitBattleToMap();
         },
-        interactNearby() {
-          interactNearbyEntity();
+        toggleFormula: () => {
+          playSfx('click');
+          const drawer = document.getElementById('formula-drawer');
+          if (drawer) drawer.classList.toggle('hidden');
         },
-        interactSecondary() {
-          if (overworld.nearbyEntity && overworld.nearbyEntity.isSofiaBonus) {
-            declineSofiaChallenge();
-          }
+        selectTier: selectAttackTier,
+        cancelQuestion: () => {
+          playSfx('click');
+          resetCombatPanelToTierSelect();
         },
-        openMentor() {
-          openMentorModal();
-        },
-        cycleWisdom() {
+        submitAnswer: handleAnswerSubmit,
+        cycleWisdom: () => {
           playSfx('click');
           state.mentorQuoteIdx = (state.mentorQuoteIdx + 1) % MARCUS_WISDOM_QUOTES.length;
           document.getElementById('mentor-wisdom-text').textContent = MARCUS_WISDOM_QUOTES[state.mentorQuoteIdx];
         },
-        closeBetrayal() {
-          document.getElementById('world-betrayal-modal').classList.add('hidden');
-          toggleMapSubView('overworld');
+        closeBetrayal: () => {
+          closeModalById('world-betrayal-modal');
+          renderWorldMap();
         },
-        enterChapter(chId) {
-          enterChapter(chId);
-        },
-        leaveBattle() {
-          playSfx('click');
-          switchView('map');
-        },
-        toggleFormula() {
-          playSfx('click');
-          document.getElementById('formula-drawer').classList.toggle('hidden');
-        },
-        selectTier(tier) {
-          selectAttackTier(tier);
-        },
-        cancelQuestion() {
-          resetCombatPanels();
-        },
-        toggleSound() {
-          toggleSound();
-        },
-        openGearModal() {
-          openGearModal();
-        },
-        openReceiptModal() {
-          openReceiptModal();
-        },
-        openTeacherPin() {
-          openTeacherPinPrompt();
-        },
-        verifyTeacherPin() {
-          verifyTeacherPin();
-        },
-        closeModal(modalId) {
-          const el = document.getElementById(modalId);
-          if (el) el.classList.add('hidden');
+        closeModal: closeModalById,
+        teleportToChapter: (chId) => {
+          if (chId === 8) state.betrayalTriggered = true;
+          closeModalById('teacher-dashboard-modal');
+          startBattle(chId);
         }
       };
 
-      function bindRemainingEvents() {
-        const nameInput = document.getElementById('student-name-input');
-        if (nameInput) {
-          nameInput.addEventListener('input', (e) => {
+      function bindEvents() {
+        const nameInp = document.getElementById('student-name-input');
+        if (nameInp) {
+          nameInp.addEventListener('input', e => {
             state.studentName = e.target.value;
             saveProgress();
           });
         }
 
-        const pinInput = document.getElementById('teacher-pin-input');
-        if (pinInput) {
-          pinInput.addEventListener('keydown', (e) => {
+        const pinInp = document.getElementById('teacher-pin-input');
+        if (pinInp) {
+          pinInp.addEventListener('keydown', e => {
             if (e.key === 'Enter') verifyTeacherPin();
           });
         }
 
-        document.getElementById('btn-teacher-storm').addEventListener('click', () => {
-          [1, 2, 3, 4, 5, 6, 7].forEach(id => {
-            if (!state.completedChapters.includes(id)) state.completedChapters.push(id);
-          });
-          saveProgress();
-          updateGlobalHud();
-          renderDraksigillRack();
-          renderWorldMap();
-          document.getElementById('teacher-dashboard-modal').classList.add('hidden');
-          switchView('map');
-          triggerWorldBetrayalEvent();
-        });
-
-        document.getElementById('btn-teacher-final').addEventListener('click', () => {
-          [1, 2, 3, 4, 5, 6, 7].forEach(id => {
-            if (!state.completedChapters.includes(id)) state.completedChapters.push(id);
-          });
-          state.betrayalTriggered = true;
-          saveProgress();
-          updateGlobalHud();
-          renderDraksigillRack();
-          renderWorldMap();
-          document.getElementById('teacher-dashboard-modal').classList.add('hidden');
-          enterChapter(8);
-        });
-
-        document.getElementById('btn-teacher-unlock-all').addEventListener('click', () => {
-          state.completedChapters = CHAPTERS.map(c => c.id);
-          state.unlockedGear = CHAPTERS.map(c => c.gear.id);
-          state.betrayalTriggered = true;
-          saveProgress();
-          updateGlobalHud();
-          renderDraksigillRack();
-          renderWorldMap();
-          document.getElementById('teacher-dashboard-modal').classList.add('hidden');
-          switchView('map');
-          updateOverworldStatusHeader();
-        });
-
-        document.getElementById('btn-teacher-grant-pure-a').addEventListener('click', () => {
-          CHAPTERS.forEach(c => {
-            if (!state.completedChapters.includes(c.id)) state.completedChapters.push(c.id);
-            if (!state.unlockedGear.includes(c.gear.id)) state.unlockedGear.push(c.gear.id);
-            state.pureABosses[String(c.id)] = true;
-          });
-          state.betrayalTriggered = true;
-          saveProgress();
-          updateGlobalHud();
-          renderDraksigillRack();
-          renderWorldMap();
-          document.getElementById('teacher-dashboard-modal').classList.add('hidden');
-          switchView('map');
-          updateOverworldStatusHeader();
-          playSfx('victory');
-          showSecretAchievementModal(true, 8);
-        });
-
-        const toggleStrictBtn = document.getElementById('btn-teacher-toggle-strict-a');
-        if (toggleStrictBtn) {
-          toggleStrictBtn.addEventListener('click', () => {
-            state.strictAMode = !state.strictAMode;
+        const btnTeacherStorm = document.getElementById('btn-teacher-storm');
+        if (btnTeacherStorm) {
+          btnTeacherStorm.addEventListener('click', () => {
+            state.completedChapters = [1, 2, 3, 4, 5, 6, 7];
+            state.betrayalTriggered = true;
             saveProgress();
-            updateGlobalHud();
-            updateOverworldStatusHeader();
-            updateExternalMeetingPanel(overworld.nearbyEntity);
-            document.getElementById('teacher-dashboard-modal').classList.add('hidden');
+            closeModalById('teacher-dashboard-modal');
+            setOuterTheme('storm');
+            document.getElementById('view-hero-select').classList.add('hidden');
+            document.getElementById('view-battle').classList.add('hidden');
+            document.getElementById('view-map').classList.remove('hidden');
+            startOverworldLoop();
+            triggerBetrayalCutscene();
           });
         }
 
-        document.getElementById('btn-teacher-reset').addEventListener('click', () => {
-          resetAllProgressData();
-          document.getElementById('teacher-dashboard-modal').classList.add('hidden');
-          switchView('hero-select');
-        });
+        const btnTeacherFinal = document.getElementById('btn-teacher-final');
+        if (btnTeacherFinal) {
+          btnTeacherFinal.addEventListener('click', () => {
+            state.betrayalTriggered = true;
+            closeModalById('teacher-dashboard-modal');
+            startBattle(8);
+          });
+        }
 
-        window.addEventListener('keydown', (e) => {
-          if ((e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'l') || (e.altKey && e.key.toLowerCase() === 'l')) {
-            e.preventDefault();
-            openTeacherPinPrompt();
-            return;
-          }
+        const btnTeacherUnlockAll = document.getElementById('btn-teacher-unlock-all');
+        if (btnTeacherUnlockAll) {
+          btnTeacherUnlockAll.addEventListener('click', () => {
+            state.completedChapters = CHAPTERS.map(c => c.id);
+            state.unlockedGear = CHAPTERS.map(c => c.gear.id);
+            state.betrayalTriggered = true;
+            saveProgress();
+            updateGlobalHud();
+            renderDraksigillRack();
+            renderWorldMap();
+            closeModalById('teacher-dashboard-modal');
+          });
+        }
 
-          if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+        const btnTeacherReset = document.getElementById('btn-teacher-reset');
+        if (btnTeacherReset) {
+          btnTeacherReset.addEventListener('click', () => {
+            resetAllProgressData();
+            closeModalById('teacher-dashboard-modal');
+          });
+        }
 
-          const key = e.key.toLowerCase();
-          overworld.keys[key] = true;
-          if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
-            overworld.targetX = null;
-            overworld.targetY = null;
-          }
+        const btnTeacherToggleStrictA = document.getElementById('btn-teacher-toggle-strict-a');
+        if (btnTeacherToggleStrictA) {
+          btnTeacherToggleStrictA.addEventListener('click', () => {
+            state.strictAMode = !state.strictAMode;
+            overworld.lastRenderedMeetingId = null;
+            saveProgress();
+            updateGlobalHud();
+            closeModalById('teacher-dashboard-modal');
+          });
+        }
 
-          const mapVisible = !document.getElementById('view-map').classList.contains('hidden');
-          const owVisible = !document.getElementById('subview-overworld').classList.contains('hidden');
-          if ((key === 'e' || key === ' ') && mapVisible && owVisible) {
-            if (overworld.nearbyEntity) {
-              e.preventDefault();
-              interactNearbyEntity();
-            }
-          }
-        });
-
-        window.addEventListener('keyup', (e) => {
-          overworld.keys[e.key.toLowerCase()] = false;
-        });
-
-        setupOverworldEvents();
+        const btnTeacherGrantPureA = document.getElementById('btn-teacher-grant-pure-a');
+        if (btnTeacherGrantPureA) {
+          btnTeacherGrantPureA.addEventListener('click', () => {
+            CHAPTERS.forEach(ch => {
+              state.pureABosses[String(ch.id)] = true;
+            });
+            saveProgress();
+            updateGlobalHud();
+            closeModalById('teacher-dashboard-modal');
+            showPureAMasterModal('full');
+          });
+        }
       }
 
-      function initGame() {
-        loadProgress();
-        bindRemainingEvents();
-        preloadAssetsSilently();
-        setOuterTheme(state.outerTheme);
-        startOuterThemeCanvas();
-        renderDraksigillRack();
-        renderHeroSelection();
-        renderWorldMap();
-        updateGlobalHud();
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initGame);
-      } else {
-        initGame();
-      }
+      // =========================================================================
+      // 13. INITIALIZE
+      // =========================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        try { loadProgress(); } catch (_) {}
+        try { setOuterTheme(state.outerTheme); } catch (_) {}
+        try { renderHeroSelection(); } catch (err) { console.error(err); }
+        try { renderDraksigillRack(); } catch (_) {}
+        try { updateGlobalHud(); } catch (_) {}
+        try { setupOverworldControls(); } catch (_) {}
+        try { bindEvents(); } catch (_) {}
+        try { preloadAssetsSilently(); } catch (_) {}
+        try { startOuterThemeCanvas(); } catch (_) {}
+      });
     })();
   </script>
 </body>
